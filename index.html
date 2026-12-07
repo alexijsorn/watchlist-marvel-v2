@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Watchlist Marvel V2</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+<header>
+
+    <div class="hero-logo">
+
+        <span class="titolo-watchlist">
+            WATCHLIST
+        </span>
+
+        <span class="titolo-marvel">
+            MARVEL
+        </span>
+
+        <p class="titolo-mcu">
+            MARVEL CINEMATIC UNIVERSE
+        </p>
+
+    </div>
+
+</header>
+
+    <!-- STATISTICHE -->
+
+    <section id="statistiche">
+
+        <div>
+            <h3>Film Totali</h3>
+            <p id="film-totali">0</p>
+        </div>
+
+        <div>
+            <h3>Da vedere</h3>
+            <p id="film-da-vedere">-</p>
+        </div>
+
+        <div>
+            <h3>Completati</h3>
+            <p id="film-completati">-</p>
+        </div>
+
+        <div>
+            <h3>Completamento</h3>
+            <p id="percentuale-completamento">-</p>         
+        </div>
+
+    </section>
+
+    <!-- BARRA PROGRESSI -->
+
+    <section id="barra-progressi">
+
+        <div id="contenitore-progressi">
+
+            <div id="riga-barra-mcu">
+
+                <div id="progresso-mcu"></div>
+
+                <span id="riepilogo-mcu">-</span>
+
+            </div>
+
+            <div id="riga-info-mcu">
+
+                <span id="testo-progressi">
+                    MARATONA MCU
+                </span>
+
+                <span id="sotto-riepilogo-mcu">-</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FILTRI -->
+
+    <section id="filtri">
+
+    <input
+        type="text"
+        id="ricerca-film"
+        placeholder="🔍 Cerca film..."
+    >
+
+    <select id="filtro-stato" hidden>
+        <option>Tutti</option>
+        <option>Da vedere</option>
+        <option>Completati</option>
+    </select>
+
+    <div class="dropdown-custom" id="dropdown-stato">
+
+        <button class="dropdown-btn">
+            <span id="testo-stato">
+                Tutti
+            </span>
+
+            <span class="dropdown-arrow">
+                ▼
+            </span>
+
+        </button>
+
+        <div class="dropdown-menu">
+
+            <div data-valore="Tutti">
+                Tutti
+            </div>
+
+            <div data-valore="Da vedere">
+                Da vedere
+            </div>
+
+            <div data-valore="Completati">
+                Completati
+            </div>
+
+        </div>
+
+    </div>
+
+    <select id="filtro-saga" hidden>
+        <option>Tutte le saghe</option>
+        <option>Saga dell'Infinito</option>
+        <option>Saga del Multiverso</option>
+    </select>
+
+    <div class="dropdown-custom" id="dropdown-saga">
+
+        <button class="dropdown-btn">
+            <span id="testo-saga">
+                Tutte le saghe
+            </span>
+
+            <span class="dropdown-arrow">
+                ▼
+            </span>
+
+        </button>
+
+        <div class="dropdown-menu">
+
+            <div data-valore="Tutte le saghe">
+                Tutte le saghe
+            </div>
+
+            <div data-valore="Saga dell'Infinito">
+                Saga dell'Infinito
+            </div>
+
+            <div data-valore="Saga del Multiverso">
+                Saga del Multiverso
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- GRIGLIA FILM -->
+
+    <main id="griglia-film"></main>
+
+    <!-- DETTAGLIO FILM -->
+
+    <div id="film-modal">
+
+    <div id="film-modal-contenuto">
+
+        <button id="chiudi-modal">
+            ✕
+        </button>
+
+        <div id="dettaglio-film"></div>
+
+    </div>
+
+</div>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
