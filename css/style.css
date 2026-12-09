@@ -319,11 +319,16 @@ header p {
 
     border-radius: 18px;
 
+    overflow: visible;
+
     box-shadow:
         0 0 12px rgba(168,85,247,0.12),
         0 8px 25px rgba(0,0,0,0.25);
 
     align-items: center;
+
+    position: relative;
+    z-index: 10;
 }
 
 #filtri input,
@@ -1014,6 +1019,8 @@ header p {
 .dropdown-custom {
 
     position: relative;
+
+    z-index: 20;
 }
 
 .dropdown-menu.aperto {
@@ -1124,7 +1131,7 @@ header p {
 
     display: none;
 
-    z-index: 1000;
+    z-index: 9999;
 }
 
 .dropdown-menu div:hover {
