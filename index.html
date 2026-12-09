@@ -12,6 +12,56 @@
 
 <body>
 
+<section id="auth-container">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">
+
+            <span class="auth-watchlist">
+                WATCHLIST
+            </span>
+
+            <span class="auth-marvel">
+                MARVEL
+            </span>
+
+            <span class="auth-mcu">
+                MARVEL CINEMATIC UNIVERSE
+            </span>
+
+        </div>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password"
+        >
+
+        <button id="login-btn">
+            Accedi
+        </button>
+
+        <button id="signup-btn" class="btn-secondario">
+            Registrati
+        </button>
+
+        <button id="reset-password-btn" class="link-reset">
+            Password dimenticata?
+        </button>
+
+    </div>
+
+</section>
+
+<div id="app-container">
+
     <!-- HEADER -->
 
 <header>
@@ -29,6 +79,10 @@
         <p class="titolo-mcu">
             MARVEL CINEMATIC UNIVERSE
         </p>
+
+        <button id="logout-btn">
+            Logout
+        </button>
 
     </div>
 
@@ -194,6 +248,11 @@
 
 </div>
 
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase-config.js"></script>
 
     <script src="js/app.js"></script>
 

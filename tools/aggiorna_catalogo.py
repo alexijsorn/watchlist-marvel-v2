@@ -1,0 +1,425 @@
+from pathlib import Path
+import json
+
+
+FILE_CATALOGO = Path("LAVORO/catalogo.json")
+
+
+FILE_TRAME = Path("LAVORO/master_trame.json")
+
+
+FILE_POSTER = Path("LAVORO/master_poster.json")
+
+
+MASTER_DATA = {
+
+    1: {
+        "titolo": "Iron Man",
+        "titolo_originale": "Iron Man",
+        "anno": 2008,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    2: {
+        "titolo": "L'incredibile Hulk",
+        "titolo_originale": "The Incredible Hulk",
+        "anno": 2008,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    3: {
+        "titolo": "Iron Man 2",
+        "titolo_originale": "Iron Man 2",
+        "anno": 2010,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    4: {
+        "titolo": "Thor",
+        "titolo_originale": "Thor",
+        "anno": 2011,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    5: {
+        "titolo": "Captain America - Il primo Vendicatore",
+        "titolo_originale": "Captain America: The First Avenger",
+        "anno": 2011,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    6: {
+        "titolo": "The Avengers",
+        "titolo_originale": "The Avengers",
+        "anno": 2012,
+        "fase": 1,
+        "saga": "Saga dell'Infinito"
+    },
+
+    7: {
+        "titolo": "Iron Man 3",
+        "titolo_originale": "Iron Man 3",
+        "anno": 2013,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    8: {
+        "titolo": "Thor: The Dark World",
+        "titolo_originale": "Thor: The Dark World",
+        "anno": 2013,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    9: {
+        "titolo": "Captain America: The Winter Soldier",
+        "titolo_originale": "Captain America: The Winter Soldier",
+        "anno": 2014,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    10: {
+        "titolo": "Guardiani della Galassia",
+        "titolo_originale": "Guardians of the Galaxy",
+        "anno": 2014,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    11: {
+        "titolo": "Avengers: Age of Ultron",
+        "titolo_originale": "Avengers: Age of Ultron",
+        "anno": 2015,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    12: {
+        "titolo": "Ant-Man",
+        "titolo_originale": "Ant-Man",
+        "anno": 2015,
+        "fase": 2,
+        "saga": "Saga dell'Infinito"
+    },
+
+    13: {
+        "titolo": "Captain America: Civil War",
+        "titolo_originale": "Captain America: Civil War",
+        "anno": 2016,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    14: {
+        "titolo": "Doctor Strange",
+        "titolo_originale": "Doctor Strange",
+        "anno": 2016,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    15: {
+        "titolo": "Guardiani della Galassia Vol. 2",
+        "titolo_originale": "Guardians of the Galaxy Vol. 2",
+        "anno": 2017,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    16: {
+        "titolo": "Spider-Man: Homecoming",
+        "titolo_originale": "Spider-Man: Homecoming",
+        "anno": 2017,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    17: {
+        "titolo": "Thor: Ragnarok",
+        "titolo_originale": "Thor: Ragnarok",
+        "anno": 2017,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    18: {
+        "titolo": "Black Panther",
+        "titolo_originale": "Black Panther",
+        "anno": 2018,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    19: {
+        "titolo": "Avengers: Infinity War",
+        "titolo_originale": "Avengers: Infinity War",
+        "anno": 2018,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    20: {
+        "titolo": "Ant-Man and the Wasp",
+        "titolo_originale": "Ant-Man and the Wasp",
+        "anno": 2018,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    21: {
+        "titolo": "Captain Marvel",
+        "titolo_originale": "Captain Marvel",
+        "anno": 2019,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    22: {
+        "titolo": "Avengers: Endgame",
+        "titolo_originale": "Avengers: Endgame",
+        "anno": 2019,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    23: {
+        "titolo": "Spider-Man: Far From Home",
+        "titolo_originale": "Spider-Man: Far From Home",
+        "anno": 2019,
+        "fase": 3,
+        "saga": "Saga dell'Infinito"
+    },
+
+    24: {
+        "titolo": "Black Widow",
+        "titolo_originale": "Black Widow",
+        "anno": 2021,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    25: {
+        "titolo": "Shang-Chi e la leggenda dei Dieci Anelli",
+        "titolo_originale": "Shang-Chi and the Legend of the Ten Rings",
+        "anno": 2021,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    26: {
+        "titolo": "Eternals",
+        "titolo_originale": "Eternals",
+        "anno": 2021,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    27: {
+        "titolo": "Spider-Man: No Way Home",
+        "titolo_originale": "Spider-Man: No Way Home",
+        "anno": 2021,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    28: {
+        "titolo": "Doctor Strange nel Multiverso della Follia",
+        "titolo_originale": "Doctor Strange in the Multiverse of Madness",
+        "anno": 2022,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    29: {
+        "titolo": "Thor: Love and Thunder",
+        "titolo_originale": "Thor: Love and Thunder",
+        "anno": 2022,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    30: {
+        "titolo": "Black Panther: Wakanda Forever",
+        "titolo_originale": "Black Panther: Wakanda Forever",
+        "anno": 2022,
+        "fase": 4,
+        "saga": "Saga del Multiverso"
+    },
+
+    31: {
+        "titolo": "Ant-Man and the Wasp: Quantumania",
+        "titolo_originale": "Ant-Man and the Wasp: Quantumania",
+        "anno": 2023,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    },
+
+    32: {
+        "titolo": "Guardiani della Galassia Vol. 3",
+        "titolo_originale": "Guardians of the Galaxy Vol. 3",
+        "anno": 2023,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    },
+
+    33: {
+        "titolo": "The Marvels",
+        "titolo_originale": "The Marvels",
+        "anno": 2023,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    },
+
+    34: {
+        "titolo": "Deadpool & Wolverine",
+        "titolo_originale": "Deadpool & Wolverine",
+        "anno": 2024,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    },
+
+    35: {
+        "titolo": "Captain America: Brave New World",
+        "titolo_originale": "Captain America: Brave New World",
+        "anno": 2025,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    },
+
+    36: {
+        "titolo": "Thunderbolts*",
+        "titolo_originale": "Thunderbolts*",
+        "anno": 2025,
+        "fase": 5,
+        "saga": "Saga del Multiverso"
+    }
+}
+
+
+DURATE_MASTER = {
+
+    1: 126,
+    2: 112,
+    3: 124,
+    4: 115,
+    5: 124,
+    6: 143,
+    7: 130,
+    8: 112,
+    9: 136,
+    10: 121,
+    11: 141,
+    12: 117,
+    13: 147,
+    14: 115,
+    15: 136,
+    16: 133,
+    17: 130,
+    18: 134,
+    19: 149,
+    20: 118,
+    21: 124,
+    22: 181,
+    23: 129,
+    24: 134,
+    25: 132,
+    26: 157,
+    27: 148,
+    28: 126,
+    29: 119,
+    30: 161,
+    31: 124,
+    32: 150,
+    33: 105,
+    34: 127,
+    35: 118,
+    36: 126
+}
+
+
+def carica_catalogo():
+    with open(FILE_CATALOGO, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def carica_trame():
+
+    with open(
+        FILE_TRAME,
+        "r",
+        encoding="utf-8"
+    ) as f:
+
+        return json.load(f)
+
+
+def carica_poster():
+
+    with open(
+        FILE_POSTER,
+        "r",
+        encoding="utf-8"
+    ) as f:
+
+        return json.load(f)
+
+
+def salva_catalogo(catalogo):
+    with open(FILE_CATALOGO, "w", encoding="utf-8") as f:
+        json.dump(
+            catalogo,
+            f,
+            ensure_ascii=False,
+            indent=4
+        )
+
+
+def sincronizza_master_data(catalogo):
+
+    aggiornati = 0
+
+    trame = carica_trame()
+    poster = carica_poster()
+
+    for elemento in catalogo:
+
+        id_record = elemento.get("id")
+
+        if id_record in MASTER_DATA:
+
+            master = MASTER_DATA[id_record]
+
+            elemento["titolo"] = master["titolo"]
+            elemento["titolo_originale"] = master["titolo_originale"]
+            elemento["anno"] = master["anno"]
+            elemento["fase"] = master["fase"]
+            elemento["saga"] = master["saga"]
+            elemento["tipo"] = "Film"
+            elemento["durata"] = DURATE_MASTER.get(id_record, 0)
+            if str(id_record) in trame: elemento["trama"] = trame[str(id_record)]
+            if str(id_record) in poster: elemento["poster"] = poster[str(id_record)]
+
+            aggiornati += 1
+
+    return aggiornati
+
+
+# ==========================
+# MAIN
+# ==========================
+
+catalogo = carica_catalogo()
+
+aggiornati = sincronizza_master_data(catalogo)
+
+salva_catalogo(catalogo)
+
+print("✅ Master Data sincronizzata")
+print(f"Record aggiornati: {aggiornati}")

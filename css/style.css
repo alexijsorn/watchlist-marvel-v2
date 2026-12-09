@@ -8,28 +8,53 @@
 
 /* GENERALE */
 
+html {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+}
+
 body {
-
-    background:
-        radial-gradient(
-            circle at top,
-            rgba(230,36,41,0.12),
-            transparent 35%
-        ),
-
-        radial-gradient(
-            circle at bottom right,
-            rgba(59,130,246,0.10),
-            transparent 30%
-        ),
-
-        #0b0f18;
 
     color: #ffffff;
 
     font-family: Segoe UI, Arial, sans-serif;
 
+    width: 100%;
+    height: 100vh;
     min-height: 100vh;
+
+    overflow-x: hidden;
+    margin: 0;
+
+    position: relative;
+}
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            rgba(5,10,20,0.65),
+            rgba(5,10,20,0.80)
+        ),
+        url("../assets/backgrounds/mcu-multiverse.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -2;
+
+    transform: scale(1);
+
+    animation:
+        multiverseBackground
+        20s ease-in-out infinite;
 }
 
 /* HEADER */
@@ -286,6 +311,9 @@ header p {
             rgba(255,255,255,0.03),
             rgba(255,255,255,0.01)
         );
+    
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 
     border: 1px solid rgba(168,85,247,0.28);
 
@@ -988,42 +1016,6 @@ header p {
     position: relative;
 }
 
-#filtro-stato-btn {
-
-    background:
-        rgba(255,255,255,0.04);
-
-    color: white;
-
-    border:
-        1px solid rgba(255,255,255,0.10);
-
-    border-radius: 999px;
-
-    padding: 12px 22px;
-
-    min-width: 140px;
-
-    cursor: pointer;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    gap: 10px;
-
-    font-size: 1rem;
-
-    transition: all 0.25s ease;
-}
-
-#filtro-stato-btn:hover {
-
-    border-color: #e62429;
-}
-
 .dropdown-menu.aperto {
 
     display: block;
@@ -1388,4 +1380,347 @@ box-shadow:
 
 .titolo-trama {
     margin-top: 50px;
+}
+
+@keyframes authCardEntrance {
+    from {
+        opacity: 0;
+        transform:
+            translateY(10px)
+            scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.auth-card {
+    width: 480px;
+    max-width: 90vw;
+
+    padding: 70px 50px;
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(8,12,20,0.75),
+            rgba(8,12,20,0.50)
+        );
+
+    border:
+        2px solid rgba(168,85,247,0.15);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 25px 25px rgba(0,0,0,0.50);
+
+    display: flex;
+        flex-direction: column;
+        align-items: center;
+
+    animation:
+        authCardEntrance
+        0.75s ease-out;
+}
+
+#auth-container {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 20px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+#auth-container::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 25% 50%,
+            rgba(230,36,41,0.25),
+            transparent 50%
+        ),
+        radial-gradient(
+            circle at 75% 50%,
+            rgba(59,130,246,0.25),
+            transparent 50%
+        );
+
+    will-change: transform, opacity;
+
+    animation:
+        multiverseGlow 15s ease-in-out infinite,
+        multiverseBackground 20s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+#app-container {
+    display: none;
+}
+
+#auth-container input {
+    width: 320px;
+    max-width: 90vw;
+
+    padding: 10px;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background:
+        rgba(255,255,255,0.04);
+
+    color: white;
+
+    font-weight: 500;
+
+    border:
+        1px solid rgba(255,255,255,0.10);
+
+    font-size: 1rem;
+
+    backdrop-filter: blur(8px);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.05),
+        0 6px 20px rgba(0,0,0,0.20);
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+    
+    margin: 0 auto;
+    display: block;
+
+    margin-bottom: 5px;
+}
+
+#auth-container input::placeholder {
+    color:
+        rgba(255,255,255,0.45);
+}
+
+#auth-container input:focus {
+    outline: none;
+
+    border-color:
+        rgba(230,36,41,0.55);
+
+    box-shadow:
+        0 0 18px rgba(230,36,41,0.20);
+}
+
+#auth-container button:not(.link-reset) {
+    width: 320px;
+    max-width: 90vw;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 1rem;
+    font-weight: 250;
+    letter-spacing: 0.3px;
+
+    transition: all 0.25s ease;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8f1118,
+            #e62429
+        );
+
+    box-shadow:
+        0 8px 25px rgba(230,36,41,0.15);
+
+    margin: 0 auto;
+    display: block;
+
+    margin-top: 5px;
+}
+
+#auth-container button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 30px rgba(230,36,41,0.35);
+}
+
+.btn-secondario {
+    background: transparent !important;
+
+    border: 1px solid
+        rgba(230,36,41,0.45) !important;
+
+    color: rgba(255,255,255,0.85);
+
+    box-shadow: none !important;
+}
+
+.btn-secondario:hover {
+    background:
+        rgba(230,36,41,0.12) !important;
+
+    border-color:
+        rgba(230,36,41,0.70) !important;
+}
+
+#logout-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+
+    padding: 5px 15px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 999px;
+
+    background: rgba(0,0,0,0.20);
+    color: white;
+
+    font-size: 0.85rem;
+    font-weight: 250;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+#logout-btn:hover {
+    background: rgba(230,36,41,0.25);
+    border-color: rgba(230,36,41,0.5);
+}
+
+.auth-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 60px;
+}
+
+.auth-watchlist {
+    font-size: 0.9rem;
+    font-weight: 250;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.50);
+
+    margin-bottom: 0px;
+}
+
+.auth-marvel {
+    font-size: 5rem;
+    font-weight: 900;
+
+    line-height: 1;
+
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #d8d8d8 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-mcu {
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    font-size: 1.1rem;
+    font-weight: 350;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.50);
+}
+
+.link-reset {
+    background: transparent !important;
+
+    border: none !important;
+
+    box-shadow: none !important;
+
+    width: auto !important;
+
+    padding: 0 !important;
+
+    margin-top: 10px;
+
+    color: rgba(255,255,255,0.25) !important;
+
+    font-size: 0.9rem;
+
+    font-weight: 400;
+
+    cursor: pointer;
+
+    text-decoration: none;
+}
+
+.link-reset:hover {
+    color: rgba(255,255,255,0.90);
+}
+
+@keyframes multiverseGlow {
+
+    0% {
+        opacity: 0.25;
+    }
+
+    50% {
+        opacity: 0.75;
+    }
+
+    100% {
+        opacity: 0.25;
+    }
+}
+
+@keyframes multiverseBackground {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
 }

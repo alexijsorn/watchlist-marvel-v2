@@ -52,12 +52,25 @@ async function caricaCatalogo() {
         ).textContent =
             catalogo.length;
 
-        const completati =
-            JSON.parse(
-                localStorage.getItem(
-                    "filmCompletati"
-                ) || "[]"
-            );
+        let completati = [];
+
+            if (utenteCorrente) {
+
+                const { data } =
+                    await supabaseClient
+                        .from("user_progress")
+                        .select("content_id")
+                        .eq(
+                            "user_id",
+                            utenteCorrente.id
+                        );
+
+                completati =
+                    (data || []).map(
+                        record =>
+                            record.content_id
+                    );
+            }
 
         aggiornaStatistiche(
             completati,
@@ -68,18 +81,6 @@ async function caricaCatalogo() {
             document.getElementById(
                 "griglia-film"
             );
-        
-        const filtroSalvato =
-            localStorage.getItem(
-                "filtroStato"
-            );
-
-            if (filtroSalvato) {
-
-                filtroStato.value =
-                    filtroSalvato;
-
-            }
 
             const statoSelezionato =
                 filtroStato.value;
@@ -102,7 +103,7 @@ async function caricaCatalogo() {
 
             const filmCompletato =
                 completati.includes(
-                    String(film.id)
+                    film.content_id
                 );
 
             if (
@@ -171,7 +172,7 @@ async function caricaCatalogo() {
 
                 if (
                     completati.includes(
-                        String(film.id)
+                        film.content_id
                     )
                 )
                 {
@@ -200,7 +201,7 @@ async function caricaCatalogo() {
                     );
                 }
 
-                bottone.addEventListener("click", (evento) => {
+                bottone.addEventListener("click", async (evento) => {
 
                     evento.stopPropagation();
 
@@ -229,19 +230,39 @@ async function caricaCatalogo() {
 
                         if (
                             !completati.includes(
-                                String(film.id)
+                                film.content_id
                             )
                         )
                         {
 
                             completati.push(
-                                String(film.id)
+                                film.content_id
                             );
 
-                            localStorage.setItem(
-                                "filmCompletati",
-                                JSON.stringify(completati)
-                            );
+                                const { error } =
+                                    await supabaseClient
+                                        .from("user_progress")
+                                        .insert({
+                                            user_id:
+                                                utenteCorrente.id,
+
+                                            content_id:
+                                                film.content_id,
+
+                                            completed_at:
+                                                new Date()
+                                                    .toISOString()
+                                        });
+
+                                if (error) {
+
+                                    alert(
+                                        "Errore durante il salvataggio del completamento nel cloud."
+                                    );
+
+                                    console.error(error);
+
+                                }
 
                             aggiornaStatistiche(
                                 completati,
@@ -276,7 +297,7 @@ async function caricaCatalogo() {
 
                         const indice =
                             completati.indexOf(
-                                String(film.id)
+                                film.content_id
                             );
 
                         if (indice > -1) {
@@ -286,10 +307,28 @@ async function caricaCatalogo() {
                             1
                         );
 
-                        localStorage.setItem(
-                            "filmCompletati",
-                            JSON.stringify(completati)
-                        );
+                        const { error } =
+                            await supabaseClient
+                                .from("user_progress")
+                                .delete()
+                                .eq(
+                                    "user_id",
+                                    utenteCorrente.id
+                                )
+                                .eq(
+                                    "content_id",
+                                    film.content_id
+                                );
+
+                        if (error) {
+
+                            alert(
+                                "Errore durante la rimozione del completamento dal cloud."
+                            );
+
+                            console.error(error);
+
+                        }
 
                         aggiornaStatistiche(
                             completati,
@@ -423,11 +462,6 @@ filtroStato.addEventListener(
     "change",
     () => {
 
-        localStorage.setItem(
-            "filtroStato",
-            filtroStato.value
-        );
-
         caricaCatalogo();
     }
 );
@@ -494,17 +528,6 @@ function inizializzaDropdown(
 
                     select.value =
                         valore;
-
-                    if (
-                        selectId ===
-                        "filtro-stato"
-                    ) {
-
-                        localStorage.setItem(
-                            "filtroStato",
-                            valore
-                        );
-                    }
 
                     menu.classList.remove(
                         "aperto"
@@ -601,4 +624,214 @@ document
         }
     );
 
-caricaCatalogo();
+document
+    .getElementById(
+        "signup-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const email =
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value;
+
+            const password =
+                document
+                    .getElementById(
+                        "password"
+                    )
+                    .value;
+
+            const { error } =
+                await supabaseClient
+                    .auth
+                    .signUp({
+                        email,
+                        password
+                    });
+
+            if (error) {
+
+                alert(
+                    error.message
+                );
+
+            } else {
+
+                alert(
+                    "Controlla la tua email per confermare la registrazione."
+                );
+
+            }
+
+        }
+    );
+
+document
+    .getElementById(
+        "login-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const email =
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value;
+
+            const password =
+                document
+                    .getElementById(
+                        "password"
+                    )
+                    .value;
+
+            const { error } =
+                await supabaseClient
+                    .auth
+                    .signInWithPassword({
+                        email,
+                        password
+                    });
+
+            if (error) {
+
+                alert(
+                    error.message
+                );
+
+            } else {
+
+                document
+                    .getElementById(
+                        "auth-container"
+                    )
+                    .style.display = "none";
+
+                document
+                    .getElementById(
+                        "app-container"
+                    )
+                    .style.display = "block";
+                
+                utenteCorrente =
+                    (await supabaseClient
+                        .auth
+                        .getUser()).data.user;
+
+                caricaCatalogo();
+
+            }
+
+        }
+    );
+
+document
+    .getElementById(
+        "logout-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            await supabaseClient
+                .auth
+                .signOut();
+
+            document
+                .getElementById(
+                    "app-container"
+                )
+                .style.display = "none";
+
+            document
+                .getElementById(
+                    "auth-container"
+                )
+                .style.display = "flex";
+
+        }
+    );
+
+document
+    .getElementById(
+        "reset-password-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const email =
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value;
+
+            if (!email) {
+
+                alert(
+                    "Inserisci prima la tua email."
+                );
+
+                return;
+            }
+
+            const { error } =
+                await supabaseClient
+                    .auth
+                    .resetPasswordForEmail(
+                        email
+                    );
+
+            if (error) {
+
+                alert(
+                    error.message
+                );
+
+            } else {
+
+                alert(
+                    "Ti abbiamo inviato una email per il reset della password."
+                );
+
+            }
+
+        }
+    );
+
+let utenteCorrente = null;
+
+supabaseClient.auth.getSession()
+    .then(({ data }) => {
+
+        if (data.session) {
+
+            utenteCorrente =
+                data.session.user;
+
+            document
+                .getElementById(
+                    "auth-container"
+                )
+                .style.display = "none";
+
+            document
+                .getElementById(
+                    "app-container"
+                )
+                .style.display = "block";
+            
+            caricaCatalogo();
+        
+        }
+
+    });

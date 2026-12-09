@@ -10,7 +10,8 @@
         "durata": 126,
         "trama": "Tony Stark, brillante inventore e proprietario delle Stark Industries, viene rapito durante una missione in Afghanistan. Costretto a costruire un'arma per i suoi sequestratori, realizza invece una sofisticata armatura che gli permette di fuggire. Tornato negli Stati Uniti, decide di cambiare la propria vita e usare la tecnologia per proteggere gli altri, diventando Iron Man, il primo eroe del Marvel Cinematic Universe.",
         "poster": "assets/poster/001_iron_man.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-iron-man-2008"
     },
     {
         "id": 2,
@@ -23,7 +24,8 @@
         "durata": 112,
         "trama": "Lo scienziato Bruce Banner continua a cercare una cura per liberarsi degli effetti dell'esperimento che lo trasforma nell'incredibile Hulk. Braccato dall'esercito e costretto a vivere in fuga, tenta di controllare il potere che si nasconde dentro di lui. Quando un nuovo nemico ottiene una versione alterata del suo stesso siero, Banner deve scegliere se accettare la propria natura per impedire una minaccia ancora più pericolosa.",
         "poster": "assets/poster/002_the_incredible_hulk.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-the-incredible-hulk-2008"
     },
     {
         "id": 3,
@@ -36,7 +38,8 @@
         "durata": 124,
         "trama": "Dopo aver rivelato al mondo la propria identità, Tony Stark affronta nuove pressioni personali e politiche mentre la tecnologia dell'armatura viene imitata da potenziali avversari. L'arrivo di un nemico legato al passato della sua famiglia mette a rischio la sua eredità e la sicurezza globale. Per proteggere ciò che conta davvero, Stark dovrà spingersi oltre i limiti delle sue invenzioni e delle sue capacità.",
         "poster": "assets/poster/003_iron_man_2.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-iron-man-2-2010"
     },
     {
         "id": 4,
@@ -49,7 +52,8 @@
         "durata": 115,
         "trama": "Thor, potente guerriero di Asgard e figlio di Odino, viene esiliato sulla Terra dopo un gesto impulsivo che minaccia la pace tra i regni. Privato dei suoi poteri e del leggendario martello Mjolnir, dovrà imparare il valore dell'umiltà e del sacrificio. Mentre una minaccia cresce ad Asgard, Thor intraprende un percorso di maturazione che lo porterà a scoprire cosa significa essere davvero degno del proprio potere.",
         "poster": "assets/poster/004_thor.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-thor-2011"
     },
     {
         "id": 5,
@@ -62,7 +66,8 @@
         "durata": 124,
         "trama": "Durante la Seconda Guerra Mondiale, il giovane e determinato Steve Rogers si offre volontario per un esperimento segreto che lo trasforma in un super soldato. Diventato Captain America, combatte contro l'organizzazione Hydra guidata dal temibile Teschio Rosso. Tra missioni pericolose, amicizie e sacrifici, Rogers diventa un simbolo di coraggio e speranza destinato a lasciare un segno nella storia del mondo.",
         "poster": "assets/poster/005_captain_america_first_avenger.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-captain-america-the-first-avenger-2011"
     },
     {
         "id": 6,
@@ -75,7 +80,8 @@
         "durata": 143,
         "trama": "Quando una minaccia proveniente da un altro mondo mette in pericolo la Terra, Nick Fury riunisce alcuni degli eroi più straordinari del pianeta. Iron Man, Captain America, Thor, Hulk, Vedova Nera e Occhio di Falco dovranno superare rivalità e differenze per lavorare insieme. La nascita degli Avengers segna l'inizio di una nuova era di eroi chiamati a difendere il mondo da pericoli sempre più grandi.",
         "poster": "assets/poster/006_the_avengers.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-the-avengers-2012"
     },
     {
         "id": 7,
@@ -88,7 +94,8 @@
         "durata": 130,
         "trama": "Tony Stark affronta le conseguenze degli eventi che hanno cambiato la sua vita e il suo ruolo nel mondo. Mentre una nuova minaccia colpisce le persone che ama e mette alla prova la sua fiducia, deve fare affidamento non solo sulle sue armature ma anche sul proprio ingegno. In una sfida che coinvolge identità, responsabilità e sacrificio, Stark scopre che l'eroe non è definito soltanto dalla tecnologia che indossa.",
         "poster": "assets/poster/007_iron_man_3.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-iron-man-3-2013"
     },
     {
         "id": 8,
@@ -101,7 +108,8 @@
         "durata": 112,
         "trama": "Thor torna a combattere per proteggere i Nove Regni quando un'antica forza oscura minaccia l'equilibrio dell'universo. Per affrontare un nemico più potente di qualunque avversario incontrato in passato, il dio del tuono è costretto a intraprendere una pericolosa missione che coinvolge Asgard e la Terra. Nel corso della sua avventura dovrà compiere scelte difficili per salvare le persone a cui tiene.",
         "poster": "assets/poster/008_thor_the_dark_world.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-thor-the-dark-world-2013"
     },
     {
         "id": 9,
@@ -114,7 +122,8 @@
         "durata": 136,
         "trama": "Dopo gli eventi di New York, Steve Rogers cerca di adattarsi al mondo moderno continuando a servire come Captain America. Quando una grave minaccia colpisce lo S.H.I.E.L.D., Rogers si ritrova coinvolto in una cospirazione che mette in discussione tutto ciò in cui crede. Con l'aiuto di nuovi alleati dovrà affrontare nemici nascosti e scoprire verità capaci di cambiare il futuro dell'intero pianeta.",
         "poster": "assets/poster/009_captain_america_winter_soldier.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-captain-america-the-winter-soldier-2014"
     },
     {
         "id": 10,
@@ -127,7 +136,8 @@
         "durata": 121,
         "trama": "Peter Quill, avventuriero spaziale noto come Star-Lord, entra in possesso di un misterioso manufatto ricercato da forze potenti e pericolose. Per sopravvivere è costretto a collaborare con un gruppo improbabile formato da emarginati, cacciatori di taglie e guerrieri provenienti da mondi diversi. Insieme scoprono che il destino della galassia potrebbe dipendere dalla loro capacità di diventare una vera squadra.",
         "poster": "assets/poster/010_guardians_of_the_galaxy.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-guardians-of-the-galaxy-2014"
     },
     {
         "id": 11,
@@ -140,7 +150,8 @@
         "durata": 141,
         "trama": "Quando Tony Stark sviluppa un programma pensato per proteggere il pianeta da future minacce, un imprevisto mette in pericolo l'intera umanità. Gli Avengers devono riunirsi ancora una volta per affrontare una nuova sfida che minaccia la sicurezza globale. Mentre il gruppo viene messo alla prova da tensioni interne e decisioni difficili, emerge un potente avversario destinato a cambiare il futuro dell'universo Marvel.",
         "poster": "assets/poster/011_avengers_age_of_ultron.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-avengers-age-of-ultron-2015"
     },
     {
         "id": 12,
@@ -153,7 +164,8 @@
         "durata": 117,
         "trama": "Scott Lang, ex detenuto con un grande talento per l'ingegno e la tecnologia, riceve l'opportunità di cambiare la propria vita grazie a una straordinaria invenzione. Dotato di una tuta capace di ridurre le dimensioni del corpo mantenendone la forza, viene coinvolto in una missione che potrebbe avere conseguenze enormi per il futuro. Per diventare un vero eroe dovrà imparare a fidarsi di sé stesso e delle persone che lo circondano.",
         "poster": "assets/poster/012_ant_man.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-ant-man-2015"
     },
     {
         "id": 13,
@@ -166,7 +178,8 @@
         "durata": 147,
         "trama": "Le attività dei supereroi diventano oggetto di un acceso dibattito internazionale e portano alla proposta di un controllo governativo sugli Avengers. Opinioni diverse dividono gli eroi più potenti della Terra, generando tensioni e conflitti senza precedenti. Mentre il gruppo si frammenta, una minaccia nascosta sfrutta la situazione per perseguire i propri obiettivi e mettere in discussione il significato stesso di giustizia e responsabilità.",
         "poster": "assets/poster/013_captain_america_civil_war.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-captain-america-civil-war-2016"
     },
     {
         "id": 14,
@@ -179,7 +192,8 @@
         "durata": 115,
         "trama": "L'ambizioso neurochirurgo Stephen Strange vede la propria vita cambiare radicalmente dopo un grave incidente che compromette la sua carriera. Alla ricerca di una cura, intraprende un viaggio che lo conduce verso conoscenze antiche e poteri straordinari. Scopre così un mondo nascosto fatto di dimensioni misteriose e forze arcane. Per proteggere la realtà da pericoli sconosciuti dovrà abbracciare un destino molto diverso da quello che aveva immaginato.",
         "poster": "assets/poster/014_doctor_strange.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-doctor-strange-2016"
     },
     {
         "id": 15,
@@ -192,7 +206,8 @@
         "durata": 136,
         "trama": "I Guardiani della Galassia continuano le loro avventure attraversando l'universo e affrontando nuove minacce. Mentre cercano di mantenere unita la squadra, emergono segreti legati al passato di Peter Quill che potrebbero cambiare per sempre la sua vita. Tra battaglie spettacolari, alleanze imprevedibili e scoperte sorprendenti, il gruppo dovrà imparare ancora una volta il valore della famiglia e della fiducia reciproca.",
         "poster": "assets/poster/015_guardians_of_the_galaxy_vol_2.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-guardians-of-the-galaxy-vol-2-2017"
     },
     {
         "id": 16,
@@ -205,7 +220,8 @@
         "durata": 133,
         "trama": "Dopo aver aiutato gli Avengers, il giovane Peter Parker cerca di conciliare la vita quotidiana di studente con quella di supereroe. Sotto l'occhio vigile di Tony Stark, desidera dimostrare il proprio valore affrontando minacce sempre più grandi. Quando una nuova tecnologia finisce nelle mani sbagliate, Peter si trova coinvolto in una situazione più pericolosa del previsto e deve imparare cosa significa essere davvero un eroe.",
         "poster": "assets/poster/016_spider_man_homecoming.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-spider-man-homecoming-2017"
     },
     {
         "id": 17,
@@ -218,7 +234,8 @@
         "durata": 130,
         "trama": "Thor si ritrova lontano da Asgard e privato del suo potente martello mentre una nuova minaccia incombe sul suo regno. Per fermare la distruzione della propria casa deve affrontare sfide impreviste e stringere alleanze inaspettate. Mentre antichi segreti vengono alla luce, il dio del tuono scopre che la vera forza di un sovrano non dipende soltanto dalle armi che impugna, ma dalle scelte che compie.",
         "poster": "assets/poster/017_thor_ragnarok.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-thor-ragnarok-2017"
     },
     {
         "id": 18,
@@ -231,7 +248,8 @@
         "durata": 134,
         "trama": "Dopo la morte del padre, T'Challa torna nel regno di Wakanda per assumerne la guida e il ruolo di Black Panther. Mentre cerca di proteggere il proprio popolo e preservare l'equilibrio della nazione più avanzata del mondo, emergono minacce legate al passato che mettono in discussione tradizioni e responsabilità. Per difendere Wakanda dovrà trovare il giusto equilibrio tra dovere, leadership e cambiamento.",
         "poster": "assets/poster/018_black_panther.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-black-panther-2018"
     },
     {
         "id": 19,
@@ -244,7 +262,8 @@
         "durata": 149,
         "trama": "Una minaccia proveniente dallo spazio spinge gli Avengers e i loro alleati a unirsi per affrontare una sfida senza precedenti. Mentre diversi gruppi di eroi operano in luoghi differenti dell'universo, il destino della Terra e di molte altre civiltà è appeso a un filo. La corsa contro il tempo porta personaggi provenienti da mondi diversi a collaborare nel tentativo di evitare conseguenze devastanti.",
         "poster": "assets/poster/019_avengers_infinity_war.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-avengers-infinity-war-2018"
     },
     {
         "id": 20,
@@ -257,7 +276,8 @@
         "durata": 118,
         "trama": "Scott Lang cerca di mantenere un equilibrio tra la vita familiare e il suo ruolo di supereroe quando una nuova missione lo richiama all'azione. Insieme a Hope van Dyne e ai loro alleati, esplora tecnologie avanzate e misteri legati al Regno Quantico. La squadra si trova così coinvolta in un'avventura che amplia i confini della conoscenza scientifica e apre la strada a nuove scoperte.",
         "poster": "assets/poster/020_ant_man_and_the_wasp.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-ant-man-and-the-wasp-2018"
     },
     {
         "id": 21,
@@ -270,7 +290,8 @@
         "durata": 124,
         "trama": "Carol Danvers è una guerriera dotata di straordinari poteri che combatte all'interno di un conflitto interstellare tra due civiltà. Quando una missione la conduce sulla Terra, inizia a scoprire dettagli dimenticati del proprio passato e della propria identità. Affiancata da nuovi alleati, dovrà comprendere il vero significato delle sue capacità e il ruolo che può avere in un universo sempre più minacciato da forze in continua espansione.",
         "poster": "assets/poster/021_captain_marvel.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-captain-marvel-2019"
     },
     {
         "id": 22,
@@ -283,7 +304,8 @@
         "durata": 181,
         "trama": "Dopo gli eventi che hanno sconvolto l'universo, gli Avengers e i loro alleati cercano un modo per affrontare le conseguenze della più grande crisi mai vissuta. Mentre il gruppo tenta di ritrovare speranza e unità, prende forma un piano ambizioso che potrebbe cambiare il destino di miliardi di vite. La missione richiederà coraggio, sacrificio e la collaborazione di eroi provenienti da percorsi molto diversi.",
         "poster": "assets/poster/022_avengers_endgame.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-avengers-endgame-2019"
     },
     {
         "id": 23,
@@ -296,7 +318,8 @@
         "durata": 129,
         "trama": "Peter Parker prova a riprendere una vita normale dopo le recenti battaglie che hanno coinvolto gli Avengers. Durante una vacanza in Europa si ritrova però coinvolto in una nuova minaccia che mette a rischio diverse città. Costretto a conciliare desideri personali e responsabilità da supereroe, Peter deve affrontare sfide impreviste e comprendere cosa significhi raccogliere l'eredità lasciata dagli eroi che lo hanno ispirato.",
         "poster": "assets/poster/023_spider_man_far_from_home.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-spider-man-far-from-home-2019"
     },
     {
         "id": 24,
@@ -309,7 +332,8 @@
         "durata": 134,
         "trama": "Natasha Romanoff si trova ad affrontare eventi legati al proprio passato quando una pericolosa cospirazione la costringe a confrontarsi con vecchi nemici e relazioni irrisolte. In fuga e senza il supporto degli Avengers, la Vedova Nera intraprende una missione personale che la porterà a riscoprire le proprie origini. Il viaggio metterà alla prova le sue capacità e il suo legame con le persone più importanti della sua vita.",
         "poster": "assets/poster/024_black_widow.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-black-widow-2021"
     },
     {
         "id": 25,
@@ -322,7 +346,8 @@
         "durata": 132,
         "trama": "Shang-Chi conduce una vita apparentemente normale cercando di lasciarsi alle spalle il passato, ma eventi inaspettati lo costringono a confrontarsi con la storia della propria famiglia. Intraprende così un'avventura che lo porta a scoprire segreti, antiche tradizioni e poteri leggendari. Tra combattimenti spettacolari e nuove alleanze, dovrà decidere quale strada seguire e quale ruolo avere nel proprio destino.",
         "poster": "assets/poster/025_shang_chi.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-shang-chi-and-the-legend-of-the-ten-rings-2021"
     },
     {
         "id": 26,
@@ -335,7 +360,8 @@
         "durata": 157,
         "trama": "Gli Eterni, una razza di esseri immortali con poteri straordinari, vivono sulla Terra da migliaia di anni osservando l'evoluzione dell'umanità. Dopo una lunga separazione, sono costretti a riunirsi quando una minaccia antica e pericolosa riemerge mettendo in pericolo il pianeta. Mentre affrontano dubbi, responsabilità e legami personali, devono decidere quale ruolo avere nel destino dell'umanità e del mondo che hanno protetto per secoli.",
         "poster": "assets/poster/026_eternals.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-eternals-2021"
     },
     {
         "id": 27,
@@ -348,7 +374,8 @@
         "durata": 148,
         "trama": "La vita di Peter Parker cambia radicalmente quando la sua identità diventa di dominio pubblico. Nel tentativo di proteggere sé stesso e le persone a cui tiene, cerca aiuto per ristabilire la normalità. Tuttavia gli eventi prendono una piega inaspettata e lo costringono ad affrontare conseguenze imprevedibili che mettono in discussione scelte, responsabilità e sacrifici. Peter dovrà trovare la forza per affrontare una sfida senza precedenti.",
         "poster": "assets/poster/027_spider_man_no_way_home.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-spider-man-no-way-home-2021"
     },
     {
         "id": 28,
@@ -361,7 +388,8 @@
         "durata": 126,
         "trama": "Dopo aver approfondito lo studio delle arti mistiche, Stephen Strange si trova ad affrontare minacce sempre più complesse legate alla natura della realtà. Quando eventi straordinari alterano l'equilibrio del multiverso, il Maestro delle Arti Mistiche intraprende un viaggio attraverso mondi sconosciuti e pericolosi. L'avventura lo porterà a confrontarsi con nuove possibilità, alleanze inattese e decisioni in grado di influenzare più universi.",
         "poster": "assets/poster/028_doctor_strange_multiverse_of_madness.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-doctor-strange-in-the-multiverse-of-madness-2022"
     },
     {
         "id": 29,
@@ -374,7 +402,8 @@
         "durata": 119,
         "trama": "Thor affronta una nuova fase della propria vita mentre cerca di ritrovare un equilibrio dopo le recenti battaglie che hanno coinvolto gli Avengers. La sua ricerca viene però interrotta dall'arrivo di una minaccia determinata a mettere in pericolo dèi e civiltà. Per affrontarla dovrà stringere nuove alleanze e confrontarsi con persone importanti del proprio passato, intraprendendo un viaggio che metterà alla prova forza, responsabilità e identità.",
         "poster": "assets/poster/029_thor_love_and_thunder.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-thor-love-and-thunder-2022"
     },
     {
         "id": 30,
@@ -387,7 +416,8 @@
         "durata": 161,
         "trama": "Dopo gli eventi che hanno cambiato Wakanda, il regno africano più avanzato del mondo affronta nuove sfide sia all'interno sia all'esterno dei propri confini. Mentre i suoi leader cercano di proteggere il futuro della nazione, emergono tensioni e minacce che rischiano di compromettere gli equilibri internazionali. In un periodo di trasformazione e incertezza, Wakanda dovrà trovare la forza per affrontare una nuova era e difendere la propria eredità.",
         "poster": "assets/poster/030_black_panther_wakanda_forever.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-black-panther-wakanda-forever-2022"
     },
     {
         "id": 31,
@@ -400,7 +430,8 @@
         "durata": 124,
         "trama": "Scott Lang e Hope van Dyne proseguono le proprie attività come supereroi mentre collaborano con la famiglia Pym allo studio di nuove tecnologie legate al Regno Quantico. Un evento inaspettato li trascina in una dimensione sconosciuta, popolata da civiltà e minacce straordinarie. Per trovare una via di ritorno dovranno esplorare territori inesplorati, affrontare pericoli imprevedibili e confrontarsi con una figura destinata ad avere un ruolo cruciale nel futuro del multiverso.",
         "poster": "assets/poster/031_ant_man_quantumania.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-ant-man-and-the-wasp-quantumania-2023"
     },
     {
         "id": 32,
@@ -413,7 +444,8 @@
         "durata": 150,
         "trama": "I Guardiani della Galassia cercano di adattarsi a una nuova fase della loro vita su Knowhere, ma una minaccia imprevista costringe la squadra a tornare in azione. Durante una missione particolarmente delicata emergono dettagli importanti sul passato di uno dei membri del gruppo. Tra viaggi nello spazio, nuove alleanze e sfide personali, i Guardiani affrontano un'avventura che mette alla prova il valore dell'amicizia e della famiglia che hanno costruito insieme.",
         "poster": "assets/poster/032_guardians_of_the_galaxy_vol_3.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-guardians-of-the-galaxy-vol-3-2023"
     },
     {
         "id": 33,
@@ -426,7 +458,8 @@
         "durata": 105,
         "trama": "Carol Danvers, Kamala Khan e Monica Rambeau scoprono di essere misteriosamente collegate da un fenomeno che altera le loro capacità. Ogni volta che usano i propri poteri rischiano infatti di scambiarsi di posto, costringendole a collaborare per comprendere l'origine del problema. Mentre una nuova minaccia mette in pericolo diversi mondi, le tre eroine devono imparare a lavorare come una squadra per proteggere l'equilibrio dell'universo.",
         "poster": "assets/poster/033_the_marvels.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-the-marvels-2023"
     },
     {
         "id": 34,
@@ -439,7 +472,8 @@
         "durata": 127,
         "trama": "Wade Wilson conduce una vita apparentemente tranquilla quando un evento inaspettato lo costringe a intraprendere una nuova avventura. Durante il suo viaggio incontra un alleato proveniente da un passato complesso e affronta sfide che attraversano realtà diverse. Tra azione, umorismo e situazioni imprevedibili, i due protagonisti si trovano coinvolti in una missione che potrebbe influenzare il destino di più universi.",
         "poster": "assets/poster/034_deadpool_wolverine.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-deadpool-wolverine-2024"
     },
     {
         "id": 35,
@@ -452,7 +486,8 @@
         "durata": 118,
         "trama": "Sam Wilson ha assunto il ruolo di Captain America e si trova ad affrontare nuove responsabilità in un contesto internazionale sempre più instabile. Quando un evento di portata globale minaccia gli equilibri politici e la sicurezza mondiale, è costretto a indagare su una complessa rete di interessi e conflitti. Per difendere i valori in cui crede dovrà affrontare sfide che metteranno alla prova il suo coraggio e la sua leadership.",
         "poster": "assets/poster/035_captain_america_brave_new_world.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-captain-america-brave-new-world-2025"
     },
     {
         "id": 36,
@@ -465,6 +500,7 @@
         "durata": 126,
         "trama": "Un gruppo formato da individui provenienti da percorsi molto diversi viene coinvolto in una pericolosa missione che nessun altro è disposto ad affrontare. Costretti a collaborare nonostante caratteri e obiettivi spesso contrastanti, i membri della squadra devono confrontarsi con il proprio passato e con le conseguenze delle scelte compiute nel corso degli anni. In una situazione sempre più complessa, il gruppo cerca di trovare un equilibrio tra sopravvivenza, fiducia reciproca e possibilità di redenzione.",
         "poster": "assets/poster/036_thunderbolts.jpg",
-        "completato": false
+        "completato": false,
+        "content_id": "movie-thunderbolts-2025"
     }
 ]
