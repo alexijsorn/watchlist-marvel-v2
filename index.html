@@ -149,25 +149,41 @@
 
         <div id="user-info">
 
-            <span id="user-display-name">
-                Utente
-            </span>
+            <div id="user-welcome">
 
-            <button id="logout-btn">
-                Logout
-            </button>
+                <span id="user-greeting">
+                    Ciao
+                </span>
 
-            <button id="change-display-name-btn" class="link-account" type="button">
-                Cambia nome
-            </button>
+                <strong id="user-display-name">
+                    Utente
+                </strong>
 
-            <button id="change-password-btn" class="link-account" type="button">
-                Cambia password
-            </button>
+                <span id="user-tagline">
+                    Il tuo universo Marvel ti aspetta.
+                </span>
 
-            <button id="account-info-btn" class="account-info-action" type="button">
-                Informazioni account
-            </button>
+                <button id="account-info-btn" class="account-info-action" type="button">
+                    Informazioni account
+                </button>
+
+            </div>
+
+            <div id="user-actions">
+
+                <button id="logout-btn">
+                    LOGOUT
+                </button>
+
+                <button id="change-display-name-btn" class="link-account" type="button">
+                    Cambia nome
+                </button>
+
+                <button id="change-password-btn" class="link-account" type="button">
+                    Cambia password
+                </button>
+
+            </div>
 
         </div>
         
@@ -270,7 +286,7 @@
 >
     <h2 id="account-info-dialog-title">Informazioni account</h2>
     <p id="account-info-dialog-description" class="account-dialog-description">
-        Dati associati al tuo account.
+        Dati associati al tuo profilo.
     </p>
 
     <dl class="account-info-list">
@@ -296,7 +312,7 @@
     <section id="statistiche">
 
         <div>
-            <h3>Film Totali</h3>
+            <h3>Film e serie TV totali</h3>
             <p id="film-totali">0</p>
         </div>
 
@@ -358,18 +374,62 @@
     >
 
     <label class="visually-hidden" for="filtro-stato">Stato</label>
-    <select id="filtro-stato">
+    <select id="filtro-stato" hidden aria-hidden="true" tabindex="-1">
         <option>Tutti</option>
         <option>Da vedere</option>
         <option>Completati</option>
     </select>
+    <div class="filtro-menu" data-filtro-menu="filtro-stato">
+        <button
+            class="filtro-menu-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="filtro-stato-menu"
+        >
+            Tutti
+        </button>
+        <div
+            id="filtro-stato-menu"
+            class="filtro-menu-list"
+            role="listbox"
+            aria-label="Stato"
+            hidden
+        >
+            <button type="button" role="option" data-value="Tutti" aria-selected="true">Tutti</button>
+            <button type="button" role="option" data-value="Da vedere" aria-selected="false">Da vedere</button>
+            <button type="button" role="option" data-value="Completati" aria-selected="false">Completati</button>
+        </div>
+    </div>
 
     <label class="visually-hidden" for="filtro-saga">Saga</label>
-    <select id="filtro-saga">
+    <select id="filtro-saga" hidden aria-hidden="true" tabindex="-1">
         <option>Tutte le saghe</option>
         <option>Saga dell'Infinito</option>
         <option>Saga del Multiverso</option>
     </select>
+    <div class="filtro-menu" data-filtro-menu="filtro-saga">
+        <button
+            class="filtro-menu-trigger"
+            type="button"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="filtro-saga-menu"
+        >
+            Tutte le saghe
+        </button>
+        <div
+            id="filtro-saga-menu"
+            class="filtro-menu-list"
+            role="listbox"
+            aria-label="Saga"
+            hidden
+        >
+            <button type="button" role="option" data-value="Tutte le saghe" aria-selected="true">Tutte le saghe</button>
+            <button type="button" role="option" data-value="Saga dell'Infinito" aria-selected="false">Saga dell'Infinito</button>
+            <button type="button" role="option" data-value="Saga del Multiverso" aria-selected="false">Saga del Multiverso</button>
+        </div>
+    </div>
 
 </section>
 

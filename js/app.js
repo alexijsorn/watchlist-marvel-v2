@@ -691,6 +691,116 @@ const filtroSaga =
         "filtro-saga"
     );
 
+function configuraMenuFiltro(
+    select
+) {
+    const contenitore =
+        document.querySelector(
+            `[data-filtro-menu="${select.id}"]`
+        );
+
+    const pulsante =
+        contenitore.querySelector(
+            ".filtro-menu-trigger"
+        );
+
+    const menu =
+        contenitore.querySelector(
+            ".filtro-menu-list"
+        );
+
+    const opzioni =
+        Array.from(
+            menu.querySelectorAll(
+                "[role='option']"
+            )
+        );
+
+    function aggiornaSelezione() {
+        pulsante.textContent =
+            select.value;
+
+        opzioni.forEach(
+            opzione => {
+                opzione.setAttribute(
+                    "aria-selected",
+                    String(
+                        opzione.dataset.value ===
+                        select.value
+                    )
+                );
+            }
+        );
+    }
+
+    function chiudiMenu() {
+        menu.hidden = true;
+        pulsante.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+    }
+
+    pulsante.addEventListener(
+        "click",
+        () => {
+            const apre =
+                menu.hidden;
+
+            menu.hidden = !apre;
+            pulsante.setAttribute(
+                "aria-expanded",
+                String(apre)
+            );
+        }
+    );
+
+    opzioni.forEach(
+        opzione => {
+            opzione.addEventListener(
+                "click",
+                () => {
+                    select.value =
+                        opzione.dataset.value;
+                    select.dispatchEvent(
+                        new Event(
+                            "change",
+                            {
+                                bubbles: true
+                            }
+                        )
+                    );
+                    aggiornaSelezione();
+                    chiudiMenu();
+                }
+            );
+        }
+    );
+
+    document.addEventListener(
+        "click",
+        evento => {
+            if (
+                !contenitore.contains(
+                    evento.target
+                )
+            ) {
+                chiudiMenu();
+            }
+        }
+    );
+
+    aggiornaSelezione();
+}
+
+configuraMenuFiltro(
+    filtroStato
+);
+
+configuraMenuFiltro(
+    filtroSaga
+);
+
 const ricercaFilm =
     document.getElementById(
         "ricerca-film"
