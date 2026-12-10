@@ -15,46 +15,97 @@
 <section id="auth-container">
 
     <div class="auth-card">
+    
+        <div id="auth-login-form">
+        
+            <div class="auth-logo">
 
-        <div class="auth-logo">
+                <span class="auth-watchlist">
+                    WATCHLIST
+                </span>
 
-            <span class="auth-watchlist">
-                WATCHLIST
-            </span>
+                <span class="auth-marvel">
+                    MARVEL
+                </span>
 
-            <span class="auth-marvel">
-                MARVEL
-            </span>
+                <span class="auth-mcu">
+                    MARVEL CINEMATIC UNIVERSE
+                </span>
 
-            <span class="auth-mcu">
-                MARVEL CINEMATIC UNIVERSE
-            </span>
+            </div>
+            
+            <input
+                type="email"
+                id="email"
+                placeholder="Email"
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+            >
+
+            <button id="login-btn">
+                Accedi
+            </button>
+
+            <button id="signup-btn" class="btn-secondario">
+                Registrati
+            </button>
+
+            <button id="reset-password-btn" class="link-reset">
+                Password dimenticata?
+            </button>
 
         </div>
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Email"
-        >
+        <div id="auth-register-form">
 
-        <input
-            type="password"
-            id="password"
-            placeholder="Password"
-        >
+            <div class="auth-logo">
 
-        <button id="login-btn">
-            Accedi
-        </button>
+                <span class="auth-watchlist">
+                    WATCHLIST
+                </span>
 
-        <button id="signup-btn" class="btn-secondario">
-            Registrati
-        </button>
+                <span class="auth-marvel">
+                    MARVEL
+                </span>
 
-        <button id="reset-password-btn" class="link-reset">
-            Password dimenticata?
-        </button>
+                <span class="auth-mcu">
+                    MARVEL CINEMATIC UNIVERSE
+                </span>
+
+            </div>
+
+            <input
+                type="text"
+                id="register-display-name"
+                placeholder="Nome"
+            />
+
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Email"
+            />
+
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Password"
+            />
+
+            <button id="register-btn">
+                Crea account
+            </button>
+
+            <button id="back-to-login-btn"
+                    class="btn-secondario">
+                Torna al login
+            </button>
+
+        </div>
 
     </div>
 
@@ -80,10 +131,26 @@
             MARVEL CINEMATIC UNIVERSE
         </p>
 
-        <button id="logout-btn">
-            Logout
-        </button>
+        <div id="user-info">
 
+            <span id="user-display-name">
+                Utente
+            </span>
+
+            <button id="logout-btn">
+                Logout
+            </button>
+
+            <button id="change-display-name-btn" class="link-account">
+                Cambia nome
+            </button>
+
+            <button id="change-password-btn" class="link-account">
+                Cambia password
+            </button>
+
+        </div>
+        
     </div>
 
 </header>

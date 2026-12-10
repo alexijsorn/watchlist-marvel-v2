@@ -1600,12 +1600,38 @@ box-shadow:
         rgba(230,36,41,0.70) !important;
 }
 
-#logout-btn {
+#user-display-name {
     position: absolute;
+
+    top: 7.5px;
+    right: 150px;
+
+    color: rgba(255,255,255,0.70);
+
+    font-size: 1rem;
+    font-weight: 500;
+
+    letter-spacing: 1.25px;
+
+    margin-bottom: 4px;
+
+    margin-right: 25px;
+}
+
+#user-info {   
+    position: absolute;
+
     top: 25px;
     right: 25px;
 
-    padding: 5px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#logout-btn {
+    padding: 10px 40px;
 
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 999px;
@@ -1613,7 +1639,7 @@ box-shadow:
     background: rgba(0,0,0,0.20);
     color: white;
 
-    font-size: 0.85rem;
+    font-size: 1rem;
     font-weight: 250;
     letter-spacing: 1px;
 
@@ -1681,8 +1707,12 @@ box-shadow:
 
     box-shadow: none !important;
 
-    width: auto !important;
+    width: 100%;
 
+    display: block;
+
+    text-align: center;
+    
     padding: 0 !important;
 
     margin-top: 10px;
@@ -1730,4 +1760,31 @@ box-shadow:
     100% {
         transform: scale(1);
     }
+}
+
+.link-account {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+
+    padding: 0 !important;
+
+    color: rgba(255,255,255,0.25);
+
+    font-size: 0.9rem;
+    font-weight: 250;
+
+    cursor: pointer;
+
+    position: relative;
+    left: -10px;
+}
+
+.link-account:hover {
+    color: rgba(255,255,255,0.50);
+
+}
+
+#auth-register-form {
+    display: none;
 }

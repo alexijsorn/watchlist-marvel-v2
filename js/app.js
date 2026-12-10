@@ -630,23 +630,87 @@ document
     )
     .addEventListener(
         "click",
+        () => {
+
+            document
+                .getElementById(
+                    "auth-login-form"
+                )
+                .style.display = "none";
+
+            document
+                .getElementById(
+                    "auth-register-form"
+                )
+                .style.display = "block";
+
+        }
+    );
+
+document
+    .getElementById(
+        "back-to-login-btn"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            document
+                .getElementById(
+                    "auth-register-form"
+                )
+                .style.display = "none";
+
+            document
+                .getElementById(
+                    "auth-login-form"
+                )
+                .style.display = "block";
+
+        }
+    );
+
+document
+    .getElementById(
+        "register-btn"
+    )
+    .addEventListener(
+        "click",
         async () => {
+
+            const displayName =
+                document
+                    .getElementById(
+                        "register-display-name"
+                    )
+                    .value;
 
             const email =
                 document
                     .getElementById(
-                        "email"
+                        "register-email"
                     )
                     .value;
 
             const password =
                 document
                     .getElementById(
-                        "password"
+                        "register-password"
                     )
                     .value;
 
-            const { error } =
+            if (
+                !displayName.trim()
+            ) {
+
+                alert(
+                    "Inserisci un nome."
+                );
+
+                return;
+            }
+
+            const { data, error } =
                 await supabaseClient
                     .auth
                     .signUp({
@@ -654,19 +718,67 @@ document
                         password
                     });
 
-            if (error) {
-
-                alert(
-                    error.message
-                );
-
-            } else {
-
-                alert(
-                    "Controlla la tua email per confermare la registrazione."
-                );
-
+            if (!data.user) {
+                return;
             }
+
+            const { error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .insert({
+                        user_id:
+                            data.user.id,
+
+                        display_name:
+                            displayName
+                    });
+
+            if (profileError) {
+
+                console.error(
+                    profileError
+                );
+
+                alert(
+                    "Errore durante la creazione del profilo."
+                );
+
+                return;
+            }
+
+            alert(
+                "Controlla la tua email per confermare la registrazione."
+            );
+
+            document
+                .getElementById(
+                    "auth-register-form"
+                )
+                .style.display = "none";
+
+            document
+                .getElementById(
+                    "auth-login-form"
+                )
+                .style.display = "block";
+
+            document
+                .getElementById(
+                    "register-display-name"
+                )
+                .value = "";
+
+            document
+                .getElementById(
+                    "register-email"
+                )
+                .value = "";
+
+            document
+                .getElementById(
+                    "register-password"
+                )
+                .value = "";
 
         }
     );
@@ -725,6 +837,26 @@ document
                     (await supabaseClient
                         .auth
                         .getUser()).data.user;
+                
+                const { data: profileData } =
+                    await supabaseClient
+                        .from("profiles")
+                        .select("display_name")
+                        .eq(
+                            "user_id",
+                            utenteCorrente.id
+                        )
+                        .single();
+
+                if (profileData) {
+
+                    document
+                        .getElementById(
+                            "user-display-name"
+                        )
+                        .textContent =
+                            profileData.display_name;
+                }
 
                 caricaCatalogo();
 
@@ -808,15 +940,132 @@ document
         }
     );
 
+document
+    .getElementById(
+        "change-password-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const nuovaPassword =
+                prompt(
+                    "Inserisci la nuova password"
+                );
+
+            if (
+                !nuovaPassword
+            ) {
+                return;
+            }
+
+            const { error } =
+                await supabaseClient
+                    .auth
+                    .updateUser({
+                        password:
+                            nuovaPassword
+                    });
+
+            if (error) {
+
+                alert(
+                    error.message
+                );
+
+            } else {
+
+                alert(
+                    "Password aggiornata correttamente."
+                );
+
+            }
+
+        }
+    );
+
+document
+    .getElementById(
+        "change-display-name-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const nuovoNome =
+                prompt(
+                    "Inserisci il nuovo nome"
+                );
+
+            if (!nuovoNome) {
+                return;
+            }
+
+            const { error } =
+                await supabaseClient
+                    .from("profiles")
+                    .update({
+                        display_name:
+                            nuovoNome
+                    })
+                    .eq(
+                        "user_id",
+                        utenteCorrente.id
+                    );
+
+            if (error) {
+
+                alert(
+                    error.message
+                );
+
+            } else {
+
+                document
+                    .getElementById(
+                        "user-display-name"
+                    )
+                    .textContent =
+                        nuovoNome;
+
+                alert(
+                    "Nome aggiornato correttamente."
+                );
+
+            }
+
+        }
+    );
+
 let utenteCorrente = null;
 
 supabaseClient.auth.getSession()
-    .then(({ data }) => {
+    .then(async ({ data }) => {
 
         if (data.session) {
 
             utenteCorrente =
                 data.session.user;
+
+            const { data: profileData } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("display_name")
+                    .eq(
+                        "user_id",
+                        utenteCorrente.id
+                    )
+                    .single();
+
+            if (profileData) {
+
+                document
+                    .getElementById(
+                        "user-display-name"
+                    )
+                    .textContent =
+                        profileData.display_name;
+            }
 
             document
                 .getElementById(
