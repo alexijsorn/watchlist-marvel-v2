@@ -977,6 +977,7 @@ async function attivaSessione(user) {
         );
 
     nomeUtente.textContent = "Utente";
+    nomeVisualizzatoCorrente = "";
 
     try {
         const { data: profileData, error } =
@@ -991,6 +992,8 @@ async function attivaSessione(user) {
         }
 
         if (profileData && profileData.display_name) {
+            nomeVisualizzatoCorrente =
+                profileData.display_name;
             nomeUtente.textContent =
                 profileData.display_name;
         }
@@ -1088,6 +1091,7 @@ document
                 progressCacheUserId = null;
                 progressCacheFetchedAt = 0;
                 completatiCache = [];
+                nomeVisualizzatoCorrente = "";
 
                 document
                     .getElementById(
@@ -1173,43 +1177,207 @@ document
     )
     .addEventListener(
         "click",
-        async () => {
-
-            const nuovaPassword =
-                prompt(
-                    "Inserisci la nuova password"
+        () => {
+            const form =
+                document.getElementById(
+                    "change-password-form"
                 );
 
-            if (
-                !nuovaPassword
-            ) {
+            form.reset();
+            document.getElementById(
+                "change-password-message"
+            ).textContent = "";
+            document
+                .getElementById("change-password-dialog")
+                .showModal();
+            document
+                .getElementById("current-password-input")
+                .focus();
+        }
+    );
+
+document
+    .getElementById("cancel-change-password-btn")
+    .addEventListener(
+        "click",
+        () => {
+            document
+                .getElementById("change-password-dialog")
+                .close();
+        }
+    );
+
+document
+    .getElementById("change-password-form")
+    .addEventListener(
+        "input",
+        () => {
+            document.getElementById(
+                "change-password-message"
+            ).textContent = "";
+            document
+                .getElementById("confirm-password-input")
+                .setCustomValidity("");
+        }
+    );
+
+document
+    .getElementById("change-password-form")
+    .addEventListener(
+        "submit",
+        async evento => {
+            evento.preventDefault();
+
+            const passwordAttuale =
+                document.getElementById(
+                    "current-password-input"
+                ).value;
+            const nuovaPassword =
+                document.getElementById(
+                    "new-password-input"
+                ).value;
+            const confermaPassword =
+                document.getElementById(
+                    "confirm-password-input"
+                );
+            const messaggio =
+                document.getElementById(
+                    "change-password-message"
+                );
+            const pulsanteSalva =
+                document.getElementById(
+                    "save-change-password-btn"
+                );
+            const pulsanteAnnulla =
+                document.getElementById(
+                    "cancel-change-password-btn"
+                );
+
+            if (nuovaPassword !== confermaPassword.value) {
+                messaggio.textContent =
+                    "Le nuove password non coincidono.";
+                confermaPassword.setCustomValidity(
+                    "Le nuove password non coincidono."
+                );
+                confermaPassword.reportValidity();
                 return;
             }
 
+            if (!utenteCorrente || !utenteCorrente.email) {
+                messaggio.textContent =
+                    "La sessione non è più attiva. Accedi di nuovo.";
+                return;
+            }
+
+            pulsanteSalva.disabled = true;
+            pulsanteAnnulla.disabled = true;
+
             try {
+                const { data: verificaData, error: verificaErrore } =
+                    await supabaseClient
+                        .auth
+                        .signInWithPassword({
+                            email: utenteCorrente.email,
+                            password: passwordAttuale
+                        });
+
+                if (verificaErrore) {
+                    throw verificaErrore;
+                }
+
+                if (
+                    !verificaData.user ||
+                    verificaData.user.id !== utenteCorrente.id
+                ) {
+                    throw new Error(
+                        "Non è stato possibile verificare l'account corrente."
+                    );
+                }
+
                 const { error } =
                     await supabaseClient
                         .auth
                         .updateUser({
-                            password:
-                                nuovaPassword
+                            password: nuovaPassword
                         });
 
                 if (error) {
                     throw error;
                 }
 
+                document
+                    .getElementById("change-password-form")
+                    .reset();
+                document
+                    .getElementById("change-password-dialog")
+                    .close();
                 alert(
                     "Password aggiornata correttamente."
                 );
             } catch (errore) {
                 console.error(errore);
-                alert(
+                messaggio.textContent =
                     errore.message ||
-                    "Errore durante l'aggiornamento della password."
+                    "Errore durante l'aggiornamento della password.";
+            } finally {
+                pulsanteSalva.disabled = false;
+                pulsanteAnnulla.disabled = false;
+            }
+        }
+    );
+
+document
+    .getElementById("account-info-btn")
+    .addEventListener(
+        "click",
+        () => {
+            if (!utenteCorrente) {
+                alert(
+                    "La sessione non è più attiva. Accedi di nuovo."
                 );
+                return;
             }
 
+            const dataCreazione =
+                utenteCorrente.created_at
+                    ? new Date(utenteCorrente.created_at)
+                    : null;
+            const dataCreazioneFormattata =
+                dataCreazione &&
+                !Number.isNaN(dataCreazione.getTime())
+                    ? new Intl.DateTimeFormat(
+                        "it-IT",
+                        {
+                            day: "numeric",
+                            month: "long",
+                            year: "numeric"
+                        }
+                    ).format(dataCreazione)
+                    : "Non disponibile";
+
+            document.getElementById(
+                "account-info-email"
+            ).textContent =
+                utenteCorrente.email ||
+                "Non disponibile";
+            document.getElementById(
+                "account-info-created-at"
+            ).textContent =
+                dataCreazioneFormattata;
+            document
+                .getElementById("account-info-dialog")
+                .showModal();
+        }
+    );
+
+document
+    .getElementById("close-account-info-btn")
+    .addEventListener(
+        "click",
+        () => {
+            document
+                .getElementById("account-info-dialog")
+                .close();
         }
     );
 
@@ -1219,32 +1387,116 @@ document
     )
     .addEventListener(
         "click",
-        async () => {
-
-            const nuovoNome =
-                prompt(
-                    "Inserisci il nuovo nome"
+        () => {
+            const inputNome =
+                document.getElementById(
+                    "display-name-input"
                 );
 
-            if (nuovoNome === null) {
-                return;
-            }
+            inputNome.value =
+                nomeVisualizzatoCorrente;
+            inputNome.setCustomValidity("");
+            document.getElementById(
+                "display-name-message"
+            ).textContent = "";
+            document.getElementById(
+                "display-name-dialog"
+            ).showModal();
+            inputNome.focus();
+        }
+    );
 
+document
+    .getElementById("cancel-display-name-btn")
+    .addEventListener(
+        "click",
+        () => {
+            document
+                .getElementById("display-name-dialog")
+                .close();
+        }
+    );
+
+function abilitaChiusuraConEscape(dialogo) {
+    dialogo.addEventListener(
+        "keydown",
+        evento => {
+            if (evento.key === "Escape") {
+                evento.preventDefault();
+
+                const pulsanteInvio =
+                    dialogo.querySelector(
+                        "button[type='submit']"
+                    );
+
+                if (!pulsanteInvio || !pulsanteInvio.disabled) {
+                    dialogo.close();
+                }
+            }
+        }
+    );
+}
+
+abilitaChiusuraConEscape(
+    document.getElementById("display-name-dialog")
+);
+abilitaChiusuraConEscape(
+    document.getElementById("change-password-dialog")
+);
+abilitaChiusuraConEscape(
+    document.getElementById("account-info-dialog")
+);
+
+document
+    .getElementById("display-name-input")
+    .addEventListener(
+        "input",
+        evento => {
+            evento.currentTarget.setCustomValidity("");
+        }
+    );
+
+document
+    .getElementById("display-name-form")
+    .addEventListener(
+        "submit",
+        async evento => {
+            evento.preventDefault();
+
+            const inputNome =
+                document.getElementById(
+                    "display-name-input"
+                );
             const nomeNormalizzato =
-                nuovoNome.trim();
+                inputNome.value.trim();
+            const messaggio =
+                document.getElementById(
+                    "display-name-message"
+                );
+            const pulsanteSalva =
+                document.getElementById(
+                    "save-display-name-btn"
+                );
 
             if (!nomeNormalizzato) {
-                alert("Il nome non può essere vuoto.");
+                inputNome.setCustomValidity(
+                    "Inserisci un nome visualizzato."
+                );
+                inputNome.reportValidity();
                 return;
             }
 
             if (!utenteCorrente) {
-                alert("La sessione non è più attiva.");
+                messaggio.textContent =
+                    "La sessione non è più attiva. Accedi di nuovo.";
                 return;
             }
 
+            messaggio.textContent = "";
+            pulsanteSalva.disabled = true;
+
             try {
-                const { error } =
+                const { data, error } =
                     await supabaseClient
                         .from("profiles")
                         .update({
@@ -1254,10 +1506,18 @@ document
                         .eq(
                             "user_id",
                             utenteCorrente.id
-                        );
+                        )
+                        .select("user_id")
+                        .single();
 
                 if (error) {
                     throw error;
+                }
+
+                if (!data) {
+                    throw new Error(
+                        "Il profilo non è stato trovato."
+                    );
                 }
 
                 document
@@ -1266,22 +1526,24 @@ document
                     )
                     .textContent =
                         nomeNormalizzato;
-
-                alert(
-                    "Nome aggiornato correttamente."
-                );
+                nomeVisualizzatoCorrente =
+                    nomeNormalizzato;
+                document
+                    .getElementById("display-name-dialog")
+                    .close();
             } catch (errore) {
                 console.error(errore);
-                alert(
+                messaggio.textContent =
                     errore.message ||
-                    "Errore durante l'aggiornamento del nome."
-                );
+                    "Errore durante l'aggiornamento del nome.";
+            } finally {
+                pulsanteSalva.disabled = false;
             }
-
         }
     );
 
 let utenteCorrente = null;
+let nomeVisualizzatoCorrente = "";
 
 document.addEventListener(
     "visibilitychange",

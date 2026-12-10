@@ -1689,6 +1689,207 @@ box-shadow:
 
 }
 
+.account-info-action {
+    padding: 8px 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8f1118, #e62429);
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(230,36,41,0.25);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.account-info-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 9px 24px rgba(230,36,41,0.4);
+}
+
+.account-info-action:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    header {
+        padding: 20px 16px 16px;
+    }
+
+    .titolo-watchlist {
+        letter-spacing: clamp(6px, 2.4vw, 12px);
+    }
+
+    .titolo-marvel {
+        font-size: clamp(3.2rem, 14vw, 5rem);
+    }
+
+    .titolo-mcu {
+        padding-bottom: 12px;
+        font-size: clamp(0.65rem, 3.2vw, 1rem);
+        letter-spacing: 1px;
+        word-spacing: 2px;
+    }
+
+    #user-info {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        width: 100%;
+        margin-top: 12px;
+        gap: 8px;
+    }
+
+    #user-display-name {
+        position: static;
+        grid-column: 1 / -1;
+        margin: 0;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    #logout-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 9px 16px;
+    }
+
+    #user-info .link-account {
+        position: static;
+        left: auto;
+        width: 100%;
+        min-height: 42px;
+        padding: 8px !important;
+        color: rgba(255,255,255,0.82);
+        background: rgba(0,0,0,0.18) !important;
+        border: 1px solid rgba(255,255,255,0.18) !important;
+        border-radius: 999px;
+    }
+
+    #account-info-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #account-info-btn:hover {
+        color: #ffffff;
+    }
+}
+
+.account-dialog {
+    width: min(440px, calc(100vw - 32px));
+    margin: auto;
+    padding: 28px;
+
+    color: #ffffff;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(24,27,34,0.98),
+            rgba(12,15,22,0.98)
+        );
+    border: 1px solid rgba(230,36,41,0.45);
+    border-radius: 20px;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+}
+
+.account-dialog::backdrop {
+    background: rgba(5,5,10,0.78);
+    backdrop-filter: blur(6px);
+}
+
+.account-dialog h2 {
+    margin-bottom: 10px;
+    font-size: 1.35rem;
+}
+
+.account-dialog-description {
+    margin-bottom: 22px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+}
+
+.account-dialog label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.account-dialog input {
+    width: 100%;
+    padding: 12px 14px;
+
+    color: #ffffff;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    font: inherit;
+    margin-bottom: 14px;
+}
+
+.account-dialog input:focus-visible {
+    outline: 2px solid #e62429;
+    outline-offset: 2px;
+}
+
+.account-dialog [role="alert"] {
+    min-height: 1.4em;
+    margin-top: 8px;
+    color: #ffb3b3;
+    font-size: 0.9rem;
+}
+
+.account-info-list {
+    display: grid;
+    gap: 18px;
+}
+
+.account-info-list dt {
+    margin-bottom: 5px;
+    color: rgba(255,255,255,0.6);
+    font-size: 0.85rem;
+}
+
+.account-info-list dd {
+    overflow-wrap: anywhere;
+}
+
+.account-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.account-dialog-actions button {
+    min-width: 100px;
+    padding: 10px 16px;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8f1118, #e62429);
+    cursor: pointer;
+    font: inherit;
+}
+
+.account-dialog-actions .btn-dialog-secondary {
+    background: rgba(255,255,255,0.06);
+}
+
+.account-dialog-actions button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+.account-dialog-actions button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
 #auth-register-form {
     display: none;
 }
