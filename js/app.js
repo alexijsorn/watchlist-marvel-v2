@@ -715,34 +715,22 @@ document
                     .auth
                     .signUp({
                         email,
-                        password
+                        password,
+                        options: {
+                            data: {
+                                display_name:
+                                    displayName.trim()
+                            }
+                        }
                     });
 
-            if (!data.user) {
+            if (error) {
+                alert(error.message);
                 return;
             }
 
-            const { error: profileError } =
-                await supabaseClient
-                    .from("profiles")
-                    .insert({
-                        user_id:
-                            data.user.id,
-
-                        display_name:
-                            displayName
-                    });
-
-            if (profileError) {
-
-                console.error(
-                    profileError
-                );
-
-                alert(
-                    "Errore durante la creazione del profilo."
-                );
-
+            if (!data.user) {
+                alert("Registrazione non completata.");
                 return;
             }
 
