@@ -2,24 +2,36 @@ function aggiornaStatistiche(
     completati,
     catalogo
 ) {
+    const completatiValidi =
+        new Set(completati);
+
+    const completatiNelCatalogo =
+        catalogo.filter(
+            film =>
+                completatiValidi.has(
+                    film.content_id
+                )
+        ).length;
+
+    const percentuale =
+        catalogo.length
+            ? Math.round(
+                completatiNelCatalogo /
+                catalogo.length *
+                100
+            )
+            : 0;
+
     document.getElementById(
         "film-completati"
     ).textContent =
-        completati.length;
+        completatiNelCatalogo;
 
     document.getElementById(
         "film-da-vedere"
     ).textContent =
         catalogo.length -
-        completati.length;
-
-    const percentuale =
-        Math.round(
-            (
-                completati.length /
-                catalogo.length
-            ) * 100
-        );
+        completatiNelCatalogo;
 
     document.getElementById(
         "percentuale-completamento"
@@ -37,15 +49,157 @@ function aggiornaStatistiche(
         percentuale + "%";
 }
 
+function creaElementoTestuale(
+    tag,
+    className,
+    testo
+) {
+    const elemento =
+        document.createElement(tag);
+
+    if (className) {
+        elemento.className = className;
+    }
+
+    elemento.textContent = testo;
+
+    return elemento;
+}
+
+function validaPosterCatalogo(percorso) {
+    if (
+        typeof percorso !== "string" ||
+        !percorso.trim()
+    ) {
+        throw new TypeError(
+            "Il percorso del poster non è valido."
+        );
+    }
+
+    const urlPoster =
+        new URL(percorso, document.baseURI);
+
+    const directoryPoster =
+        new URL(
+            "assets/poster/",
+            document.baseURI
+        );
+
+    if (
+        urlPoster.origin !== directoryPoster.origin ||
+        !urlPoster.pathname.startsWith(
+            directoryPoster.pathname
+        )
+    ) {
+        throw new TypeError(
+            "I poster del catalogo devono trovarsi in assets/poster/."
+        );
+    }
+
+    return urlPoster.href;
+}
+
+let catalogoCache = null;
+let progressCacheUserId = null;
+let progressCacheFetchedAt = 0;
+let completatiCache = [];
+let elementoDaRiprendereFocus = null;
+
+const filmModal =
+    document.getElementById(
+        "film-modal"
+    );
+
+const filmModalContenuto =
+    document.getElementById(
+        "film-modal-contenuto"
+    );
+
+filmModalContenuto.tabIndex = -1;
+
+function chiudiDettaglioFilm() {
+    filmModal.classList.remove("aperto");
+
+    if (
+        elementoDaRiprendereFocus &&
+        elementoDaRiprendereFocus.isConnected
+    ) {
+        elementoDaRiprendereFocus.focus();
+    }
+
+    elementoDaRiprendereFocus = null;
+}
+
 async function caricaCatalogo() {
+    const griglia =
+        document.getElementById(
+            "griglia-film"
+        );
 
     try {
 
-        const risposta =
-            await fetch("data/catalogo.json");
+        if (!catalogoCache) {
+
+            const risposta =
+                await fetch("data/catalogo.json");
+
+            if (!risposta.ok) {
+                throw new Error(
+                    `Caricamento catalogo fallito: HTTP ${risposta.status}`
+                );
+            }
+
+            const catalogoCaricato =
+                await risposta.json();
+
+            if (!Array.isArray(catalogoCaricato)) {
+                throw new TypeError(
+                    "Il catalogo deve essere una lista."
+                );
+            }
+
+            const contentIds =
+                new Set();
+
+            for (const film of catalogoCaricato) {
+                if (
+                    !film ||
+                    !Number.isSafeInteger(film.id) ||
+                    typeof film.content_id !== "string" ||
+                    !film.content_id.trim() ||
+                    typeof film.titolo !== "string" ||
+                    typeof film.titolo_originale !== "string" ||
+                    !Number.isSafeInteger(film.anno) ||
+                    !Number.isSafeInteger(film.fase) ||
+                    !Number.isFinite(film.durata) ||
+                    typeof film.saga !== "string" ||
+                    typeof film.trama !== "string"
+                ) {
+                    throw new TypeError(
+                        "Un record del catalogo non contiene i campi obbligatori."
+                    );
+                }
+
+                film.poster =
+                    validaPosterCatalogo(
+                        film.poster
+                    );
+
+                if (contentIds.has(film.content_id)) {
+                    throw new TypeError(
+                        `content_id duplicato nel catalogo: ${film.content_id}`
+                    );
+                }
+
+                contentIds.add(film.content_id);
+            }
+
+            catalogoCache =
+                catalogoCaricato;
+        }
 
         const catalogo =
-            await risposta.json();
+            catalogoCache;
         
         document.getElementById(
             "film-totali"
@@ -54,9 +208,15 @@ async function caricaCatalogo() {
 
         let completati = [];
 
-            if (utenteCorrente) {
+        if (utenteCorrente) {
 
-                const { data } =
+            if (
+                progressCacheUserId !==
+                    utenteCorrente.id ||
+                Date.now() - progressCacheFetchedAt >
+                    60000
+            ) {
+                const { data: progressData, error } =
                     await supabaseClient
                         .from("user_progress")
                         .select("content_id")
@@ -65,39 +225,52 @@ async function caricaCatalogo() {
                             utenteCorrente.id
                         );
 
-                completati =
-                    (data || []).map(
-                        record =>
-                            record.content_id
+                if (error) {
+                    throw error;
+                }
+
+                if (!Array.isArray(progressData)) {
+                    throw new TypeError(
+                        "La risposta dei progressi non è valida."
                     );
+                }
+
+                completatiCache =
+                    progressData.map(
+                        record => record.content_id
+                    );
+
+                progressCacheUserId =
+                    utenteCorrente.id;
+                progressCacheFetchedAt =
+                    Date.now();
             }
+
+            completati =
+                completatiCache;
+        }
 
         aggiornaStatistiche(
             completati,
             catalogo
         );
 
-        const griglia =
-            document.getElementById(
-                "griglia-film"
-            );
+        const statoSelezionato =
+            filtroStato.value;
 
-            const statoSelezionato =
-                filtroStato.value;
+        const vistaCompletati =
+            statoSelezionato ===
+            "Completati";
 
-            const vistaCompletati =
-                statoSelezionato ===
-                "Completati";
+        const sagaSelezionata =
+            filtroSaga.value;
 
-            const sagaSelezionata =
-                filtroSaga.value;
+        const testoRicerca =
+            ricercaFilm.value
+                .toLowerCase()
+                .trim();
 
-            const testoRicerca =
-                ricercaFilm.value
-                    .toLowerCase()
-                    .trim();
-
-        griglia.innerHTML = "";
+        griglia.replaceChildren();
 
         catalogo.forEach(film => {
 
@@ -120,7 +293,7 @@ async function caricaCatalogo() {
                 filmCompletato
             ) {
                 return;
-            }            
+            }
 
             if (
                 sagaSelezionata !==
@@ -146,6 +319,16 @@ async function caricaCatalogo() {
             const card =
                 document.createElement("div");
 
+            card.tabIndex = 0;
+            card.setAttribute(
+                "role",
+                "group"
+            );
+            card.setAttribute(
+                "aria-label",
+                `${film.titolo}. Premi Invio o Spazio per aprire i dettagli.`
+            );
+
             card.classList.add("card-animata");
             card.style.animationDelay = `${film.id * 0.03}s`;
 
@@ -153,22 +336,47 @@ async function caricaCatalogo() {
                 "card-da-vedere"
             );
 
-            card.innerHTML = `
-                <img src="${film.poster}" width="150">
+            const poster =
+                document.createElement("img");
 
-                <h3>${film.titolo}</h3>
+            poster.src = film.poster;
+            poster.alt =
+                `Locandina di ${film.titolo}`;
+            poster.width = 150;
 
-                <p>${film.anno}</p>
+            const titoloCard =
+                creaElementoTestuale(
+                    "h3",
+                    "",
+                    film.titolo
+                );
 
-                <p>${film.durata} min</p>
+            const annoCard =
+                creaElementoTestuale(
+                    "p",
+                    "",
+                    film.anno
+                );
 
-                <button class="stato-film">
-                    DA VEDERE
-                </button>
-            `;
+            const durataCard =
+                creaElementoTestuale(
+                    "p",
+                    "",
+                    `${film.durata} min`
+                );
 
-                const bottone =
-                    card.querySelector(".stato-film");
+            const bottone =
+                document.createElement("button");
+
+            bottone.type = "button";
+            bottone.classList.add("stato-film");
+            bottone.textContent = "DA VEDERE";
+
+            card.appendChild(poster);
+            card.appendChild(titoloCard);
+            card.appendChild(annoCard);
+            card.appendChild(durataCard);
+            card.appendChild(bottone);
 
                 if (
                     completati.includes(
@@ -201,228 +409,261 @@ async function caricaCatalogo() {
                     );
                 }
 
-                bottone.addEventListener("click", async (evento) => {
-
+            bottone.addEventListener(
+                "click",
+                async evento => {
                     evento.stopPropagation();
 
-                    if (
-                        bottone.textContent.trim()
-                        === "DA VEDERE"
-                    )
-                    {
-
-                        bottone.textContent =
-                            "✅ COMPLETATO";
-
-                        bottone.classList.add("completato-animazione");
-
-                        setTimeout(() => {
-                            bottone.classList.remove("completato-animazione");
-                        }, 400);
-
-                        card.classList.add(
-                            "card-completata"
-                        );
-
-                        bottone.classList.add(
-                            "completato"
-                        );
-
-                        if (
-                            !completati.includes(
-                                film.content_id
-                            )
-                        )
-                        {
-
-                            completati.push(
-                                film.content_id
-                            );
-
-                                const { error } =
-                                    await supabaseClient
-                                        .from("user_progress")
-                                        .insert({
-                                            user_id:
-                                                utenteCorrente.id,
-
-                                            content_id:
-                                                film.content_id,
-
-                                            completed_at:
-                                                new Date()
-                                                    .toISOString()
-                                        });
-
-                                if (error) {
-
-                                    alert(
-                                        "Errore durante il salvataggio del completamento nel cloud."
-                                    );
-
-                                    console.error(error);
-
-                                }
-
-                            aggiornaStatistiche(
-                                completati,
-                                catalogo
-                            );
-
-                        if (
-                            filtroStato.value ===
-                            "Da vedere"
-                        ) {
-
-                            card.remove();
-
-                        }
-
-                        }
-
+                    if (!utenteCorrente) {
+                        alert("Accedi per salvare i progressi.");
+                        return;
                     }
 
-                    else {
-
-                        bottone.textContent =
-                            "DA VEDERE";
-
-                        card.classList.remove(
-                            "card-completata"
+                    const eraCompletato =
+                        completati.includes(
+                            film.content_id
                         );
 
-                        bottone.classList.remove(
-                            "completato"
-                        );
+                    bottone.disabled = true;
 
+                    try {
+                        if (eraCompletato) {
+                            const { error } =
+                                await supabaseClient
+                                    .from("user_progress")
+                                    .delete()
+                                    .eq(
+                                        "user_id",
+                                        utenteCorrente.id
+                                    )
+                                    .eq(
+                                        "content_id",
+                                        film.content_id
+                                    );
+
+                            if (error) {
+                                throw error;
+                            }
+                        } else {
+                            const { error } =
+                                await supabaseClient
+                                    .from("user_progress")
+                                    .insert({
+                                        user_id:
+                                            utenteCorrente.id,
+                                        content_id:
+                                            film.content_id
+                                    });
+
+                            if (error) {
+                                throw error;
+                            }
+                        }
+                    } catch (errore) {
+                        console.error(errore);
+                        alert(
+                            eraCompletato
+                                ? "Errore durante la rimozione del completamento dal cloud."
+                                : "Errore durante il salvataggio del completamento nel cloud."
+                        );
+                        bottone.disabled = false;
+                        return;
+                    }
+
+                    bottone.disabled = false;
+
+                    if (eraCompletato) {
                         const indice =
                             completati.indexOf(
                                 film.content_id
                             );
 
                         if (indice > -1) {
+                            completati.splice(indice, 1);
+                        }
 
-                            completati.splice(
-                            indice,
-                            1
+                        bottone.textContent =
+                            "DA VEDERE";
+                        bottone.classList.remove(
+                            "completato"
+                        );
+                        card.classList.remove(
+                            "card-completata",
+                            "card-completata-oro"
+                        );
+                        card.classList.add(
+                            "card-da-vedere"
+                        );
+                    } else {
+                        completati.push(
+                            film.content_id
                         );
 
-                        const { error } =
-                            await supabaseClient
-                                .from("user_progress")
-                                .delete()
-                                .eq(
-                                    "user_id",
-                                    utenteCorrente.id
-                                )
-                                .eq(
-                                    "content_id",
-                                    film.content_id
-                                );
+                        bottone.textContent =
+                            "✅ COMPLETATO";
+                        bottone.classList.add(
+                            "completato",
+                            "completato-animazione"
+                        );
+                        card.classList.remove(
+                            "card-da-vedere"
+                        );
+                        card.classList.add(
+                            "card-completata"
+                        );
 
-                        if (error) {
-
-                            alert(
-                                "Errore durante la rimozione del completamento dal cloud."
+                        setTimeout(() => {
+                            bottone.classList.remove(
+                                "completato-animazione"
                             );
-
-                            console.error(error);
-
-                        }
-
-                        aggiornaStatistiche(
-                            completati,
-                            catalogo
-                        );
-
-                        if (
-                            filtroStato.value ===
-                            "Completati"
-                        ) {
-
-                            card.remove();
-
-                        }
-
+                        }, 400);
                     }
 
-                }
+                    aggiornaStatistiche(
+                        completati,
+                        catalogo
+                    );
 
-                });
+                    if (
+                        (
+                            filtroStato.value ===
+                                "Da vedere" &&
+                            !eraCompletato
+                        ) ||
+                        (
+                            filtroStato.value ===
+                                "Completati" &&
+                            eraCompletato
+                        )
+                    ) {
+                        card.remove();
+                    }
+                }
+            );
 
                 card.addEventListener("click", () => {
                     
-                     const dettaglio =
+                    const dettaglio =
                         document.getElementById(
                             "dettaglio-film"
                         );
 
-                    dettaglio.innerHTML = `
+                    const layout =
+                        document.createElement("div");
+                    layout.className = "film-layout";
 
-                    <div class="film-layout">
+                    const posterDettaglio =
+                        document.createElement("img");
+                    posterDettaglio.src = film.poster;
+                    posterDettaglio.alt =
+                        `Locandina di ${film.titolo}`;
+                    posterDettaglio.width = 320;
 
-                        <img
-                            src="${film.poster}"
-                            width="320"
-                        >
+                    const contenuto =
+                        document.createElement("div");
 
-                        <div>
-
-                            <h2>${film.titolo}</h2>
-
-                            <div class="titolo-originale">
-
-                                <span class="label-originale">
-                                    Titolo originale
-                                </span>
-
-                                <span class="valore-originale">
-                                    ${film.titolo_originale}
-                                </span>
-
-                            </div>
-
-                            <div class="film-badge-container film-badge-dettaglio">
-
-                                <span class="film-badge">
-                                    ${film.anno}
-                                </span>
-
-                                <span class="film-badge">
-                                    ${film.durata} min
-                                </span>
-
-                                <span class="film-badge">
-                                    Fase ${film.fase}
-                                </span>
-
-                                <span class="film-badge">
-                                    ${film.saga}
-                                </span>
-
-                            </div>
-
-                        <h3 class="titolo-trama">
-                            Trama
-                        </h3>
-
-                        <p>
-                            ${film.trama}
-                        </p>
-
-                        </div>
-
-                        </div>
-                        `;
-
-                    document
-                        .getElementById(
-                            "film-modal"
-                        )
-                        .classList.add(
-                            "aperto"
+                    const titoloDettaglio =
+                        creaElementoTestuale(
+                            "h2",
+                            "",
+                            film.titolo
                         );
+                    titoloDettaglio.id =
+                        "titolo-dettaglio-film";
+
+                    const titoloOriginale =
+                        document.createElement("div");
+                    titoloOriginale.className =
+                        "titolo-originale";
+                    titoloOriginale.appendChild(
+                        creaElementoTestuale(
+                            "span",
+                            "label-originale",
+                            "Titolo originale"
+                        )
+                    );
+                    titoloOriginale.appendChild(
+                        creaElementoTestuale(
+                            "span",
+                            "valore-originale",
+                            film.titolo_originale
+                        )
+                    );
+
+                    const badges =
+                        document.createElement("div");
+                    badges.className =
+                        "film-badge-container film-badge-dettaglio";
+
+                    [
+                        film.anno,
+                        `${film.durata} min`,
+                        `Fase ${film.fase}`,
+                        film.saga
+                    ].forEach(valore =>
+                        badges.appendChild(
+                            creaElementoTestuale(
+                                "span",
+                                "film-badge",
+                                valore
+                            )
+                        )
+                    );
+
+                    const titoloTrama =
+                        creaElementoTestuale(
+                            "h3",
+                            "titolo-trama",
+                            "Trama"
+                        );
+
+                    const trama =
+                        creaElementoTestuale(
+                            "p",
+                            "",
+                            film.trama
+                        );
+
+                    contenuto.appendChild(titoloDettaglio);
+                    contenuto.appendChild(titoloOriginale);
+                    contenuto.appendChild(badges);
+                    contenuto.appendChild(titoloTrama);
+                    contenuto.appendChild(trama);
+
+                    layout.appendChild(posterDettaglio);
+                    layout.appendChild(contenuto);
+
+                    dettaglio.textContent = "";
+                    dettaglio.appendChild(layout);
+
+                    elementoDaRiprendereFocus =
+                        card;
+
+                    filmModal.setAttribute(
+                        "aria-labelledby",
+                        titoloDettaglio.id
+                    );
+                    filmModal.classList.add("aperto");
+                    filmModalContenuto.focus();
                 });
+
+            card.addEventListener(
+                "keydown",
+                evento => {
+                    if (
+                        evento.target !== card ||
+                        (
+                            evento.key !== "Enter" &&
+                            evento.key !== " "
+                        )
+                    ) {
+                        return;
+                    }
+
+                    evento.preventDefault();
+                    card.click();
+                }
+            );
 
             griglia.appendChild(card);
 
@@ -433,6 +674,8 @@ async function caricaCatalogo() {
     catch (errore) {
 
         console.error(errore);
+        griglia.textContent =
+            "Impossibile caricare il catalogo o i progressi. Riprova.";
 
     }
 
@@ -453,9 +696,17 @@ const ricercaFilm =
         "ricerca-film"
     );
 
+let ricercaTimeout = null;
+
 ricercaFilm.addEventListener(
     "input",
-    caricaCatalogo
+    () => {
+        clearTimeout(ricercaTimeout);
+        ricercaTimeout = setTimeout(
+            caricaCatalogo,
+            200
+        );
+    }
 );
 
 filtroStato.addEventListener(
@@ -471,158 +722,73 @@ filtroSaga.addEventListener(
     caricaCatalogo
 );
 
-function inizializzaDropdown(
-    dropdownId,
-    selectId,
-    testoId
-) {
-
-    const dropdown =
-        document.getElementById(
-            dropdownId
-        );
-
-    const menu =
-        dropdown.querySelector(
-            ".dropdown-menu"
-        );
-
-    const select =
-        document.getElementById(
-            selectId
-        );
-
-    const testo =
-        document.getElementById(
-            testoId
-        );
-
-    dropdown
-        .querySelector(
-            ".dropdown-btn"
-        )
-        .addEventListener(
-            "click",
-            () => {
-
-                menu.classList.toggle(
-                    "aperto"
-                );
-
-            }
-        );
-
-    menu
-        .querySelectorAll("div")
-        .forEach(opzione => {
-
-            opzione.addEventListener(
-                "click",
-                () => {
-
-                    const valore =
-                        opzione.dataset.valore;
-
-                    testo.textContent =
-                        valore;
-
-                    select.value =
-                        valore;
-
-                    menu.classList.remove(
-                        "aperto"
-                    );
-
-                    caricaCatalogo();
-
-                }
-            );
-
-        });
-
-}
-
-inizializzaDropdown(
-    "dropdown-stato",
-    "filtro-stato",
-    "testo-stato"
-);
-
-inizializzaDropdown(
-    "dropdown-saga",
-    "filtro-saga",
-    "testo-saga"
-);
-
-document.addEventListener(
-    "click",
-    (evento) => {
-
-        if (
-            !evento.target.closest(
-                ".dropdown-custom"
-            )
-        ) {
-
-            document
-                .querySelectorAll(
-                    ".dropdown-menu"
-                )
-                .forEach(menu =>
-                    menu.classList.remove(
-                        "aperto"
-                    )
-                );
-
-        }
-
-    }
-);
-
 document
     .getElementById(
         "chiudi-modal"
     )
     .addEventListener(
         "click",
-        () => {
+        chiudiDettaglioFilm
+    );
 
-            document
-                .getElementById(
-                    "film-modal"
-                )
-                .classList.remove(
-                    "aperto"
+filmModal.addEventListener(
+    "click",
+    evento => {
+        if (evento.target === filmModal) {
+            chiudiDettaglioFilm();
+        }
+    }
+);
+
+document.addEventListener(
+    "keydown",
+    evento => {
+        if (!filmModal.classList.contains("aperto")) {
+            return;
+        }
+
+        if (evento.key === "Escape") {
+            chiudiDettaglioFilm();
+            return;
+        }
+
+        if (evento.key === "Tab") {
+            const elementiFocus =
+                filmModal.querySelectorAll(
+                    "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
                 );
 
-        }
-    );
-
-document
-    .getElementById(
-        "film-modal"
-    )
-    .addEventListener(
-        "click",
-        e => {
-
-            if (
-                e.target.id ===
-                "film-modal"
-            ) {
-
-                document
-                    .getElementById(
-                        "film-modal"
-                    )
-                    .classList.remove(
-                        "aperto"
-                    );
-
+            if (!elementiFocus.length) {
+                evento.preventDefault();
+                filmModalContenuto.focus();
+                return;
             }
 
+            const primo =
+                elementiFocus[0];
+            const ultimo =
+                elementiFocus[elementiFocus.length - 1];
+
+            if (
+                evento.shiftKey &&
+                (
+                    document.activeElement === primo ||
+                    document.activeElement ===
+                        filmModalContenuto
+                )
+            ) {
+                evento.preventDefault();
+                ultimo.focus();
+            } else if (
+                !evento.shiftKey &&
+                document.activeElement === ultimo
+            ) {
+                evento.preventDefault();
+                primo.focus();
+            }
         }
-    );
+    }
+);
 
 document
     .getElementById(
@@ -672,11 +838,12 @@ document
 
 document
     .getElementById(
-        "register-btn"
+        "auth-register-form"
     )
     .addEventListener(
-        "click",
-        async () => {
+        "submit",
+        async evento => {
+            evento.preventDefault();
 
             const displayName =
                 document
@@ -710,74 +877,149 @@ document
                 return;
             }
 
-            const { data, error } =
-                await supabaseClient
-                    .auth
-                    .signUp({
-                        email,
-                        password,
-                        options: {
-                            data: {
-                                display_name:
-                                    displayName.trim()
-                            }
-                        }
-                    });
+            const registerButton =
+                document.getElementById(
+                    "register-btn"
+                );
 
-            if (error) {
-                alert(error.message);
-                return;
+            registerButton.disabled = true;
+
+            const signupOptions = {
+                data: {
+                    display_name:
+                        displayName.trim()
+                }
+            };
+
+            if (
+                window.location.hostname === "localhost" ||
+                window.location.hostname === "127.0.0.1"
+            ) {
+                signupOptions.emailRedirectTo =
+                    window.location.origin;
             }
 
-            if (!data.user) {
-                alert("Registrazione non completata.");
-                return;
+            try {
+                const { data, error } =
+                    await supabaseClient
+                        .auth
+                        .signUp({
+                            email,
+                            password,
+                            options: signupOptions
+                        });
+
+                if (error) {
+                    alert(error.message);
+                    return;
+                }
+
+                if (!data.user) {
+                    alert("Registrazione non completata.");
+                    return;
+                }
+
+                alert(
+                    "Controlla la tua email per confermare la registrazione."
+                );
+
+                document
+                    .getElementById(
+                        "auth-register-form"
+                    )
+                    .style.display = "none";
+
+                document
+                    .getElementById(
+                        "auth-login-form"
+                    )
+                    .style.display = "block";
+
+                document
+                    .getElementById(
+                        "register-display-name"
+                    )
+                    .value = "";
+
+                document
+                    .getElementById(
+                        "register-email"
+                    )
+                    .value = "";
+
+                document
+                    .getElementById(
+                        "register-password"
+                    )
+                    .value = "";
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante la registrazione."
+                );
+            } finally {
+                registerButton.disabled = false;
             }
-
-            alert(
-                "Controlla la tua email per confermare la registrazione."
-            );
-
-            document
-                .getElementById(
-                    "auth-register-form"
-                )
-                .style.display = "none";
-
-            document
-                .getElementById(
-                    "auth-login-form"
-                )
-                .style.display = "block";
-
-            document
-                .getElementById(
-                    "register-display-name"
-                )
-                .value = "";
-
-            document
-                .getElementById(
-                    "register-email"
-                )
-                .value = "";
-
-            document
-                .getElementById(
-                    "register-password"
-                )
-                .value = "";
 
         }
     );
 
+async function attivaSessione(user) {
+    utenteCorrente = user;
+    progressCacheUserId = null;
+    progressCacheFetchedAt = 0;
+    completatiCache = [];
+
+    const nomeUtente =
+        document.getElementById(
+            "user-display-name"
+        );
+
+    nomeUtente.textContent = "Utente";
+
+    try {
+        const { data: profileData, error } =
+            await supabaseClient
+                .from("profiles")
+                .select("display_name")
+                .eq("user_id", user.id)
+                .single();
+
+        if (error) {
+            throw error;
+        }
+
+        if (profileData && profileData.display_name) {
+            nomeUtente.textContent =
+                profileData.display_name;
+        }
+    } catch (errore) {
+        console.error(errore);
+        alert(
+            "Accesso riuscito, ma non è stato possibile caricare il profilo."
+        );
+    }
+
+    document
+        .getElementById("auth-container")
+        .style.display = "none";
+
+    document
+        .getElementById("app-container")
+        .style.display = "block";
+
+    await caricaCatalogo();
+}
+
 document
     .getElementById(
-        "login-btn"
+        "auth-login-form"
     )
     .addEventListener(
-        "click",
-        async () => {
+        "submit",
+        async evento => {
+            evento.preventDefault();
 
             const email =
                 document
@@ -793,61 +1035,32 @@ document
                     )
                     .value;
 
-            const { error } =
-                await supabaseClient
-                    .auth
-                    .signInWithPassword({
-                        email,
-                        password
-                    });
-
-            if (error) {
-
-                alert(
-                    error.message
-                );
-
-            } else {
-
-                document
-                    .getElementById(
-                        "auth-container"
-                    )
-                    .style.display = "none";
-
-                document
-                    .getElementById(
-                        "app-container"
-                    )
-                    .style.display = "block";
-                
-                utenteCorrente =
-                    (await supabaseClient
-                        .auth
-                        .getUser()).data.user;
-                
-                const { data: profileData } =
+            try {
+                const { data, error } =
                     await supabaseClient
-                        .from("profiles")
-                        .select("display_name")
-                        .eq(
-                            "user_id",
-                            utenteCorrente.id
-                        )
-                        .single();
+                        .auth
+                        .signInWithPassword({
+                            email,
+                            password
+                        });
 
-                if (profileData) {
-
-                    document
-                        .getElementById(
-                            "user-display-name"
-                        )
-                        .textContent =
-                            profileData.display_name;
+                if (error) {
+                    alert(error.message);
+                    return;
                 }
 
-                caricaCatalogo();
+                if (!data.user) {
+                    alert("Accesso non completato.");
+                    return;
+                }
 
+                await attivaSessione(data.user);
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante l'accesso."
+                );
             }
 
         }
@@ -861,21 +1074,45 @@ document
         "click",
         async () => {
 
-            await supabaseClient
-                .auth
-                .signOut();
+            try {
+                const { error } =
+                    await supabaseClient
+                        .auth
+                        .signOut();
 
-            document
-                .getElementById(
-                    "app-container"
-                )
-                .style.display = "none";
+                if (error) {
+                    throw error;
+                }
 
-            document
-                .getElementById(
-                    "auth-container"
-                )
-                .style.display = "flex";
+                utenteCorrente = null;
+                progressCacheUserId = null;
+                progressCacheFetchedAt = 0;
+                completatiCache = [];
+
+                document
+                    .getElementById(
+                        "user-display-name"
+                    )
+                    .textContent = "Utente";
+
+                document
+                    .getElementById(
+                        "app-container"
+                    )
+                    .style.display = "none";
+
+                document
+                    .getElementById(
+                        "auth-container"
+                    )
+                    .style.display = "flex";
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante la disconnessione."
+                );
+            }
 
         }
     );
@@ -904,25 +1141,27 @@ document
                 return;
             }
 
-            const { error } =
-                await supabaseClient
-                    .auth
-                    .resetPasswordForEmail(
-                        email
-                    );
+            try {
+                const { error } =
+                    await supabaseClient
+                        .auth
+                        .resetPasswordForEmail(
+                            email
+                        );
 
-            if (error) {
-
-                alert(
-                    error.message
-                );
-
-            } else {
+                if (error) {
+                    throw error;
+                }
 
                 alert(
                     "Ti abbiamo inviato una email per il reset della password."
                 );
-
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante l'invio dell'email di recupero."
+                );
             }
 
         }
@@ -947,26 +1186,28 @@ document
                 return;
             }
 
-            const { error } =
-                await supabaseClient
-                    .auth
-                    .updateUser({
-                        password:
-                            nuovaPassword
-                    });
+            try {
+                const { error } =
+                    await supabaseClient
+                        .auth
+                        .updateUser({
+                            password:
+                                nuovaPassword
+                        });
 
-            if (error) {
-
-                alert(
-                    error.message
-                );
-
-            } else {
+                if (error) {
+                    throw error;
+                }
 
                 alert(
                     "Password aggiornata correttamente."
                 );
-
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante l'aggiornamento della password."
+                );
             }
 
         }
@@ -985,41 +1226,56 @@ document
                     "Inserisci il nuovo nome"
                 );
 
-            if (!nuovoNome) {
+            if (nuovoNome === null) {
                 return;
             }
 
-            const { error } =
-                await supabaseClient
-                    .from("profiles")
-                    .update({
-                        display_name:
-                            nuovoNome
-                    })
-                    .eq(
-                        "user_id",
-                        utenteCorrente.id
-                    );
+            const nomeNormalizzato =
+                nuovoNome.trim();
 
-            if (error) {
+            if (!nomeNormalizzato) {
+                alert("Il nome non può essere vuoto.");
+                return;
+            }
 
-                alert(
-                    error.message
-                );
+            if (!utenteCorrente) {
+                alert("La sessione non è più attiva.");
+                return;
+            }
 
-            } else {
+            try {
+                const { error } =
+                    await supabaseClient
+                        .from("profiles")
+                        .update({
+                            display_name:
+                                nomeNormalizzato
+                        })
+                        .eq(
+                            "user_id",
+                            utenteCorrente.id
+                        );
+
+                if (error) {
+                    throw error;
+                }
 
                 document
                     .getElementById(
                         "user-display-name"
                     )
                     .textContent =
-                        nuovoNome;
+                        nomeNormalizzato;
 
                 alert(
                     "Nome aggiornato correttamente."
                 );
-
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante l'aggiornamento del nome."
+                );
             }
 
         }
@@ -1027,48 +1283,34 @@ document
 
 let utenteCorrente = null;
 
-supabaseClient.auth.getSession()
-    .then(async ({ data }) => {
-
-        if (data.session) {
-
-            utenteCorrente =
-                data.session.user;
-
-            const { data: profileData } =
-                await supabaseClient
-                    .from("profiles")
-                    .select("display_name")
-                    .eq(
-                        "user_id",
-                        utenteCorrente.id
-                    )
-                    .single();
-
-            if (profileData) {
-
-                document
-                    .getElementById(
-                        "user-display-name"
-                    )
-                    .textContent =
-                        profileData.display_name;
-            }
-
-            document
-                .getElementById(
-                    "auth-container"
-                )
-                .style.display = "none";
-
-            document
-                .getElementById(
-                    "app-container"
-                )
-                .style.display = "block";
-            
+document.addEventListener(
+    "visibilitychange",
+    () => {
+        if (
+            document.visibilityState === "visible" &&
+            utenteCorrente
+        ) {
+            progressCacheFetchedAt = 0;
             caricaCatalogo();
-        
+        }
+    }
+);
+
+supabaseClient.auth.getSession()
+    .then(async ({ data, error }) => {
+        if (error) {
+            throw error;
         }
 
+        if (data.session) {
+            await attivaSessione(
+                data.session.user
+            );
+        }
+    })
+    .catch(errore => {
+        console.error(errore);
+        alert(
+            "Errore durante il ripristino della sessione."
+        );
     });

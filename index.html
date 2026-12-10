@@ -16,7 +16,7 @@
 
     <div class="auth-card">
     
-        <div id="auth-login-form">
+        <form id="auth-login-form">
         
             <div class="auth-logo">
 
@@ -34,33 +34,39 @@
 
             </div>
             
+            <label class="visually-hidden" for="email">Email</label>
             <input
                 type="email"
                 id="email"
                 placeholder="Email"
+                autocomplete="email"
+                required
             >
 
+            <label class="visually-hidden" for="password">Password</label>
             <input
                 type="password"
                 id="password"
                 placeholder="Password"
+                autocomplete="current-password"
+                required
             >
 
-            <button id="login-btn">
+            <button id="login-btn" type="submit">
                 Accedi
             </button>
 
-            <button id="signup-btn" class="btn-secondario">
+            <button id="signup-btn" type="button" class="btn-secondario">
                 Registrati
             </button>
 
-            <button id="reset-password-btn" class="link-reset">
+            <button id="reset-password-btn" type="button" class="link-reset">
                 Password dimenticata?
             </button>
 
-        </div>
+        </form>
 
-        <div id="auth-register-form">
+        <form id="auth-register-form">
 
             <div class="auth-logo">
 
@@ -78,34 +84,44 @@
 
             </div>
 
+            <label class="visually-hidden" for="register-display-name">Nome</label>
             <input
                 type="text"
                 id="register-display-name"
                 placeholder="Nome"
+                autocomplete="name"
+                required
             />
 
+            <label class="visually-hidden" for="register-email">Email</label>
             <input
                 type="email"
                 id="register-email"
                 placeholder="Email"
+                autocomplete="email"
+                required
             />
 
+            <label class="visually-hidden" for="register-password">Password</label>
             <input
                 type="password"
                 id="register-password"
                 placeholder="Password"
+                autocomplete="new-password"
+                required
             />
 
-            <button id="register-btn">
+            <button id="register-btn" type="submit">
                 Crea account
             </button>
 
             <button id="back-to-login-btn"
+                    type="button"
                     class="btn-secondario">
                 Torna al login
             </button>
 
-        </div>
+        </form>
 
     </div>
 
@@ -213,85 +229,27 @@
 
     <section id="filtri">
 
+    <label class="visually-hidden" for="ricerca-film">Cerca film</label>
     <input
         type="text"
         id="ricerca-film"
-        placeholder="🔍 Cerca film..."
+        placeholder="Cerca film..."
+        autocomplete="off"
     >
 
-    <select id="filtro-stato" hidden>
+    <label class="visually-hidden" for="filtro-stato">Stato</label>
+    <select id="filtro-stato">
         <option>Tutti</option>
         <option>Da vedere</option>
         <option>Completati</option>
     </select>
 
-    <div class="dropdown-custom" id="dropdown-stato">
-
-        <button class="dropdown-btn">
-            <span id="testo-stato">
-                Tutti
-            </span>
-
-            <span class="dropdown-arrow">
-                ▼
-            </span>
-
-        </button>
-
-        <div class="dropdown-menu">
-
-            <div data-valore="Tutti">
-                Tutti
-            </div>
-
-            <div data-valore="Da vedere">
-                Da vedere
-            </div>
-
-            <div data-valore="Completati">
-                Completati
-            </div>
-
-        </div>
-
-    </div>
-
-    <select id="filtro-saga" hidden>
+    <label class="visually-hidden" for="filtro-saga">Saga</label>
+    <select id="filtro-saga">
         <option>Tutte le saghe</option>
         <option>Saga dell'Infinito</option>
         <option>Saga del Multiverso</option>
     </select>
-
-    <div class="dropdown-custom" id="dropdown-saga">
-
-        <button class="dropdown-btn">
-            <span id="testo-saga">
-                Tutte le saghe
-            </span>
-
-            <span class="dropdown-arrow">
-                ▼
-            </span>
-
-        </button>
-
-        <div class="dropdown-menu">
-
-            <div data-valore="Tutte le saghe">
-                Tutte le saghe
-            </div>
-
-            <div data-valore="Saga dell'Infinito">
-                Saga dell'Infinito
-            </div>
-
-            <div data-valore="Saga del Multiverso">
-                Saga del Multiverso
-            </div>
-
-        </div>
-
-    </div>
 
 </section>
 
@@ -301,11 +259,16 @@
 
     <!-- DETTAGLIO FILM -->
 
-    <div id="film-modal">
+    <div
+        id="film-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titolo-dettaglio-film"
+    >
 
     <div id="film-modal-contenuto">
 
-        <button id="chiudi-modal">
+        <button id="chiudi-modal" type="button" aria-label="Chiudi dettagli film">
             ✕
         </button>
 
@@ -317,7 +280,7 @@
 
 </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 
     <script src="js/supabase-config.js"></script>
 
