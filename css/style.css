@@ -475,13 +475,13 @@ header p {
 /* DETTAGLIO FILM */
 
 #dettaglio-film {
-    margin: 0 25px 25px 25px;
+    margin: 0 25px 0 25px;
 
     background: #1c1c20;
 
     border-radius: 12px;
 
-    padding: 25px;
+    padding: 25px 25px;
 
     display: flex;
 
@@ -707,9 +707,9 @@ header p {
 
 #dettaglio-film img {
 
-    width: 100%;
+    width: clamp(340px, 24vw, 420px);
 
-    max-width: 525px;
+    max-width: 420px;
 
     border-radius: 20px;
 
@@ -731,11 +731,22 @@ header p {
 
 #dettaglio-film h2 {
 
-    font-size: 2.4rem;
+    width: 100%;
+
+    font-size: clamp(2rem, 2vw, 2.65rem);
 
     font-weight: 900;
 
-    color: #ff2d2d;
+    background:
+        linear-gradient(
+            180deg,
+            #cf151b 0%,
+            #8f0d12 72%,
+            #73090d 100%
+        );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
     text-transform: uppercase;
 
@@ -743,9 +754,15 @@ header p {
 
     margin-bottom: 20px;
 
+    padding-right: 0;
+
+    text-align: center;
+
+    white-space: nowrap;
+
     text-shadow:
-        1px 1px 0 #ffffff,
-        0 0 8px rgba(230,36,41,0.3);
+        0 1px 0 rgba(255,255,255,0.10),
+        0 8px 24px rgba(230,36,41,0.18);
 }
 
 .film-badge-container {
@@ -755,6 +772,8 @@ header p {
     flex-wrap: wrap;
 
     gap: 12px;
+
+    justify-content: center;
 
     margin-top: 30px;
 
@@ -774,11 +793,11 @@ header p {
 
     color: white;
 
-    padding: 8px 14px;
+    padding: 7px 12px;
 
     border-radius: 25px;
 
-    font-size: 0.82rem;
+    font-size: 1rem;
 }
 
 #griglia-film button {
@@ -1167,17 +1186,21 @@ box-shadow:
 
 #film-modal-contenuto {
 
-    width: min(1500px, 95vw);
+    width: 75vw;
 
-    max-height: 90vh;
+    min-width: 900px;
 
-    overflow-y: auto;
+    max-width: 1440px;
+
+    max-height: calc(100vh - 56px);
+
+    overflow: hidden;
 
     background: #1c1c20;
 
     border-radius: 20px;
 
-    padding: 20px;
+    padding: 24px;
 
     position: relative;
 
@@ -1220,14 +1243,23 @@ box-shadow:
 
     cursor: pointer;
 
-    background: rgba(255,255,255,0.08);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16,17,22,0.96),
+            rgba(3,4,7,0.92)
+        );
 
     color: white;
 
     font-size: 1.2rem;
 
     box-shadow:
-        0 4px 12px rgba(0,0,0,0.35);
+        0 5px 18px rgba(0,0,0,0.55),
+        0 0 15px rgba(230,36,41,0.22),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+
+    z-index: 2;
 
     border:
         1px solid rgba(255,255,255,0.10);
@@ -1235,7 +1267,12 @@ box-shadow:
 
 #chiudi-modal:hover {
 
-    background: rgba(255,255,255,0.15);
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,25,31,0.98),
+            rgba(6,7,10,0.96)
+        );
 }
 
 .titolo-originale {
@@ -1249,11 +1286,13 @@ box-shadow:
     margin-top: 6px;
 
     margin-bottom: 28px;
+
+    align-items: center;
 }
 
 .label-originale {
 
-    font-size: 0.80rem;
+    font-size: 0.75rem;
 
     text-transform: uppercase;
 
@@ -1261,27 +1300,52 @@ box-shadow:
 
     color: rgba(255,255,255,0.55);
 
-    font-weight: 600;
+    font-weight: 250;
 }
 
 .valore-originale {
 
-    font-size: 1.05rem;
+    font-size: 1.25rem;
 
-    color: rgba(255,255,255,0.95);
+    background:
+        linear-gradient(
+            180deg,
+            #a4a8af 25%,
+            #33353a00 100%
+        );
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
     font-weight: 500;
+
+    text-transform: uppercase;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.0);
 }
 
 #dettaglio-film h3 {
 
-    font-size: 1.5rem;
+    font-size: 1rem;
 
-    font-weight: 500;
+    font-weight: 250;
 
     margin-bottom: 20px;
 
     color: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    text-align: center;
+
+    text-transform: uppercase;
 }
 
 #dettaglio-film p {
@@ -1295,34 +1359,46 @@ box-shadow:
     font-weight: 250;
 
     line-height: 2;
+
+    text-align: justify;
 }
 
+#dettaglio-film h3::before,
 #dettaglio-film h3::after {
 
     content: "";
 
-    display: block;
+    width: 70px;
 
-    width: 100%;
-
-    max-width: 750px;
-
-    height: 0.5px;
-
-    margin-top: 25px;
+    height: 1px;
 
     background:
-        rgba(168,85,247,0.5);
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(168,85,247,0.55)
+        );
 }
 
-@media (max-width: 700px) {
+#dettaglio-film h3::after {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(168,85,247,0.55),
+            transparent
+        );
+}
+
+@media (max-width: 900px) {
     #film-modal {
         padding: 12px;
     }
 
     #film-modal-contenuto {
         width: 100%;
+        min-width: 0;
         max-height: calc(100vh - 24px);
+        overflow-y: auto;
         padding: 16px;
     }
 
@@ -1337,24 +1413,49 @@ box-shadow:
     }
 
     #dettaglio-film img {
-        width: 100%;
+        width: min(230px, 88%);
         height: auto;
         float: none;
-        margin: 0 auto;
+        margin: 44px auto 0;
     }
 
     #dettaglio-film h2 {
-        padding-right: 42px;
+        padding-right: 0;
         font-size: clamp(1.5rem, 7vw, 2.4rem);
+        text-align: center;
     }
 
-    #dettaglio-film h3::after {
+    .contenuto-dettaglio {
         width: 100%;
+    }
+
+    #dettaglio-film h3 {
+        gap: 10px;
+    }
+
+    #dettaglio-film h3::before,
+    #dettaglio-film h3::after {
+        width: 34px;
     }
 
     .film-badge-dettaglio,
     .titolo-trama {
         margin-top: 24px;
+    }
+
+    #chiudi-modal {
+        top: 12px;
+        right: 12px;
+        width: 36px;
+        height: 36px;
+    }
+
+    .titolo-originale {
+        text-align: center;
+    }
+
+    .film-badge-container {
+        justify-content: center;
     }
 }
 
@@ -1407,7 +1508,12 @@ box-shadow:
 .film-layout {
     display: flex;
     gap: 30px;
-    align-items: flex-start;
+    align-items: center;
+}
+
+.contenuto-dettaglio {
+    min-width: 0;
+    flex: 1 1 auto;
 }
 
 .film-badge-dettaglio {

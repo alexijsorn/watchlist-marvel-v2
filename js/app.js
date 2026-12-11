@@ -104,6 +104,7 @@ let progressCacheUserId = null;
 let progressCacheFetchedAt = 0;
 let completatiCache = [];
 let elementoDaRiprendereFocus = null;
+let frameAdattamentoTitolo = null;
 
 const filmModal =
     document.getElementById(
@@ -116,6 +117,83 @@ const filmModalContenuto =
     );
 
 filmModalContenuto.tabIndex = -1;
+
+function adattaTitoloDettaglio(titolo) {
+    titolo.style.fontSize = "";
+
+    for (let passo = 0; passo < 4; passo++) {
+        const larghezzaDisponibile =
+            titolo.clientWidth;
+
+        if (larghezzaDisponibile === 0) {
+            return;
+        }
+
+        const intervallo =
+            document.createRange();
+        intervallo.selectNodeContents(titolo);
+
+        const larghezzaTesto =
+            intervallo.getBoundingClientRect().width;
+
+        if (larghezzaTesto === 0) {
+            return;
+        }
+
+        if (
+            larghezzaTesto <=
+            larghezzaDisponibile
+        ) {
+            return;
+        }
+
+        const fontSize =
+            parseFloat(
+                getComputedStyle(titolo).fontSize
+            );
+
+        titolo.style.fontSize =
+            `${fontSize * larghezzaDisponibile * 0.94 / larghezzaTesto}px`;
+
+        const larghezzaDisponibileDopo =
+            titolo.clientWidth;
+        const intervalloDopo =
+            document.createRange();
+        intervalloDopo.selectNodeContents(titolo);
+
+        if (
+            intervalloDopo.getBoundingClientRect().width <=
+            larghezzaDisponibileDopo * 0.94
+        ) {
+            return;
+        }
+    }
+}
+
+window.addEventListener(
+    "resize",
+    () => {
+        if (frameAdattamentoTitolo !== null) {
+            cancelAnimationFrame(
+                frameAdattamentoTitolo
+            );
+        }
+
+        frameAdattamentoTitolo =
+            requestAnimationFrame(() => {
+                const titolo =
+                    document.getElementById(
+                        "titolo-dettaglio-film"
+                    );
+
+                if (titolo) {
+                    adattaTitoloDettaglio(titolo);
+                }
+
+                frameAdattamentoTitolo = null;
+            });
+    }
+);
 
 function chiudiDettaglioFilm() {
     filmModal.classList.remove("aperto");
@@ -561,6 +639,8 @@ async function caricaCatalogo() {
 
                     const contenuto =
                         document.createElement("div");
+                    contenuto.className =
+                        "contenuto-dettaglio";
 
                     const titoloDettaglio =
                         creaElementoTestuale(
@@ -644,6 +724,16 @@ async function caricaCatalogo() {
                         titoloDettaglio.id
                     );
                     filmModal.classList.add("aperto");
+                    adattaTitoloDettaglio(
+                        titoloDettaglio
+                    );
+                    window.setTimeout(
+                        () =>
+                            adattaTitoloDettaglio(
+                                titoloDettaglio
+                            ),
+                        360
+                    );
                     filmModalContenuto.focus();
                 });
 
