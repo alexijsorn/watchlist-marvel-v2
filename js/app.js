@@ -386,7 +386,7 @@ async function caricaCatalogo() {
                 {
 
                     bottone.textContent =
-                        "✅ COMPLETATO";
+                        "COMPLETATO";
 
                     card.classList.remove(
                         "card-da-vedere"
@@ -500,7 +500,7 @@ async function caricaCatalogo() {
                         );
 
                         bottone.textContent =
-                            "✅ COMPLETATO";
+                            "COMPLETATO";
                         bottone.classList.add(
                             "completato",
                             "completato-animazione"
@@ -1230,6 +1230,134 @@ document
 
         }
     );
+
+const accountMenuTrigger =
+    document.getElementById(
+        "account-menu-trigger"
+    );
+const accountMenu =
+    document.getElementById(
+        "account-menu"
+    );
+
+function chiudiMenuAccount(
+    ripristinaFocus = false
+) {
+    accountMenu.hidden = true;
+    accountMenuTrigger.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+    if (ripristinaFocus) {
+        accountMenuTrigger.focus();
+    }
+}
+
+accountMenuTrigger.addEventListener(
+    "click",
+    () => {
+        const menuAperto =
+            accountMenuTrigger.getAttribute(
+                "aria-expanded"
+            ) === "true";
+
+        if (menuAperto) {
+            chiudiMenuAccount();
+            return;
+        }
+
+        accountMenu.hidden = false;
+        accountMenuTrigger.setAttribute(
+            "aria-expanded",
+            "true"
+        );
+        accountMenu
+            .querySelector(
+                "[role='menuitem']"
+            )
+            .focus();
+    }
+);
+
+accountMenu.addEventListener(
+    "click",
+    evento => {
+        if (
+            evento.target.closest(
+                "[role='menuitem']"
+            )
+        ) {
+            chiudiMenuAccount();
+        }
+    }
+);
+
+document.addEventListener(
+    "click",
+    evento => {
+        if (
+            !document
+                .getElementById("user-actions")
+                .contains(evento.target)
+        ) {
+            chiudiMenuAccount();
+        }
+    }
+);
+
+accountMenu.addEventListener(
+    "keydown",
+    evento => {
+        if (evento.key === "Escape") {
+            chiudiMenuAccount(true);
+            return;
+        }
+
+        if (
+            evento.key !== "ArrowDown" &&
+            evento.key !== "ArrowUp" &&
+            evento.key !== "Home" &&
+            evento.key !== "End"
+        ) {
+            return;
+        }
+
+        evento.preventDefault();
+
+        const elementi =
+            Array.from(
+                accountMenu.querySelectorAll(
+                    "[role='menuitem']"
+                )
+            );
+        const indiceCorrente =
+            elementi.indexOf(
+                document.activeElement
+            );
+
+        let prossimoIndice;
+
+        if (evento.key === "Home") {
+            prossimoIndice = 0;
+        } else if (evento.key === "End") {
+            prossimoIndice =
+                elementi.length - 1;
+        } else if (evento.key === "ArrowDown") {
+            prossimoIndice =
+                (indiceCorrente + 1) %
+                elementi.length;
+        } else {
+            prossimoIndice =
+                (indiceCorrente -
+                    1 +
+                    elementi.length) %
+                elementi.length;
+        }
+
+        elementi[prossimoIndice].focus();
+    }
+);
 
 document
     .getElementById(

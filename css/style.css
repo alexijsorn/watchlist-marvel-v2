@@ -90,7 +90,7 @@ header {
     
     position: relative;
 
-    overflow: hidden;
+    overflow: visible;
 }
 
 header::after {
@@ -202,14 +202,16 @@ header p {
 /* STATISTICHE */
 
 #statistiche {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(20px, 2vw, 20px);
 
-    padding: 25px;
+    padding: clamp(20px, 3vw, 20px);
 }
 
 #statistiche div {
+    flex: 1 1 0;
+    min-width: 0;
 
     background:
         linear-gradient(
@@ -220,7 +222,8 @@ header p {
 
     border-radius: 18px;
 
-    padding: 35px;
+    min-height: clamp(140px, 18vw, 190px);
+    padding: clamp(20px, 4vw, 35px);
 
     text-align: center;
 
@@ -250,9 +253,9 @@ header p {
 
     color: #aeb6c2;
 
-    margin-bottom: 25px;
+    margin-bottom: clamp(12px, 2vw, 25px);
 
-    font-size: 0.9rem;
+    font-size: clamp(0.72rem, 1.2vw, 0.9rem);
 
     text-transform: uppercase;
 
@@ -261,7 +264,7 @@ header p {
 
 #statistiche p {
 
-    font-size: 50px;
+    font-size: clamp(2rem, 5vw, 3.125rem);
 
     font-weight: 750;
 
@@ -277,6 +280,7 @@ header p {
 /* FILTRI */
 
 #filtri {
+    --filter-control-width: 175px;
 
     display: flex;
 
@@ -369,12 +373,16 @@ header p {
 
 .filtro-menu {
     position: relative;
-    width: 250px;
+    width: var(--filter-control-width);
+    max-width: 100%;
 }
 
 #filtri .filtro-menu-trigger {
     width: 100%;
+    height: 48px;
     cursor: pointer;
+    font-size: 0.90rem;
+    font-weight: 100;
 }
 
 .filtro-menu-list {
@@ -402,25 +410,25 @@ header p {
 
     border: none;
     background: transparent;
-    color: white;
+    color: rgba(255,255,255,0.60);
     font: inherit;
-    text-align: left;
+    font-size: 0.85rem;
+    font-weight: 250;
+    text-align: center;
     cursor: pointer;
 }
 
 .filtro-menu-list button:hover,
-.filtro-menu-list button:focus-visible {
+.filtro-menu-list button:focus-visible,
+.filtro-menu-list button[aria-selected="true"]:hover,
+.filtro-menu-list button[aria-selected="true"]:focus-visible {
     background: rgba(255,255,255,0.07);
     outline: none;
 }
 
 .filtro-menu-list button[aria-selected="true"] {
-    border-left: 3px solid #e62429;
-    background: linear-gradient(
-        90deg,
-        rgba(230,36,41,0.30),
-        rgba(230,36,41,0.10)
-    );
+    border-left: none;
+    background: transparent;
 }
 
 .visually-hidden {
@@ -438,13 +446,28 @@ header p {
 /* AREA FILM */
 
 #griglia-film {
-    margin: 0 25px 25px 25px;
+    margin: 0 20px 20px 20px;
 
-    background: #1c1c20;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(4,6,10,0.25),
+            rgba(8,8,12,0.0)
+        );
 
     min-height: 300px;
 
     border-radius: 12px;
+
+    border:
+        0.5px solid rgba(215,187,120,0.5);
+
+    box-shadow:
+        inset 0 1px 0 rgba(215,187,120,0.12),
+        0 14px 38px rgba(0,0,0,0.42);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
 
     padding: 20px;
 }
@@ -467,17 +490,9 @@ header p {
 
 /* RESPONSIVE */
 
-@media (max-width: 900px) {
-
-    #statistiche {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
 @media (max-width: 600px) {
 
-    #statistiche {
+    #griglia-film {
         grid-template-columns: 1fr;
     }
 
@@ -488,7 +503,7 @@ header p {
     display: grid;
 
     grid-template-columns:
-        repeat(auto-fill, minmax(250px, 1fr));
+        repeat(auto-fill, minmax(375px, 1fr));
 
     gap: 10px;
 }
@@ -510,8 +525,8 @@ header p {
     cursor: pointer;
 
     box-shadow:
-        0 0 8px rgba(230,36,41,0.10),
-        0 8px 25px rgba(0,0,0,0.25);
+        0 0 14px rgba(230,36,41,0.22),
+        0 12px 32px rgba(0,0,0,0.38);
 
     border:
         2px solid #e62429;
@@ -522,14 +537,22 @@ header p {
 
     background:
         linear-gradient(
-            180deg,
-            rgba(255,255,255,0.04),
-            rgba(255,255,255,0.01)
+            135deg,
+            rgba(4,6,10,0.75),
+            rgba(10,10,14,0)
         );
     
-    display: flex;
+    display: grid;
 
-    flex-direction: column;
+    grid-template-columns:
+        175px minmax(0, 1fr);
+
+    grid-template-rows:
+        100px 25px 25px 1fr;
+
+    column-gap: 10px;
+
+    min-height: 274px;
 }
 
 #griglia-film div:focus-visible {
@@ -568,13 +591,14 @@ header p {
 #griglia-film div:hover {
 
     transform:
-        translateY(-8px)
-        scale(1.05);
+        translateY(-4px)
+        scale(1.01);
 
-    border: 1px solid #e62429;
+    border: 2px solid #e62429;
 
     box-shadow:
-        0 20px 45px rgba(0,0,0,0.50);
+        0 0 22px rgba(230,36,41,0.38),
+        0 22px 48px rgba(0,0,0,0.52);
 }
 
 #griglia-film div:hover::after {
@@ -583,7 +607,7 @@ header p {
 }
 
 #griglia-film div:hover img {
-    transform: scale(1.06);
+    transform: scale(1.02);
     filter: brightness(1.08);
 
     box-shadow:
@@ -592,9 +616,13 @@ header p {
 
 #griglia-film img {
 
-    width: 100%;
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: center;
 
-    height: 320px;
+    width: 175px;
+
+    height: 250px;
 
     object-fit: contain;
 
@@ -613,52 +641,68 @@ header p {
 
 #griglia-film h3 {
 
-    padding: 10px 10px 5px 10px;
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+
+    padding: 5px 0 0;
 
     font-size: 1rem;
 
-    line-height: 1.2;
+    line-height: 1.35;
 
-    height: 0px;
+    height: 100px;
 
     overflow: hidden;
     
-    font-weight: 500;
+    font-weight: 400;
 
     text-shadow:
         0 2px 10px rgba(0,0,0,0.35);
 
-    margin-bottom: 10px;
+    text-align: center;
 
-    margin-top: 10px;
+    margin-bottom: 0;
 
-    min-height: 50px;
+    margin-top: 0;
+
+    min-height: 0;
 
     color: #ffffff;
 
     letter-spacing: 0.2px;
+    text-transform: uppercase;
 }
 
 #griglia-film p {
 
-    padding-left: 10px;
+    grid-column: 2;
+
+    padding-left: 0;
 
     color: rgba(255,255,255,0.60);
 
+    text-align: center;
+
     margin-bottom: 1px;
 
-    font-size: 0.9rem;
+    font-size: 0.90rem;
 
-    letter-spacing: 0.5px;
+    letter-spacing: 0.25px;
 
-    line-height: 2;
+    line-height: 1.5;
 
-    font-weight: 250;
+    font-weight: 400;
 }
 
 #griglia-film p:first-of-type {
 
+    grid-row: 2;
     margin-top: 0px;
+}
+
+#griglia-film p:nth-of-type(2) {
+    grid-row: 3;
 }
 
 #dettaglio-film img {
@@ -739,15 +783,25 @@ header p {
 
 #griglia-film button {
 
-    width: 100%;
+    grid-column: 2;
+    grid-row: 4;
 
-    padding: 10px;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 125px;
+
+    padding: 10px 20px;
 
     border: none;
 
     border-radius: 999px;
 
-    background: #e62429;
+    background: linear-gradient(
+        135deg,
+        rgba(112,16,22,0.96),
+        rgba(190,28,35,0.92)
+    );
+    border: 1px solid rgba(255,255,255,0.16);
 
     color: white;
 
@@ -756,11 +810,19 @@ header p {
     transition: 0.3s;
 
     box-shadow:
-        0 4px 12px rgba(0,0,0,0.25);
+        inset 0 1px 0 rgba(255,255,255,0.16),
+        0 5px 14px rgba(0,0,0,0.30);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 
     letter-spacing: 0.5px;
 
     margin-top: auto;
+    justify-self: center;
+    align-self: end;
+    position: relative;
+    top: -5px;
 
     font-size: 0.75rem;
 
@@ -771,7 +833,12 @@ header p {
 
 #griglia-film button:hover {
 
-    background: #ff343a;
+    background: linear-gradient(
+        135deg,
+        rgba(132,18,25,0.98),
+        rgba(214,32,39,0.95)
+    );
+    border-color: rgba(255,255,255,0.22);
 
     transform: translateY(-2px);
 }
@@ -821,15 +888,17 @@ header p {
 
     background: linear-gradient(
         135deg,
-        #1fa350,
-        #22c55e
+        rgba(20,94,49,0.96),
+        rgba(32,138,72,0.92)
     ) !important;
 
+    border: 1px solid rgba(255,255,255,0.16) !important;
     color: white !important;
 
     box-shadow:
-        0 0 10px
-        rgba(34,197,94,0.35);
+        inset 0 1px 0 rgba(255,255,255,0.16),
+        0 0 12px rgba(34,197,94,0.28),
+        0 5px 14px rgba(0,0,0,0.30);
 }
 
 #contenitore-progressi {
@@ -1054,6 +1123,8 @@ header p {
 #ricerca-film {
 
 height: 48px;
+width: var(--filter-control-width);
+max-width: 100%;
 
 font-weight: 500;
 
@@ -1610,18 +1681,75 @@ box-shadow:
 }
 
 #user-actions {
+    position: relative;
+    top: -50px;
+    display: flex;
+    justify-content: flex-end;
+    width: auto;
+}
+
+#account-menu-trigger {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,0.24);
+    border-radius: 999px;
+
+    background: linear-gradient(135deg, #8f1118, #e62429);
+    color: #ffffff;
+
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+#account-menu-trigger:hover,
+#account-menu-trigger[aria-expanded="true"] {
+    background: linear-gradient(135deg, #a3181f, #f02a30);
+    border-color: rgba(255,255,255,0.38);
+}
+
+#account-menu-trigger:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+#account-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+
     display: grid;
     grid-template-columns: 1fr;
     gap: 5px;
-    width: 250px;
+
+    width: 150px;
+    padding: 10px;
+
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 18px;
+
+    background: rgba(12,14,20,0.96);
+    box-shadow: 0 16px 35px rgba(0,0,0,0.42);
+
+    z-index: 10;
 }
 
-#change-display-name-btn {
-    margin-top: 10px;
+#account-menu[hidden] {
+    display: none;
+}
+
+#account-menu #logout-btn {
+    width: 100%;
 }
 
 #logout-btn {
-    padding: 10px 25px;
+    padding: 5px 20px;
 
     border: 1px solid rgba(255,255,255,0.24);
     border-radius: 999px;
@@ -1629,9 +1757,9 @@ box-shadow:
     background: linear-gradient(135deg, #8f1118, #e62429);
     color: white;
 
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25px;
 
     cursor: pointer;
 
@@ -1753,27 +1881,25 @@ box-shadow:
 }
 
 .link-account {
-    background: transparent !important;
     border: none !important;
     box-shadow: none !important;
 
-    padding: 0 !important;
-
     color: rgba(255,255,255,0.25);
 
-    font-size: 0.9rem;
-    font-weight: 250;
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 0.25px;
 
     cursor: pointer;
 
     width: 100%;
-    min-height: 38px;
-    padding: 7.25px 12px !important;
+    min-height: 30px;
+    padding: 5px 12px !important;
 
-    border: 1px solid rgba(255,255,255,0.16) !important;
+    border: 0.5px solid rgba(255,255,255,0.16) !important;
     border-radius: 999px;
     background: rgba(0,0,0,0.20) !important;
-    color: rgba(255,255,255,0.82);
+    color: rgba(255,255,255,0.50);
 }
 
 .link-account:hover {
@@ -1811,38 +1937,62 @@ box-shadow:
     }
 
     .titolo-watchlist {
+        display: block;
+        grid-column: 2;
+        width: 100%;
         letter-spacing: clamp(6px, 2.4vw, 12px);
     }
 
     .titolo-marvel {
+        display: block;
+        grid-column: 2;
+        width: 100%;
         font-size: clamp(3.2rem, 14vw, 5rem);
     }
 
     .titolo-mcu {
+        grid-column: 2;
+        width: 100%;
         padding-bottom: 12px;
         font-size: clamp(0.65rem, 3.2vw, 1rem);
         letter-spacing: 1px;
         word-spacing: 2px;
     }
 
+    .hero-logo {
+        display: grid;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 2fr)
+            minmax(0, 1fr);
+        column-gap: 12px;
+        align-items: center;
+    }
+
     #user-info {
         position: static;
         display: grid;
         grid-template-columns: 1fr;
+        grid-column: 1;
+        grid-row: 1 / span 3;
         align-items: stretch;
+        align-self: center;
         width: 100%;
-        margin-top: 12px;
+        margin-top: 0;
         gap: 12px;
     }
 
     #user-welcome {
-        align-items: center;
-        text-align: center;
+        align-items: flex-start;
+        text-align: left;
     }
 
     #user-display-name {
         margin: 2px 0 0;
-        text-align: center;
+        text-align: left;
         overflow-wrap: anywhere;
     }
 
@@ -1851,7 +2001,12 @@ box-shadow:
     }
 
     #user-actions {
-        width: 100%;
+        position: absolute;
+        top: 15px;
+        right: 16px;
+        width: auto;
+        display: flex;
+        justify-content: flex-end;
     }
 
     #logout-btn {
@@ -1861,7 +2016,7 @@ box-shadow:
 
     #user-info .link-account {
         width: 100%;
-        min-height: 42px;
+        min-height: 35px;
         padding: 8px !important;
         color: rgba(255,255,255,0.82);
         background: rgba(0,0,0,0.18) !important;
@@ -1870,7 +2025,8 @@ box-shadow:
     }
 
     #account-info-btn {
-        width: 100%;
+        width: fit-content;
+        max-width: 100%;
         min-height: 44px;
     }
 

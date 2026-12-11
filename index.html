@@ -170,18 +170,40 @@
             </div>
 
             <div id="user-actions">
-
-                <button id="logout-btn">
-                    LOGOUT
+                <button
+                    id="account-menu-trigger"
+                    type="button"
+                    aria-label="Apri menu account"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="account-menu"
+                >
+                    ⋮
                 </button>
 
-                <button id="change-display-name-btn" class="link-account" type="button">
-                    Cambia nome
-                </button>
+                <div id="account-menu" role="menu" hidden>
+                    <button id="logout-btn" role="menuitem">
+                        LOGOUT
+                    </button>
 
-                <button id="change-password-btn" class="link-account" type="button">
-                    Cambia password
-                </button>
+                    <button
+                        id="change-display-name-btn"
+                        class="link-account"
+                        role="menuitem"
+                        type="button"
+                    >
+                        Cambia nome
+                    </button>
+
+                    <button
+                        id="change-password-btn"
+                        class="link-account"
+                        role="menuitem"
+                        type="button"
+                    >
+                        Cambia password
+                    </button>
+                </div>
 
             </div>
 
