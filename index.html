@@ -12,480 +12,601 @@
 
 <body>
 
-<section id="auth-container">
+    <h1 class="visually-hidden">Watchlist Marvel — Marvel Cinematic Universe</h1>
 
-    <div class="auth-card">
-    
-        <form id="auth-login-form">
-        
-            <div class="auth-logo">
+<!-- ===================================================================
+   1. AUTENTICAZIONE
+   ================================================================== -->
 
-                <span class="auth-watchlist">
-                    WATCHLIST
-                </span>
+    <section id="auth-container" aria-label="Autenticazione">
 
-                <span class="auth-marvel">
-                    MARVEL
-                </span>
+        <div class="auth-card">
 
-                <span class="auth-mcu">
+            <!-- AUTENTICAZIONE: LOGIN -->
+
+            <form id="auth-login-form">
+
+                <div class="auth-logo">
+                    <span class="auth-watchlist">WATCHLIST</span>
+                    <span class="auth-marvel">MARVEL</span>
+                    <span class="auth-mcu">MARVEL CINEMATIC UNIVERSE</span>
+                </div>
+
+                <label class="visually-hidden" for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label class="visually-hidden" for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button id="login-btn" type="submit">
+                    Accedi
+                </button>
+
+                <button id="signup-btn" type="button" class="btn-secondario">
+                    Registrati
+                </button>
+
+                <button id="reset-password-btn" type="button" class="link-reset">
+                    Password dimenticata?
+                </button>
+
+            </form>
+
+            <!-- AUTENTICAZIONE: REGISTRAZIONE -->
+
+            <form id="auth-register-form">
+
+                <div class="auth-logo">
+                    <span class="auth-watchlist">WATCHLIST</span>
+                    <span class="auth-marvel">MARVEL</span>
+                    <span class="auth-mcu">MARVEL CINEMATIC UNIVERSE</span>
+                </div>
+
+                <label class="visually-hidden" for="register-display-name">Nome</label>
+                <input
+                    type="text"
+                    id="register-display-name"
+                    name="display-name"
+                    placeholder="Nome"
+                    autocomplete="name"
+                    required
+                >
+
+                <label class="visually-hidden" for="register-email">Email</label>
+                <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    placeholder="Email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label class="visually-hidden" for="register-password">Password</label>
+                <input
+                    type="password"
+                    id="register-password"
+                    name="password"
+                    placeholder="Password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button id="register-btn" type="submit">
+                    Crea account
+                </button>
+
+                <button
+                    id="back-to-login-btn"
+                    type="button"
+                    class="btn-secondario"
+                >
+                    Torna al login
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+<!-- ==================================================================
+   2. APPLICAZIONE
+   ================================================================== -->
+
+    <div id="app-container">
+
+<!-- ==================================================================
+   3. HEADER E UTENTE
+   ================================================================== -->
+
+        <header>
+
+            <div class="hero-logo">
+
+                <span class="titolo-watchlist">WATCHLIST</span>
+                <span class="titolo-marvel">MARVEL</span>
+
+                <p class="titolo-mcu">
                     MARVEL CINEMATIC UNIVERSE
-                </span>
+                </p>
+
+                <div id="user-info">
+
+                    <div id="user-welcome">
+
+                        <span id="user-greeting">Ciao</span>
+
+                        <strong id="user-display-name">Utente</strong>
+
+                        <span id="user-tagline">
+                            Il tuo universo Marvel ti aspetta.
+                        </span>
+
+                        <button
+                            id="account-info-btn"
+                            class="account-info-action"
+                            type="button"
+                        >
+                            Informazioni account
+                        </button>
+
+                    </div>
+
+                    <div id="user-actions">
+
+                        <button
+                            id="account-menu-trigger"
+                            type="button"
+                            aria-label="Apri menu account"
+                            aria-haspopup="menu"
+                            aria-expanded="false"
+                            aria-controls="account-menu"
+                        >
+                            ⋮
+                        </button>
+
+                        <div id="account-menu" role="menu" hidden>
+
+                            <button id="logout-btn" type="button" role="menuitem">
+                                LOGOUT
+                            </button>
+
+                            <button
+                                id="change-display-name-btn"
+                                class="link-account"
+                                role="menuitem"
+                                type="button"
+                            >
+                                Cambia nome
+                            </button>
+
+                            <button
+                                id="change-password-btn"
+                                class="link-account"
+                                role="menuitem"
+                                type="button"
+                            >
+                                Cambia password
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
 
             </div>
-            
-            <label class="visually-hidden" for="email">Email</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Email"
-                autocomplete="email"
-                required
+
+        </header>
+
+<!-- ==================================================================
+   4. DIALOG ACCOUNT
+   ================================================================== -->
+
+        <dialog
+            id="display-name-dialog"
+            class="account-dialog"
+            aria-labelledby="display-name-dialog-title"
+            aria-describedby="display-name-dialog-description"
+        >
+
+            <form id="display-name-form">
+
+                <h2 id="display-name-dialog-title">
+                    Modifica nome visualizzato
+                </h2>
+
+                <p
+                    id="display-name-dialog-description"
+                    class="account-dialog-description"
+                >
+                    Scegli il nome che verrà mostrato nel tuo account.
+                </p>
+
+                <label for="display-name-input">Nome visualizzato</label>
+                <input
+                    id="display-name-input"
+                    name="display-name"
+                    type="text"
+                    autocomplete="nickname"
+                    required
+                >
+
+                <p id="display-name-message" role="alert"></p>
+
+                <div class="account-dialog-actions">
+
+                    <button
+                        id="cancel-display-name-btn"
+                        type="button"
+                        class="btn-dialog-secondary"
+                    >
+                        Annulla
+                    </button>
+
+                    <button id="save-display-name-btn" type="submit">
+                        Salva
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+        <dialog
+            id="change-password-dialog"
+            class="account-dialog"
+            aria-labelledby="change-password-dialog-title"
+            aria-describedby="change-password-dialog-description"
+        >
+
+            <form id="change-password-form">
+
+                <h2 id="change-password-dialog-title">
+                    Cambia password
+                </h2>
+
+                <p
+                    id="change-password-dialog-description"
+                    class="account-dialog-description"
+                >
+                    Verifica la password attuale e scegli una nuova password.
+                </p>
+
+                <label for="current-password-input">Password attuale</label>
+                <input
+                    id="current-password-input"
+                    name="current-password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    autofocus
+                >
+
+                <label for="new-password-input">Nuova password</label>
+                <input
+                    id="new-password-input"
+                    name="new-password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <label for="confirm-password-input">
+                    Conferma nuova password
+                </label>
+                <input
+                    id="confirm-password-input"
+                    name="confirm-password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <p id="change-password-message" role="alert"></p>
+
+                <div class="account-dialog-actions">
+
+                    <button
+                        id="cancel-change-password-btn"
+                        type="button"
+                        class="btn-dialog-secondary"
+                    >
+                        Annulla
+                    </button>
+
+                    <button id="save-change-password-btn" type="submit">
+                        Aggiorna password
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+        <dialog
+            id="account-info-dialog"
+            class="account-dialog"
+            aria-labelledby="account-info-dialog-title"
+            aria-describedby="account-info-dialog-description"
+        >
+
+            <h2 id="account-info-dialog-title">Informazioni account</h2>
+
+            <p
+                id="account-info-dialog-description"
+                class="account-dialog-description"
             >
+                Dati associati al tuo profilo.
+            </p>
 
-            <label class="visually-hidden" for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Password"
-                autocomplete="current-password"
-                required
-            >
+            <dl class="account-info-list">
+                <div>
+                    <dt>Email</dt>
+                    <dd id="account-info-email"></dd>
+                </div>
+                <div>
+                    <dt>Account creato il</dt>
+                    <dd id="account-info-created-at"></dd>
+                </div>
+            </dl>
 
-            <button id="login-btn" type="submit">
-                Accedi
-            </button>
+            <div class="account-dialog-actions">
 
-            <button id="signup-btn" type="button" class="btn-secondario">
-                Registrati
-            </button>
-
-            <button id="reset-password-btn" type="button" class="link-reset">
-                Password dimenticata?
-            </button>
-
-        </form>
-
-        <form id="auth-register-form">
-
-            <div class="auth-logo">
-
-                <span class="auth-watchlist">
-                    WATCHLIST
-                </span>
-
-                <span class="auth-marvel">
-                    MARVEL
-                </span>
-
-                <span class="auth-mcu">
-                    MARVEL CINEMATIC UNIVERSE
-                </span>
+                <button
+                    id="close-account-info-btn"
+                    type="button"
+                    class="btn-dialog-secondary"
+                >
+                    Chiudi
+                </button>
 
             </div>
 
-            <label class="visually-hidden" for="register-display-name">Nome</label>
+        </dialog>
+
+<!-- ==================================================================
+   5. STATISTICHE
+   ================================================================== -->
+
+        <section id="statistiche" aria-label="Statistiche">
+
+            <div>
+                <h3>Film e serie TV totali</h3>
+                <p id="film-totali">0</p>
+            </div>
+
+            <div>
+                <h3>Da vedere</h3>
+                <p id="film-da-vedere">-</p>
+            </div>
+
+            <div>
+                <h3>Completati</h3>
+                <p id="film-completati">-</p>
+            </div>
+
+            <div>
+                <h3>Completamento</h3>
+                <p id="percentuale-completamento">-</p>
+            </div>
+
+        </section>
+
+<!-- ==================================================================
+   6. PROGRESSI MCU
+   ================================================================== -->
+
+        <section id="barra-progressi" aria-label="Progressi MCU">
+
+            <div id="contenitore-progressi">
+
+                <div id="riga-barra-mcu">
+                    <div id="progresso-mcu"></div>
+                    <span id="riepilogo-mcu">-</span>
+                </div>
+
+                <div id="riga-info-mcu">
+                    <span id="testo-progressi">MARATONA MCU</span>
+                    <span id="sotto-riepilogo-mcu">-</span>
+                </div>
+
+            </div>
+
+        </section>
+
+<!-- ==================================================================
+   7. FILTRI E RICERCA
+   ================================================================== -->
+
+        <section id="filtri" aria-label="Filtri e ricerca">
+
+            <label class="visually-hidden" for="ricerca-film">Cerca film</label>
             <input
                 type="text"
-                id="register-display-name"
-                placeholder="Nome"
-                autocomplete="name"
-                required
-            />
+                id="ricerca-film"
+                placeholder="Cerca film..."
+                autocomplete="off"
+            >
 
-            <label class="visually-hidden" for="register-email">Email</label>
-            <input
-                type="email"
-                id="register-email"
-                placeholder="Email"
-                autocomplete="email"
-                required
-            />
+            <label class="visually-hidden" for="filtro-stato">Stato</label>
+            <select
+                id="filtro-stato"
+                hidden
+                aria-hidden="true"
+                tabindex="-1"
+            >
+                <option>Tutti</option>
+                <option>Da vedere</option>
+                <option>Completati</option>
+            </select>
 
-            <label class="visually-hidden" for="register-password">Password</label>
-            <input
-                type="password"
-                id="register-password"
-                placeholder="Password"
-                autocomplete="new-password"
-                required
-            />
+            <div class="filtro-menu" data-filtro-menu="filtro-stato">
 
-            <button id="register-btn" type="submit">
-                Crea account
-            </button>
-
-            <button id="back-to-login-btn"
-                    type="button"
-                    class="btn-secondario">
-                Torna al login
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-<div id="app-container">
-
-    <!-- HEADER -->
-
-<header>
-
-    <div class="hero-logo">
-
-        <span class="titolo-watchlist">
-            WATCHLIST
-        </span>
-
-        <span class="titolo-marvel">
-            MARVEL
-        </span>
-
-        <p class="titolo-mcu">
-            MARVEL CINEMATIC UNIVERSE
-        </p>
-
-        <div id="user-info">
-
-            <div id="user-welcome">
-
-                <span id="user-greeting">
-                    Ciao
-                </span>
-
-                <strong id="user-display-name">
-                    Utente
-                </strong>
-
-                <span id="user-tagline">
-                    Il tuo universo Marvel ti aspetta.
-                </span>
-
-                <button id="account-info-btn" class="account-info-action" type="button">
-                    Informazioni account
-                </button>
-
-            </div>
-
-            <div id="user-actions">
                 <button
-                    id="account-menu-trigger"
+                    class="filtro-menu-trigger"
                     type="button"
-                    aria-label="Apri menu account"
-                    aria-haspopup="menu"
+                    aria-haspopup="listbox"
                     aria-expanded="false"
-                    aria-controls="account-menu"
+                    aria-controls="filtro-stato-menu"
                 >
-                    ⋮
+                    Tutti
                 </button>
 
-                <div id="account-menu" role="menu" hidden>
-                    <button id="logout-btn" role="menuitem">
-                        LOGOUT
-                    </button>
-
+                <div
+                    id="filtro-stato-menu"
+                    class="filtro-menu-list"
+                    role="listbox"
+                    aria-label="Stato"
+                    hidden
+                >
                     <button
-                        id="change-display-name-btn"
-                        class="link-account"
-                        role="menuitem"
                         type="button"
+                        role="option"
+                        data-value="Tutti"
+                        aria-selected="true"
                     >
-                        Cambia nome
+                        Tutti
                     </button>
-
                     <button
-                        id="change-password-btn"
-                        class="link-account"
-                        role="menuitem"
                         type="button"
+                        role="option"
+                        data-value="Da vedere"
+                        aria-selected="false"
                     >
-                        Cambia password
+                        Da vedere
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Completati"
+                        aria-selected="false"
+                    >
+                        Completati
                     </button>
                 </div>
 
             </div>
 
-        </div>
-        
-    </div>
+            <label class="visually-hidden" for="filtro-saga">Saga</label>
+            <select
+                id="filtro-saga"
+                hidden
+                aria-hidden="true"
+                tabindex="-1"
+            >
+                <option>Tutte le saghe</option>
+                <option>Saga dell'Infinito</option>
+                <option>Saga del Multiverso</option>
+            </select>
 
-</header>
+            <div class="filtro-menu" data-filtro-menu="filtro-saga">
 
-<dialog
-    id="display-name-dialog"
-    class="account-dialog"
-    aria-labelledby="display-name-dialog-title"
-    aria-describedby="display-name-dialog-description"
->
-    <form id="display-name-form">
-        <h2 id="display-name-dialog-title">Modifica nome visualizzato</h2>
-        <p id="display-name-dialog-description" class="account-dialog-description">
-            Scegli il nome che verrà mostrato nel tuo account.
-        </p>
+                <button
+                    class="filtro-menu-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="filtro-saga-menu"
+                >
+                    Tutte le saghe
+                </button>
 
-        <label for="display-name-input">Nome visualizzato</label>
-        <input
-            id="display-name-input"
-            name="display-name"
-            type="text"
-            autocomplete="nickname"
-            required
-        >
-
-        <p id="display-name-message" role="alert"></p>
-
-        <div class="account-dialog-actions">
-            <button id="cancel-display-name-btn" type="button" class="btn-dialog-secondary">
-                Annulla
-            </button>
-            <button id="save-display-name-btn" type="submit">
-                Salva
-            </button>
-        </div>
-    </form>
-</dialog>
-
-<dialog
-    id="change-password-dialog"
-    class="account-dialog"
-    aria-labelledby="change-password-dialog-title"
-    aria-describedby="change-password-dialog-description"
->
-    <form id="change-password-form">
-        <h2 id="change-password-dialog-title">Cambia password</h2>
-        <p id="change-password-dialog-description" class="account-dialog-description">
-            Verifica la password attuale e scegli una nuova password.
-        </p>
-
-        <label for="current-password-input">Password attuale</label>
-        <input
-            id="current-password-input"
-            name="current-password"
-            type="password"
-            autocomplete="current-password"
-            required
-            autofocus
-        >
-
-        <label for="new-password-input">Nuova password</label>
-        <input
-            id="new-password-input"
-            name="new-password"
-            type="password"
-            autocomplete="new-password"
-            required
-        >
-
-        <label for="confirm-password-input">Conferma nuova password</label>
-        <input
-            id="confirm-password-input"
-            name="confirm-password"
-            type="password"
-            autocomplete="new-password"
-            required
-        >
-
-        <p id="change-password-message" role="alert"></p>
-
-        <div class="account-dialog-actions">
-            <button id="cancel-change-password-btn" type="button" class="btn-dialog-secondary">
-                Annulla
-            </button>
-            <button id="save-change-password-btn" type="submit">
-                Aggiorna password
-            </button>
-        </div>
-    </form>
-</dialog>
-
-<dialog
-    id="account-info-dialog"
-    class="account-dialog"
-    aria-labelledby="account-info-dialog-title"
-    aria-describedby="account-info-dialog-description"
->
-    <h2 id="account-info-dialog-title">Informazioni account</h2>
-    <p id="account-info-dialog-description" class="account-dialog-description">
-        Dati associati al tuo profilo.
-    </p>
-
-    <dl class="account-info-list">
-        <div>
-            <dt>Email</dt>
-            <dd id="account-info-email"></dd>
-        </div>
-        <div>
-            <dt>Account creato il</dt>
-            <dd id="account-info-created-at"></dd>
-        </div>
-    </dl>
-
-    <div class="account-dialog-actions">
-        <button id="close-account-info-btn" type="button" class="btn-dialog-secondary">
-            Chiudi
-        </button>
-    </div>
-</dialog>
-
-    <!-- STATISTICHE -->
-
-    <section id="statistiche">
-
-        <div>
-            <h3>Film e serie TV totali</h3>
-            <p id="film-totali">0</p>
-        </div>
-
-        <div>
-            <h3>Da vedere</h3>
-            <p id="film-da-vedere">-</p>
-        </div>
-
-        <div>
-            <h3>Completati</h3>
-            <p id="film-completati">-</p>
-        </div>
-
-        <div>
-            <h3>Completamento</h3>
-            <p id="percentuale-completamento">-</p>         
-        </div>
-
-    </section>
-
-    <!-- BARRA PROGRESSI -->
-
-    <section id="barra-progressi">
-
-        <div id="contenitore-progressi">
-
-            <div id="riga-barra-mcu">
-
-                <div id="progresso-mcu"></div>
-
-                <span id="riepilogo-mcu">-</span>
+                <div
+                    id="filtro-saga-menu"
+                    class="filtro-menu-list"
+                    role="listbox"
+                    aria-label="Saga"
+                    hidden
+                >
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Tutte le saghe"
+                        aria-selected="true"
+                    >
+                        Tutte le saghe
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Saga dell'Infinito"
+                        aria-selected="false"
+                    >
+                        Saga dell'Infinito
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Saga del Multiverso"
+                        aria-selected="false"
+                    >
+                        Saga del Multiverso
+                    </button>
+                </div>
 
             </div>
 
-            <div id="riga-info-mcu">
+        </section>
 
-                <span id="testo-progressi">
-                    MARATONA MCU
-                </span>
+<!-- ==================================================================
+   8. GRIGLIA FILM
+   ================================================================== -->
 
-                <span id="sotto-riepilogo-mcu">-</span>
+        <main id="griglia-film" aria-label="Elenco film"></main>
+
+<!-- ==================================================================
+   9. MODALE DETTAGLIO FILM
+   ================================================================== -->
+
+        <div
+            id="film-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titolo-dettaglio-film"
+        >
+
+            <div id="film-modal-contenuto">
+
+                <button
+                    id="chiudi-modal"
+                    type="button"
+                    aria-label="Chiudi dettagli film"
+                >
+                    ✕
+                </button>
+
+                <div id="dettaglio-film"></div>
 
             </div>
 
         </div>
 
-    </section>
-
-    <!-- FILTRI -->
-
-    <section id="filtri">
-
-    <label class="visually-hidden" for="ricerca-film">Cerca film</label>
-    <input
-        type="text"
-        id="ricerca-film"
-        placeholder="Cerca film..."
-        autocomplete="off"
-    >
-
-    <label class="visually-hidden" for="filtro-stato">Stato</label>
-    <select id="filtro-stato" hidden aria-hidden="true" tabindex="-1">
-        <option>Tutti</option>
-        <option>Da vedere</option>
-        <option>Completati</option>
-    </select>
-    <div class="filtro-menu" data-filtro-menu="filtro-stato">
-        <button
-            class="filtro-menu-trigger"
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="filtro-stato-menu"
-        >
-            Tutti
-        </button>
-        <div
-            id="filtro-stato-menu"
-            class="filtro-menu-list"
-            role="listbox"
-            aria-label="Stato"
-            hidden
-        >
-            <button type="button" role="option" data-value="Tutti" aria-selected="true">Tutti</button>
-            <button type="button" role="option" data-value="Da vedere" aria-selected="false">Da vedere</button>
-            <button type="button" role="option" data-value="Completati" aria-selected="false">Completati</button>
-        </div>
     </div>
 
-    <label class="visually-hidden" for="filtro-saga">Saga</label>
-    <select id="filtro-saga" hidden aria-hidden="true" tabindex="-1">
-        <option>Tutte le saghe</option>
-        <option>Saga dell'Infinito</option>
-        <option>Saga del Multiverso</option>
-    </select>
-    <div class="filtro-menu" data-filtro-menu="filtro-saga">
-        <button
-            class="filtro-menu-trigger"
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-            aria-controls="filtro-saga-menu"
-        >
-            Tutte le saghe
-        </button>
-        <div
-            id="filtro-saga-menu"
-            class="filtro-menu-list"
-            role="listbox"
-            aria-label="Saga"
-            hidden
-        >
-            <button type="button" role="option" data-value="Tutte le saghe" aria-selected="true">Tutte le saghe</button>
-            <button type="button" role="option" data-value="Saga dell'Infinito" aria-selected="false">Saga dell'Infinito</button>
-            <button type="button" role="option" data-value="Saga del Multiverso" aria-selected="false">Saga del Multiverso</button>
-        </div>
-    </div>
-
-</section>
-
-    <!-- GRIGLIA FILM -->
-
-    <main id="griglia-film"></main>
-
-    <!-- DETTAGLIO FILM -->
-
-    <div
-        id="film-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="titolo-dettaglio-film"
-    >
-
-    <div id="film-modal-contenuto">
-
-        <button id="chiudi-modal" type="button" aria-label="Chiudi dettagli film">
-            ✕
-        </button>
-
-        <div id="dettaglio-film"></div>
-
-    </div>
-
-</div>
-
-</div>
+<!-- ==================================================================
+   10. SCRIPT
+   ================================================================== -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-
     <script src="js/supabase-config.js"></script>
-
     <script src="js/app.js"></script>
 
 </body>

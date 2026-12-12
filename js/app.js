@@ -1,53 +1,64 @@
-function aggiornaStatistiche(
-    completati,
-    catalogo
-) {
-    const completatiValidi =
-        new Set(completati);
+/* Watchlist Marvel - app.js riordinato per macro-aree (logica invariata). */
 
-    const completatiNelCatalogo =
-        catalogo.filter(
-            film =>
-                completatiValidi.has(
-                    film.content_id
-                )
-        ).length;
+/* ==================================================================
+   1. VARIABILI DI STATO
+   ================================================================== */
 
-    const percentuale =
-        catalogo.length
-            ? Math.round(
-                completatiNelCatalogo /
-                catalogo.length *
-                100
-            )
-            : 0;
+let catalogoCache = null;
+let progressCacheUserId = null;
+let progressCacheFetchedAt = 0;
+let completatiCache = [];
+let elementoDaRiprendereFocus = null;
+let frameAdattamentoTitolo = null;
 
+let utenteCorrente = null;
+let nomeVisualizzatoCorrente = "";
+
+let ricercaTimeout = null;
+
+/* ==================================================================
+   2. ELEMENTI DOM
+   ================================================================== */
+
+const filmModal =
     document.getElementById(
-        "film-completati"
-    ).textContent =
-        completatiNelCatalogo;
+        "film-modal"
+    );
 
+const filmModalContenuto =
     document.getElementById(
-        "film-da-vedere"
-    ).textContent =
-        catalogo.length -
-        completatiNelCatalogo;
+        "film-modal-contenuto"
+    );
 
-    document.getElementById(
-        "percentuale-completamento"
-    ).textContent =
-        percentuale + "%";
+filmModalContenuto.tabIndex = -1;
 
+const filtroStato =
     document.getElementById(
-        "riepilogo-mcu"
-    ).textContent =
-        percentuale + "%";
+        "filtro-stato"
+    );
 
+const filtroSaga =
     document.getElementById(
-        "progresso-mcu"
-    ).style.width =
-        percentuale + "%";
-}
+        "filtro-saga"
+    );
+
+const ricercaFilm =
+    document.getElementById(
+        "ricerca-film"
+    );
+
+const accountMenuTrigger =
+    document.getElementById(
+        "account-menu-trigger"
+    );
+const accountMenu =
+    document.getElementById(
+        "account-menu"
+    );
+
+/* ==================================================================
+   3. FUNZIONI DI UTILITA'
+   ================================================================== */
 
 function creaElementoTestuale(
     tag,
@@ -99,114 +110,84 @@ function validaPosterCatalogo(percorso) {
     return urlPoster.href;
 }
 
-let catalogoCache = null;
-let progressCacheUserId = null;
-let progressCacheFetchedAt = 0;
-let completatiCache = [];
-let elementoDaRiprendereFocus = null;
-let frameAdattamentoTitolo = null;
+function abilitaChiusuraConEscape(dialogo) {
+    dialogo.addEventListener(
+        "keydown",
+        evento => {
+            if (evento.key === "Escape") {
+                evento.preventDefault();
 
-const filmModal =
-    document.getElementById(
-        "film-modal"
-    );
-
-const filmModalContenuto =
-    document.getElementById(
-        "film-modal-contenuto"
-    );
-
-filmModalContenuto.tabIndex = -1;
-
-function adattaTitoloDettaglio(titolo) {
-    titolo.style.fontSize = "";
-
-    for (let passo = 0; passo < 4; passo++) {
-        const larghezzaDisponibile =
-            titolo.clientWidth;
-
-        if (larghezzaDisponibile === 0) {
-            return;
-        }
-
-        const intervallo =
-            document.createRange();
-        intervallo.selectNodeContents(titolo);
-
-        const larghezzaTesto =
-            intervallo.getBoundingClientRect().width;
-
-        if (larghezzaTesto === 0) {
-            return;
-        }
-
-        if (
-            larghezzaTesto <=
-            larghezzaDisponibile
-        ) {
-            return;
-        }
-
-        const fontSize =
-            parseFloat(
-                getComputedStyle(titolo).fontSize
-            );
-
-        titolo.style.fontSize =
-            `${fontSize * larghezzaDisponibile * 0.94 / larghezzaTesto}px`;
-
-        const larghezzaDisponibileDopo =
-            titolo.clientWidth;
-        const intervalloDopo =
-            document.createRange();
-        intervalloDopo.selectNodeContents(titolo);
-
-        if (
-            intervalloDopo.getBoundingClientRect().width <=
-            larghezzaDisponibileDopo * 0.94
-        ) {
-            return;
-        }
-    }
-}
-
-window.addEventListener(
-    "resize",
-    () => {
-        if (frameAdattamentoTitolo !== null) {
-            cancelAnimationFrame(
-                frameAdattamentoTitolo
-            );
-        }
-
-        frameAdattamentoTitolo =
-            requestAnimationFrame(() => {
-                const titolo =
-                    document.getElementById(
-                        "titolo-dettaglio-film"
+                const pulsanteInvio =
+                    dialogo.querySelector(
+                        "button[type='submit']"
                     );
 
-                if (titolo) {
-                    adattaTitoloDettaglio(titolo);
+                if (!pulsanteInvio || !pulsanteInvio.disabled) {
+                    dialogo.close();
                 }
-
-                frameAdattamentoTitolo = null;
-            });
-    }
-);
-
-function chiudiDettaglioFilm() {
-    filmModal.classList.remove("aperto");
-
-    if (
-        elementoDaRiprendereFocus &&
-        elementoDaRiprendereFocus.isConnected
-    ) {
-        elementoDaRiprendereFocus.focus();
-    }
-
-    elementoDaRiprendereFocus = null;
+            }
+        }
+    );
 }
+
+/* ==================================================================
+   4. STATISTICHE
+   ================================================================== */
+
+function aggiornaStatistiche(
+    completati,
+    catalogo
+) {
+    const completatiValidi =
+        new Set(completati);
+
+    const completatiNelCatalogo =
+        catalogo.filter(
+            film =>
+                completatiValidi.has(
+                    film.content_id
+                )
+        ).length;
+
+    const percentuale =
+        catalogo.length
+            ? Math.round(
+                completatiNelCatalogo /
+                catalogo.length *
+                100
+            )
+            : 0;
+
+    document.getElementById(
+        "film-completati"
+    ).textContent =
+        completatiNelCatalogo;
+
+    document.getElementById(
+        "film-da-vedere"
+    ).textContent =
+        catalogo.length -
+        completatiNelCatalogo;
+
+    document.getElementById(
+        "percentuale-completamento"
+    ).textContent =
+        percentuale + "%";
+
+    document.getElementById(
+        "riepilogo-mcu"
+    ).textContent =
+        percentuale + "%";
+
+    document.getElementById(
+        "progresso-mcu"
+    ).style.width =
+        percentuale + "%";
+}
+
+/* ==================================================================
+   5. CATALOGO
+   ================================================================== */
 
 async function caricaCatalogo() {
     const griglia =
@@ -771,15 +752,9 @@ async function caricaCatalogo() {
 
 }
 
-const filtroStato =
-    document.getElementById(
-        "filtro-stato"
-    );
-
-const filtroSaga =
-    document.getElementById(
-        "filtro-saga"
-    );
+/* ==================================================================
+   6. FILTRI E RICERCA
+   ================================================================== */
 
 function configuraMenuFiltro(
     select
@@ -891,13 +866,6 @@ configuraMenuFiltro(
     filtroSaga
 );
 
-const ricercaFilm =
-    document.getElementById(
-        "ricerca-film"
-    );
-
-let ricercaTimeout = null;
-
 ricercaFilm.addEventListener(
     "input",
     () => {
@@ -921,6 +889,100 @@ filtroSaga.addEventListener(
     "change",
     caricaCatalogo
 );
+
+/* ==================================================================
+   7. DETTAGLIO FILM E MODALE
+   ================================================================== */
+
+function adattaTitoloDettaglio(titolo) {
+    titolo.style.fontSize = "";
+
+    for (let passo = 0; passo < 4; passo++) {
+        const larghezzaDisponibile =
+            titolo.clientWidth;
+
+        if (larghezzaDisponibile === 0) {
+            return;
+        }
+
+        const intervallo =
+            document.createRange();
+        intervallo.selectNodeContents(titolo);
+
+        const larghezzaTesto =
+            intervallo.getBoundingClientRect().width;
+
+        if (larghezzaTesto === 0) {
+            return;
+        }
+
+        if (
+            larghezzaTesto <=
+            larghezzaDisponibile
+        ) {
+            return;
+        }
+
+        const fontSize =
+            parseFloat(
+                getComputedStyle(titolo).fontSize
+            );
+
+        titolo.style.fontSize =
+            `${fontSize * larghezzaDisponibile * 0.94 / larghezzaTesto}px`;
+
+        const larghezzaDisponibileDopo =
+            titolo.clientWidth;
+        const intervalloDopo =
+            document.createRange();
+        intervalloDopo.selectNodeContents(titolo);
+
+        if (
+            intervalloDopo.getBoundingClientRect().width <=
+            larghezzaDisponibileDopo * 0.94
+        ) {
+            return;
+        }
+    }
+}
+
+window.addEventListener(
+    "resize",
+    () => {
+        if (frameAdattamentoTitolo !== null) {
+            cancelAnimationFrame(
+                frameAdattamentoTitolo
+            );
+        }
+
+        frameAdattamentoTitolo =
+            requestAnimationFrame(() => {
+                const titolo =
+                    document.getElementById(
+                        "titolo-dettaglio-film"
+                    );
+
+                if (titolo) {
+                    adattaTitoloDettaglio(titolo);
+                }
+
+                frameAdattamentoTitolo = null;
+            });
+    }
+);
+
+function chiudiDettaglioFilm() {
+    filmModal.classList.remove("aperto");
+
+    if (
+        elementoDaRiprendereFocus &&
+        elementoDaRiprendereFocus.isConnected
+    ) {
+        elementoDaRiprendereFocus.focus();
+    }
+
+    elementoDaRiprendereFocus = null;
+}
 
 document
     .getElementById(
@@ -989,6 +1051,10 @@ document.addEventListener(
         }
     }
 );
+
+/* ==================================================================
+   8. AUTENTICAZIONE
+   ================================================================== */
 
 document
     .getElementById(
@@ -1321,14 +1387,59 @@ document
         }
     );
 
-const accountMenuTrigger =
-    document.getElementById(
-        "account-menu-trigger"
+document
+    .getElementById(
+        "reset-password-btn"
+    )
+    .addEventListener(
+        "click",
+        async () => {
+
+            const email =
+                document
+                    .getElementById(
+                        "email"
+                    )
+                    .value;
+
+            if (!email) {
+
+                alert(
+                    "Inserisci prima la tua email."
+                );
+
+                return;
+            }
+
+            try {
+                const { error } =
+                    await supabaseClient
+                        .auth
+                        .resetPasswordForEmail(
+                            email
+                        );
+
+                if (error) {
+                    throw error;
+                }
+
+                alert(
+                    "Ti abbiamo inviato una email per il reset della password."
+                );
+            } catch (errore) {
+                console.error(errore);
+                alert(
+                    errore.message ||
+                    "Errore durante l'invio dell'email di recupero."
+                );
+            }
+
+        }
     );
-const accountMenu =
-    document.getElementById(
-        "account-menu"
-    );
+
+/* ==================================================================
+   9. MENU ACCOUNT E DIALOG
+   ================================================================== */
 
 function chiudiMenuAccount(
     ripristinaFocus = false
@@ -1448,56 +1559,6 @@ accountMenu.addEventListener(
         elementi[prossimoIndice].focus();
     }
 );
-
-document
-    .getElementById(
-        "reset-password-btn"
-    )
-    .addEventListener(
-        "click",
-        async () => {
-
-            const email =
-                document
-                    .getElementById(
-                        "email"
-                    )
-                    .value;
-
-            if (!email) {
-
-                alert(
-                    "Inserisci prima la tua email."
-                );
-
-                return;
-            }
-
-            try {
-                const { error } =
-                    await supabaseClient
-                        .auth
-                        .resetPasswordForEmail(
-                            email
-                        );
-
-                if (error) {
-                    throw error;
-                }
-
-                alert(
-                    "Ti abbiamo inviato una email per il reset della password."
-                );
-            } catch (errore) {
-                console.error(errore);
-                alert(
-                    errore.message ||
-                    "Errore durante l'invio dell'email di recupero."
-                );
-            }
-
-        }
-    );
 
 document
     .getElementById(
@@ -1745,26 +1806,6 @@ document
         }
     );
 
-function abilitaChiusuraConEscape(dialogo) {
-    dialogo.addEventListener(
-        "keydown",
-        evento => {
-            if (evento.key === "Escape") {
-                evento.preventDefault();
-
-                const pulsanteInvio =
-                    dialogo.querySelector(
-                        "button[type='submit']"
-                    );
-
-                if (!pulsanteInvio || !pulsanteInvio.disabled) {
-                    dialogo.close();
-                }
-            }
-        }
-    );
-}
-
 abilitaChiusuraConEscape(
     document.getElementById("display-name-dialog")
 );
@@ -1870,8 +1911,9 @@ document
         }
     );
 
-let utenteCorrente = null;
-let nomeVisualizzatoCorrente = "";
+/* ==================================================================
+   10. INIZIALIZZAZIONE
+   ================================================================== */
 
 document.addEventListener(
     "visibilitychange",

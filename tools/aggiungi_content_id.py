@@ -1,3 +1,7 @@
+# ==================================================================
+#   1. IMPORT E PERCORSI
+# ==================================================================
+
 import json
 import os
 import re
@@ -8,6 +12,11 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CATALOGO_PATH = PROJECT_ROOT / "data" / "catalogo.json"
+
+
+# ==================================================================
+#   2. FUNZIONI DI SUPPORTO
+# ==================================================================
 
 
 def slugify(testo):
@@ -33,6 +42,11 @@ def carica_catalogo(percorso):
         )
 
     return catalogo
+
+
+# ==================================================================
+#   3. LOGICA PRINCIPALE
+# ==================================================================
 
 
 def aggiungi_content_id(catalogo):
@@ -118,6 +132,11 @@ def salva_catalogo(percorso, catalogo):
             and file_temporaneo.exists()
         ):
             file_temporaneo.unlink()
+
+
+# ==================================================================
+#   4. AVVIO SCRIPT
+# ==================================================================
 
 
 def main():

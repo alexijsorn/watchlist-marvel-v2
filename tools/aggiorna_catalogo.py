@@ -1,3 +1,7 @@
+# ==================================================================
+#   1. IMPORT E PERCORSI
+# ==================================================================
+
 from pathlib import Path
 import json
 import os
@@ -10,10 +14,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 FILE_CATALOGO = PROJECT_ROOT / "data" / "catalogo.json"
 
 
-FILE_TRAME = PROJECT_ROOT / "LAVORO" / "master_trame.json"
-
-
-FILE_POSTER = PROJECT_ROOT / "LAVORO" / "master_poster.json"
+# ==================================================================
+#   2. DATI MASTER
+#   Dati anagrafici e durate usati per sincronizzare il catalogo.
+# ==================================================================
 
 
 MASTER_DATA = {
@@ -349,6 +353,11 @@ DURATE_MASTER = {
 }
 
 
+# ==================================================================
+#   3. FUNZIONI DI SUPPORTO
+# ==================================================================
+
+
 def carica_catalogo():
     with FILE_CATALOGO.open("r", encoding="utf-8") as file:
         catalogo = json.load(file)
@@ -382,44 +391,6 @@ def carica_catalogo():
     return catalogo
 
 
-def carica_json_opzionale(percorso, nome_dato):
-    if not percorso.is_file():
-        if nome_dato == "trame":
-            messaggio = (
-                "le trame esistenti nel catalogo saranno mantenute."
-            )
-        else:
-            messaggio = (
-                "i poster esistenti nel catalogo saranno mantenuti."
-            )
-
-        print(
-            f"Avviso: {percorso} non trovato; {messaggio}"
-        )
-        return {}
-
-    with percorso.open("r", encoding="utf-8") as file:
-        dato = json.load(file)
-
-    if not isinstance(dato, dict):
-        raise TypeError(
-            f"{percorso} deve contenere un oggetto JSON."
-        )
-
-    if any(
-        not isinstance(chiave, str)
-        or not chiave.isdigit()
-        or not isinstance(valore, str)
-        or not valore.strip()
-        for chiave, valore in dato.items()
-    ):
-        raise ValueError(
-            f"{percorso} deve associare ID numerici a testi non vuoti."
-        )
-
-    return dato
-
-
 def salva_catalogo(catalogo):
     file_temporaneo = None
 
@@ -448,6 +419,11 @@ def salva_catalogo(catalogo):
             file_temporaneo.unlink()
 
 
+# ==================================================================
+#   4. LOGICA PRINCIPALE
+# ==================================================================
+
+
 def sincronizza_master_data(catalogo):
 
     aggiornati = 0
@@ -457,15 +433,6 @@ def sincronizza_master_data(catalogo):
         raise ValueError(
             "MASTER_DATA e DURATE_MASTER devono avere gli stessi ID."
         )
-
-    trame = carica_json_opzionale(
-        FILE_TRAME,
-        "trame"
-    )
-    poster = carica_json_opzionale(
-        FILE_POSTER,
-        "poster"
-    )
 
     for elemento in catalogo:
 
@@ -483,12 +450,6 @@ def sincronizza_master_data(catalogo):
             elemento["tipo"] = "Film"
             elemento["durata"] = DURATE_MASTER[id_record]
 
-            if str(id_record) in trame:
-                elemento["trama"] = trame[str(id_record)]
-
-            if str(id_record) in poster:
-                elemento["poster"] = poster[str(id_record)]
-
             aggiornati += 1
         else:
             id_senza_master.append(id_record)
@@ -500,6 +461,11 @@ def sincronizza_master_data(catalogo):
         )
 
     return aggiornati
+
+
+# ==================================================================
+#   5. AVVIO SCRIPT
+# ==================================================================
 
 
 def main():
