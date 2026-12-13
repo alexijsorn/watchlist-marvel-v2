@@ -96,7 +96,7 @@ header {
             #0f1218 100%
         );
 
-        padding: 20px 25px 10px 25px;
+        padding: 10px 25px 5px 25px;
 
     text-align: center;
 
@@ -240,12 +240,15 @@ header p {
    4. STATISTICHE — pannelli numerici e stati di completamento
    ================================================================== */
 
+/* Le 5 caselle restano SEMPRE su un'unica riga, come su desktop:
+   si restringono in proporzione alla larghezza (gap e padding
+   fluidi qui, font e padding interni nelle regole successive). */
 #statistiche {
     display: flex;
     flex-wrap: nowrap;
-    gap: clamp(20px, 2vw, 20px);
+    gap: clamp(6px, 1.4vw, 20px);
 
-    padding: clamp(20px, 3vw, 20px);
+    padding: clamp(10px, 1.5vw, 20px);
 }
 
 #statistiche div {
@@ -261,8 +264,8 @@ header p {
 
     border-radius: 18px;
 
-    min-height: clamp(140px, 18vw, 190px);
-    padding: clamp(20px, 4vw, 35px);
+    min-height: clamp(52px, 9vw, 124px);
+    padding: clamp(6px, 1.2vw, 16px) clamp(3px, 1.5vw, 25px);
 
     text-align: center;
 
@@ -281,33 +284,59 @@ header p {
 
     position: relative;
 
-    display: flex;
+    display: grid;
 
-    flex-direction: column;
+    grid-template-rows:
+        auto
+        1fr;
 
-    justify-content: center;
+    align-items: start;
 }
 
 #statistiche h3 {
 
-    color: #aeb6c2;
+    color: rgba(255,255,255,0.40);
 
-    margin-bottom: clamp(12px, 2vw, 25px);
+    /* Fluido: su schermi stretti l'etichetta si riduce in proporzione
+       invece di andare a capo su due righe (resta su una riga: il
+       nowrap evita lo spezzamento anche a font piccoli). */
+    /* Minimo basso: su telefono la formula vw deve poter scendere
+       sotto la soglia, così l'etichetta si riduce in proporzione
+       invece di traboccare dalla casella stretta. */
+    font-size: clamp(0.2rem, 0.9vw, 1rem);
 
-    font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+    white-space: nowrap;
+
+    font-weight: 500;
+
+    line-height: 1.2;
 
     text-transform: uppercase;
 
-    letter-spacing: 0.75px;
+    letter-spacing: 1px;
+
+    word-spacing: 2px;
+
+    align-self: start;
+
+    padding-top: 2.5px;
 }
 
 #statistiche p {
 
-    font-size: clamp(2rem, 5vw, 3.125rem);
+    font-size: clamp(0.45rem, 2vw, 2rem);
 
-    font-weight: 750;
+    white-space: nowrap;
+
+    font-weight: 500;
 
     line-height: 1;
+
+    align-self: center;
+
+    margin-top: calc(
+        0 * (1.2 * clamp(0.38rem, 1vw, 0.9rem) + 6px + 12px)
+    );
 
     color: rgba(255, 255, 255, 0.5);
 
@@ -329,6 +358,11 @@ header p {
 #statistiche div:nth-child(4) p {
 
     color: #ffb84d;
+}
+
+#statistiche div:nth-child(5) p {
+
+    color: #a855f7;
 }
 
 #statistiche div:hover {
@@ -394,6 +428,14 @@ header p {
         0 10px 30px rgba(255,184,77,0.08);
 }
 
+#statistiche div:nth-child(5) {
+
+    border-color: rgba(168,85,247,0.35);
+
+    box-shadow:
+        0 10px 30px rgba(168,85,247,0.08);
+}
+
 #statistiche div:nth-child(1) p {
 
     text-shadow:
@@ -420,24 +462,48 @@ header p {
         0 0 20px rgba(255,184,77,0.25);
 }
 
+#statistiche div:nth-child(5) p {
+
+    text-shadow:
+        0 0 20px rgba(168,85,247,0.25);
+}
+
+/* "Tempo rimanente" (es. "92h 40m") è più lungo degli altri
+   valori: formato ridotto per non farlo traboccare dalla casella.
+   Il selettore deve includere #statistiche p, altrimenti la
+   regola generale sui numeri (più specifica) lo sovrascriverebbe. */
+#statistiche p#tempo-rimanente {
+
+    font-size: clamp(0.45rem, 2vw, 2rem);
+}
+
+/* Le dimensioni uniche delle etichette sono definite in
+   #statistiche h3: nessuna regola separata per etichette lunghe. */
+
 /* ==================================================================
    5. FILTRI E RICERCA — controlli di selezione e ricerca
    ================================================================== */
 
 #filtri {
-    --filter-control-width: 175px;
+    /* Larghezza fluido-proporzionale: 175px su desktop, si restringe
+       in proporzione sotto ~1350px così le 6 pillole restano SEMPRE
+       su un'unica riga (come su desktop), anche su tablet/telefono:
+       il minimo è molto basso per non farle andare a capo. */
+    --filter-control-width: clamp(28px, 12.9vw, 175px);
+    --filtro-gap: clamp(2px, 1.4vw, 20px);
 
     display: flex;
 
-    gap: 14px;
+    gap: var(--filtro-gap);
 
     justify-content: center;
 
-    padding: 10px 10px;
+    padding: 7.5px;
 
-    margin: 0 20px 20px 20px;
+    margin: 0 clamp(4px, 1.5vw, 20px) 20px;
 
-    flex-wrap: wrap;
+    /* Mai a capo: le pillole si restringono in proporzione. */
+    flex-wrap: nowrap;
 
     background:
         linear-gradient(
@@ -479,7 +545,9 @@ header p {
 
     border-radius: 999px;
 
-    padding: 12px 24px;
+    /* Padding orizzontale fluido: su schermi stretti la pillola
+       si restringe senza che il padding fisso 24px la soffocchi. */
+    padding: 12px clamp(2px, 1.6vw, 24px);
 
     text-align: center;
 
@@ -520,14 +588,30 @@ header p {
     position: relative;
     width: var(--filter-control-width);
     max-width: 100%;
+    /* Permette al contenitore di restringersi sotto la larghezza
+       fluida su schermi molto stretti: niente overflow orizzontale. */
+    min-width: 0;
+    flex-shrink: 1;
 }
 
 #filtri .filtro-menu-trigger {
+    color: rgba(255,255,255,0.75);
     width: 100%;
     height: 48px;
     cursor: pointer;
-    font-size: 0.90rem;
+    /* Testo fluido: si riduce in proporzione sulla pillola stretta
+       invece di traboccare; una riga sola sempre (nowrap). */
+    /* Minimo molto basso: sotto ~600px la formula vw deve poter
+       continuare a scendere, altrimenti il testo lungo va in
+       ellipsis invece di ridursi in proporzione. */
+    font-size: clamp(0.16rem, 0.95vw, 0.75rem);
+    word-spacing: clamp(0px, 0.2vw, 2px);
+    letter-spacing: clamp(0px, 0.07vw, 1px);
     font-weight: 100;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .filtro-menu-list {
@@ -557,8 +641,9 @@ header p {
     background: transparent;
     color: rgba(255,255,255,0.60);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     font-weight: 250;
+    text-transform: uppercase;
     text-align: center;
     cursor: pointer;
 }
@@ -576,14 +661,52 @@ header p {
     background: transparent;
 }
 
+/* Pillola "Preferiti": stessa forma dei trigger Tutti/Tutte
+   le saghe (ereditata da .filtro-menu-trigger), senza tendina.
+   Da attiva si distingue solo per la tinta di sfondo: il bordo
+   rosso resta affidato alla regola :focus generica, così quando
+   si clicca un'altra pillola il bordo di Preferiti torna normale
+   come succede con le altre (prima il bordo dello stato attivo
+   restava rosso anche senza focus). */
+#filtri .filtro-pillola-preferiti[aria-pressed="true"] {
+    background: rgba(230,36,41,0.15);
+    box-shadow:
+        0 0 12px rgba(230,36,41,0.30);
+}
+
+/* Pillola Stato in vista "Completati": sfondo dorato/ambra.
+   La classe viene aggiunta da JS (configuraMenuFiltro) solo
+   quando il valore selezionato è "Completati"; in "Tutti" e
+   "Da vedere" la pillola resta neutra come le altre. */
+#filtri .filtro-menu-trigger.filtro-stato-completati,
+#filtri .filtro-menu-trigger.filtro-stato-completati:focus {
+    background: linear-gradient(
+        135deg,
+        #8f6a1d 0%,
+        #c9971c 45%,
+        #efd06a 100%
+    );
+    border-color: rgba(255,235,180,0.85);
+    color: #2b1d02;
+    font-weight: 600;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        0 0 14px rgba(255,184,77,0.40);
+}
+
 #ricerca-film {
 
 height: 48px;
 width: var(--filter-control-width);
 max-width: 100%;
+/* Come i wrapper delle pillole: si restringe su schermi stretti
+   senza far traboccare la riga dei filtri. */
+min-width: 0;
+flex-shrink: 1;
 
 font-weight: 500;
-
+/* Fluido come i trigger: l'etichetta resta leggibile in proporzione. */
+font-size: clamp(0.18rem, 1.25vw, 0.85rem);
 letter-spacing: 0.3px;
 
 box-shadow:
@@ -630,19 +753,22 @@ box-shadow:
 
     display: grid;
 
+    /* Desktop: 5 schede per riga (ridotte dai breakpoint sotto) */
     grid-template-columns:
-        repeat(auto-fill, minmax(375px, 1fr));
+        repeat(5, minmax(0, 1fr));
 
-    gap: 10px;
+    gap: 14px;
 }
 
+/* Card verticale a colonna singola: poster in alto
+   (ha già il titolo al suo interno), poi titolo film,
+   anno+durata sulla stessa riga e pillola in basso.
+   L'ordine visivo è dato qui, non dalla creazione in JS. */
 #griglia-film div {
 
     border-radius: 16px;
 
-    padding: 10px;
-
-    margin-bottom: 15px;
+    padding: 14px 12px 12px;
 
     backdrop-filter: blur(10px);
 
@@ -670,17 +796,13 @@ box-shadow:
             rgba(10,10,14,0)
         );
 
-    display: grid;
+    display: flex;
 
-    grid-template-columns:
-        175px minmax(0, 1fr);
+    flex-direction: column;
 
-    grid-template-rows:
-        100px 25px 25px 1fr;
+    align-items: center;
 
-    column-gap: 10px;
-
-    min-height: 274px;
+    text-align: center;
 }
 
 #griglia-film div:focus-visible {
@@ -744,15 +866,15 @@ box-shadow:
 
 #griglia-film img {
 
-    grid-column: 1;
-    grid-row: 1 / -1;
-    align-self: center;
+    order: 1;
 
-    width: 175px;
+    width: 100%;
 
-    height: 250px;
+    max-width: 260px;
 
-    object-fit: contain;
+    aspect-ratio: 2 / 3;
+
+    object-fit: cover;
 
     display: block;
 
@@ -767,80 +889,116 @@ box-shadow:
     transform-origin: center center;
 }
 
+/* Titolo card: max 2 righe bilanciate, sempre con spazio
+   riservato per 2 righe anche se il titolo sta su una riga.
+   Altezza fissa = 2 righe alla dimensione base (1.1rem x 1.25)
+   + 2px di margine, così i titoli a 2 righe non vengono tagliati
+   e poster e pulsanti restano allineati tra le card.
+   Il salto di riga equilibrato è inserito da JS. */
 #griglia-film h3 {
 
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
+    order: 2;
 
-    padding: 5px 0 0;
+    width: 100%;
 
-    font-size: 1rem;
+    height: 46px;
 
-    line-height: 1.35;
+    display: flex;
 
-    height: 100px;
+    /* In colonna: i due span del titolo vanno su due righe.
+       Ancorato in alto: titolo vicino al poster, con la
+       seconda riga sempre riservata sotto a quella singola. */
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    /* Spazio tra poster (sopra) e titolo film */
+    margin: 7.5px 0 10px;
+
+    padding: 0;
 
     overflow: hidden;
 
-    font-weight: 400;
+    font-size: 1rem;
+
+    line-height: 1.2;
+
+    font-weight: 900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fbbf24 0%,
+            #ef4444 100%
+        );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 
     text-shadow:
-        0 2px 10px rgba(0,0,0,0.35);
+        0 1px 0 rgba(255,255,255,0.10),
+        0 8px 24px rgba(230,36,41,0.15);
 
     text-align: center;
 
-    margin-bottom: 0;
-
-    margin-top: 0;
-
-    min-height: 0;
-
-    color: #ffffff;
-
-    letter-spacing: 0.2px;
+    letter-spacing: 1px;
     text-transform: uppercase;
 }
 
+/* Ogni span di riga resta su una sola riga: niente avvolgimento
+   interno che spingerebbe il titolo fuori dal box di 2 righe.
+   Se la riga è più larga della card, JS riduce il font
+   (adattaTitoloCard) finché entra. */
+#griglia-film h3 span {
+
+    white-space: nowrap;
+}
+
+
+/* Anno e durata: una riga centrata, agganciata alla pillola.
+   Lo spazio elastico (margin-top: auto) sta SOPRA a questo
+   paragrafo, così anno/durata restano vicini alla pillola
+   in basso e lontani dal titolo film. */
 #griglia-film p {
 
-    grid-column: 2;
+    order: 3;
+
+    align-self: center;
+
+    margin: 0 0 10px;
+
+    margin-top: auto;
+
+    white-space: nowrap;
 
     padding-left: 0;
 
-    color: rgba(255,255,255,0.60);
+    color: rgba(255,255,255,0.50);
 
     text-align: center;
-
-    margin-bottom: 1px;
 
     font-size: 0.90rem;
 
     letter-spacing: 0.25px;
 
-    line-height: 1.5;
+    line-height: 1;
 
-    font-weight: 400;
+    font-weight: 250;
 }
 
-#griglia-film p:first-of-type {
-
-    grid-row: 2;
-    margin-top: 0px;
-}
-
-#griglia-film p:nth-of-type(2) {
-    grid-row: 3;
-}
+/* Il separatore "•" tra anno e durata è nel testo del
+   paragrafo creato in JS (`anno • durata min`). */
 
 #griglia-film button {
 
-    grid-column: 2;
-    grid-row: 4;
+    order: 4;
 
     width: fit-content;
     max-width: 100%;
-    min-width: 125px;
+    min-width: 140px;
 
     padding: 10px 20px;
 
@@ -853,7 +1011,7 @@ box-shadow:
     );
     border: 1px solid rgba(255,255,255,0.16);
 
-    color: white;
+    color: rgba(255, 255, 255, 0.75);
 
     cursor: pointer;
 
@@ -868,17 +1026,16 @@ box-shadow:
 
     letter-spacing: 0.5px;
 
-    margin-top: auto;
-    justify-self: center;
-    align-self: end;
-    position: relative;
-    top: -5px;
+    /* Niente margin-top: auto qui: lo spazio elastico è sopra
+       anno/durata, così pillola e anno/durata stanno vicini. */
+    margin-top: 0;
+    align-self: center;
 
-    font-size: 0.75rem;
+    font-size: 0.8rem;
 
     text-transform: uppercase;
 
-    font-weight: 500;
+    font-weight: 250;
 }
 
 #griglia-film button:hover {
@@ -943,11 +1100,33 @@ box-shadow:
     ) !important;
 
     border: 1px solid rgba(255,255,255,0.16) !important;
-    color: white !important;
+    color: rgba(255, 255, 255, 0.75) !important;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.16),
         0 0 12px rgba(34,197,94,0.28),
+        0 5px 14px rgba(0,0,0,0.30);
+}
+
+/* In vista "Completati" (card con .card-completata-oro, già
+   col bordo ambra) anche la pillola "COMPLETATO" diventa
+   dorata/ambra/champagne. In "Tutti"/"Da vedere" resta verde
+   come da regola .completato qui sopra. */
+.card-completata-oro .completato {
+
+    background: linear-gradient(
+        135deg,
+        #8f6a1d 0%,
+        #c9971c 45%,
+        #efd06a 100%
+    ) !important;
+
+    border: 1px solid rgba(255,235,180,0.65) !important;
+    color: #2b1d02 !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        0 0 14px rgba(255,184,77,0.35),
         0 5px 14px rgba(0,0,0,0.30);
 }
 
@@ -963,7 +1142,7 @@ box-shadow:
 
     padding: 5px 10px;
 
-    margin: -20px 25px 5px 25px;
+    margin: -8px 25px 5px 25px;
 
     display: flex;
 
@@ -1067,21 +1246,31 @@ box-shadow:
 
     align-items: center;
 
-    margin-top: 6px;
+    margin-top: 3px;
 }
 
 /* ==================================================================
    8. DETTAGLIO FILM E MODALE — contenuti, badge e overlay
    ================================================================== */
 
+/* Il dettaglio interno e' trasparente: lo sfondo glass e il bordo
+   oro stanno solo sul contenitore visibile #film-modal-contenuto,
+   cosi' il modale ha un'unica cornice (niente effetto
+   "cornice nella cornice"). Qui restano margini/padding/verticale. */
 #dettaglio-film {
     margin: 0 25px 0 25px;
 
-    background: #1c1c20;
+    background: transparent;
 
     border-radius: 12px;
 
     padding: 25px 25px;
+
+    border: none;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
 
     display: flex;
 
@@ -1122,10 +1311,9 @@ box-shadow:
 
     background:
         linear-gradient(
-            180deg,
-            #cf151b 0%,
-            #8f0d12 72%,
-            #73090d 100%
+            135deg,
+            #fbbf24 0%,
+            #ef4444 100%
         );
     background-clip: text;
     -webkit-background-clip: text;
@@ -1152,9 +1340,12 @@ box-shadow:
 
     display: flex;
 
-    flex-wrap: wrap;
+    /* Una riga sola sempre: le pillole si restringono in
+       proporzione (font/padding fluidi sotto) invece di
+       andare a capo su due righe. */
+    flex-wrap: nowrap;
 
-    gap: 12px;
+    gap: clamp(4px, 0.9vw, 12px);
 
     justify-content: center;
 
@@ -1165,22 +1356,48 @@ box-shadow:
 
 .film-badge {
 
+    /* Effetto glass: fondo bianco semitrasparente con gradiente,
+       bordo chiaro, riflesso interno superiore e blur del fondo. */
     background:
-        rgba(255,255,255,0.04);
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.14) 0%,
+            rgba(255,255,255,0.04) 45%,
+            rgba(255,255,255,0.10) 100%
+        );
 
     border:
-        1px solid rgba(168,85,247,0.5);
+        1px solid rgba(255,255,255,0.22);
 
     box-shadow:
-        0 0 8px rgba(168,85,247,0.25);
+        inset 0 1px 0 rgba(255,255,255,0.22),
+        inset 0 -1px 0 rgba(0,0,0,0.18),
+        0 6px 18px rgba(0,0,0,0.28),
+        0 0 12px rgba(168,85,247,0.18);
+
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
 
     color: white;
 
-    padding: 7px 12px;
+    /* La pillola può restringersi sotto la larghezza del testo:
+       su schermi stretti font e padding fluidi la riducono in
+       proporzione (l'ellipsis resta solo come rete di sicurezza). */
+    flex-shrink: 1;
+
+    min-width: 0;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    padding: clamp(3px, 0.5vw, 7px) clamp(5px, 0.9vw, 12px);
 
     border-radius: 25px;
 
-    font-size: 1rem;
+    font-size: clamp(0.5rem, 1.15vw, 1rem);
 }
 
 #film-modal {
@@ -1221,7 +1438,13 @@ box-shadow:
 
     overflow: hidden;
 
-    background: #1c1c20;
+    /* Stesso sfondo glass delle schede griglia. */
+    background:
+        linear-gradient(
+            135deg,
+            rgba(4,6,10,0.75),
+            rgba(10,10,14,0)
+        );
 
     border-radius: 20px;
 
@@ -1230,12 +1453,14 @@ box-shadow:
     position: relative;
 
     border:
-        1px solid rgba(168,85,247,0.25);
+        0.5px solid rgba(215,187,120,0.5);
 
     box-shadow:
-        0 0px 60px rgba(168,85,247,0.25);
+        inset 0 1px 0 rgba(215,187,120,0.12),
+        0 0px 60px rgba(168,85,247,0.25),
+        0 14px 38px rgba(0,0,0,0.42);
 
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
 
     transform: translateY(25px) scale(0.96);
     opacity: 0;
@@ -2020,21 +2245,72 @@ box-shadow:
     }
 }
 
-@keyframes cardFadeIn {
+/* Entrata card: ondata diagonale con scia luminosa.
+   La scia usa ::before perché ::after è già usato per l'hover.
+   Fill "backwards": a entrata finita la card torna allo stato
+   naturale, così il transform dell'hover resta libero. */
+@keyframes ondata {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translate(-8px, 8px) scale(0.99);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate(0, 0) scale(1);
+    }
+}
+
+@keyframes scia {
+    from {
+        background-position: 180% 0;
+    }
+
+    to {
+        background-position: -80% 0;
     }
 }
 
 .card-animata {
-    opacity: 0;
-    animation: cardFadeIn 0.45s ease forwards;
+    animation:
+        ondata
+        1.25s
+        ease
+        backwards;
+
+    animation-delay: var(--d, 0s);
+}
+
+#griglia-film div.card-animata::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            105deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.08) 50%,
+            transparent 70%
+        );
+
+    background-size: 260% 100%;
+
+    background-repeat: no-repeat;
+
+    background-position: 180% 0;
+
+    animation:
+        scia
+        1.25s
+        ease
+        backwards;
+
+    animation-delay: var(--d, 0s);
+
+    pointer-events: none;
 }
 
 @keyframes completatoPulse {
@@ -2105,14 +2381,133 @@ box-shadow:
    13. RESPONSIVE — adattamenti per schermi ridotti
    ================================================================== */
 
-@media (max-width: 600px) {
-
-
+/* Griglia: 5 colonne su desktop, 3 su iPad/schermi piccoli,
+   poi 2 / 1 sui telefoni più stretti. */
+@media (max-width: 1200px) {
     #griglia-film {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
+    /* Statistiche: UNICA RIGA sempre, come su desktop. Le caselle
+       si restringono in proporzione (flex: 1 1 0 già presente nella
+       regola base); gap, padding e font fluidi riducono le etichette
+       senza farle andare a capo su due righe. Niente più wrap 3+2. */
 
+    /* Caselle un po' più basse su schermi ridotti per restare
+       compatte anche quando sono più strette. */
+    #statistiche div {
+        min-height: clamp(48px, 8vw, 88px);
+    }
+}
+
+@media (max-width: 768px) {
+    #griglia-film {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    #griglia-film {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Header proporzionale sul desktop: sopra i 900px l'intero header
+   (logo, blocco utente, pulsanti) si ridimensiona in proporzione
+   quando lo schermo si restringe, invece di restare alle dimensioni
+   fisse fino al layout impilato. Ogni clamp e' ancorato alle misure
+   desktop attuali: il massimo e' il valore attuale, invariato sopra
+   ~1400px, il minimo e' a 901px (stesso rapporto 901/1400), cosi' il
+   desktop grande resta identico a oggi. Sotto i 900px resta la regola
+   attuale nel blocco seguente, intatta. */
+@media (min-width: 901px) {
+
+    header {
+        padding: clamp(6.4px, 0.71vw, 10px) clamp(16.1px, 1.79vw, 25px)
+            clamp(3.2px, 0.36vw, 5px);
+    }
+
+    .titolo-watchlist {
+        font-size: clamp(0.644rem, 1.14vw, 1rem);
+        letter-spacing: clamp(9.7px, 1.07vw, 15px);
+        margin-bottom: clamp(-8px, -0.57vw, -5.2px);
+    }
+
+    .titolo-marvel {
+        font-size: clamp(3.86rem, 6.86vw, 6rem);
+        letter-spacing: clamp(-1.5px, -0.11vw, -0.97px);
+        /* Nessuna ombra qui: filter/drop-shadow e text-shadow
+           restano quelli della regola base, intatti. */
+    }
+
+    .hero-logo {
+        width: clamp(334.7px, 37.14vw, 520px);
+    }
+
+    .titolo-mcu {
+        margin-top: clamp(1.3px, 0.14vw, 2px);
+        padding-bottom: clamp(16.1px, 1.79vw, 25px);
+        font-size: clamp(0.804rem, 1.43vw, 1.25rem);
+        letter-spacing: clamp(1.3px, 0.14vw, 2px);
+        word-spacing: clamp(6.4px, 0.71vw, 10px);
+    }
+
+    #user-info {
+        top: clamp(16.1px, 1.79vw, 25px);
+        left: clamp(16.1px, 1.79vw, 25px);
+        right: clamp(16.1px, 1.79vw, 25px);
+        gap: clamp(20.6px, 2.29vw, 32px);
+    }
+
+    #user-greeting {
+        font-size: clamp(0.547rem, 0.97vw, 0.85rem);
+        letter-spacing: clamp(0.64px, 0.07vw, 1px);
+    }
+
+    #user-display-name {
+        letter-spacing: clamp(0.48px, 0.05vw, 0.75px);
+    }
+
+    #user-tagline {
+        margin-top: clamp(3.2px, 0.36vw, 5px);
+        font-size: clamp(0.547rem, 0.97vw, 0.85rem);
+    }
+
+    #user-actions {
+        top: clamp(-50px, -3.57vw, -32.2px);
+    }
+
+    #account-menu-trigger {
+        width: clamp(22.5px, 2.5vw, 35px);
+        height: clamp(22.5px, 2.5vw, 35px);
+        font-size: clamp(0.644rem, 1.14vw, 1rem);
+    }
+
+    #account-menu {
+        gap: clamp(3.2px, 0.36vw, 5px);
+        width: clamp(96.5px, 10.71vw, 150px);
+        padding: clamp(6.4px, 0.71vw, 10px);
+        border-radius: clamp(11.6px, 1.29vw, 18px);
+    }
+
+    #logout-btn {
+        padding: clamp(3.2px, 0.36vw, 5px) clamp(12.9px, 1.43vw, 20px);
+        font-size: clamp(0.483rem, 0.86vw, 0.75rem);
+        letter-spacing: clamp(0.16px, 0.02vw, 0.25px);
+    }
+
+    .link-account {
+        font-size: clamp(0.483rem, 0.86vw, 0.75rem);
+        letter-spacing: clamp(0.16px, 0.02vw, 0.25px);
+        min-height: clamp(19.3px, 2.14vw, 30px);
+        padding: clamp(3.2px, 0.36vw, 5px) clamp(7.7px, 0.86vw, 12px) !important;
+    }
+
+    .account-info-action {
+        margin-top: clamp(16.1px, 1.79vw, 25px);
+        padding: clamp(6.4px, 0.71vw, 10px) clamp(16.1px, 1.79vw, 25px);
+        font-size: clamp(0.515rem, 0.91vw, 0.8rem);
+    }
 }
 
 @media (max-width: 900px) {
@@ -2183,13 +2578,26 @@ box-shadow:
 
     .film-badge-container {
         justify-content: center;
+
+        /* Una riga sola anche in colonna: gap fluido più stretto. */
+        gap: clamp(4px, 1.8vw, 10px);
+    }
+
+    /* Pillole dettaglio su schermi piccoli: font e padding
+       proporzionali alla larghezza, così le 4 pillole restano
+       sempre su un'unica riga invece di spezzarsi in due. */
+    .film-badge {
+        font-size: clamp(0.45rem, 2.2vw, 0.85rem);
+
+        padding:
+            clamp(3px, 1.2vw, 6px)
+            clamp(5px, 2vw, 10px);
     }
 
 
     header {
         padding: 20px 16px 16px;
-    
-}
+    }
 
     .titolo-watchlist {
         display: block;
@@ -2202,7 +2610,9 @@ box-shadow:
         display: block;
         grid-column: 2;
         width: 100%;
-        font-size: clamp(3.2rem, 14vw, 5rem);
+        /* Sotto i 900px il titolo è a piena larghezza: si riduce
+           in proporzione senza mai superare la riga. */
+        font-size: clamp(2.6rem, 13vw, 5rem);
     }
 
     .titolo-mcu {
@@ -2214,40 +2624,38 @@ box-shadow:
         word-spacing: 2px;
     }
 
+    /* Header impilato a tutta larghezza (logo sopra, utente sotto):
+       la vecchia griglia 3 colonne schiacciava il blocco utente. */
+    .titolo-watchlist,
+    .titolo-marvel,
+    .titolo-mcu {
+        grid-column: auto;
+    }
+
     .hero-logo {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         width: 100%;
         max-width: 100%;
         margin: 0;
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 2fr)
-            minmax(0, 1fr);
-        column-gap: 12px;
-        align-items: center;
     }
 
     #user-info {
         position: static;
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-column: 1;
-        grid-row: 1 / span 3;
-        align-items: stretch;
-        align-self: center;
+        display: block;
         width: 100%;
-        margin-top: 0;
-        gap: 12px;
+        margin-top: 16px;
+        gap: 0;
     }
 
     #user-welcome {
-        align-items: flex-start;
-        text-align: left;
+        align-items: center;
+        text-align: center;
     }
 
     #user-display-name {
         margin: 2px 0 0;
-        text-align: left;
+        text-align: center;
         overflow-wrap: anywhere;
     }
 
@@ -2257,8 +2665,8 @@ box-shadow:
 
     #user-actions {
         position: absolute;
-        top: 15px;
-        right: 16px;
+        top: 12px;
+        right: 12px;
         width: auto;
         display: flex;
         justify-content: flex-end;
@@ -2281,8 +2689,9 @@ box-shadow:
 
     #account-info-btn {
         width: fit-content;
-        max-width: 100%;
+        max-width: min(100%, 320px);
         min-height: 44px;
+        align-self: center;
     }
 
     #account-info-btn:hover {
@@ -2299,6 +2708,7 @@ box-shadow:
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;

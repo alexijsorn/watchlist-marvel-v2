@@ -42,6 +42,25 @@ const filtroSaga =
         "filtro-saga"
     );
 
+const filtroFase =
+    document.getElementById(
+        "filtro-fase"
+    );
+
+const filtroTipo =
+    document.getElementById(
+        "filtro-tipo"
+    );
+
+/* Pillola "Preferiti": semplice toggle senza menu a tendina,
+   predisposta come le altre ma per ora non collegata al
+   filtraggio della griglia (caricaCatalogo non la legge ancora).
+   Da collegare quando verrà implementato il discorso preferiti. */
+const filtroPreferiti =
+    document.getElementById(
+        "filtro-preferiti-pillola"
+    );
+
 const ricercaFilm =
     document.getElementById(
         "ricerca-film"
@@ -75,6 +94,215 @@ function creaElementoTestuale(
     elemento.textContent = testo;
 
     return elemento;
+}
+
+/* Titolo card: al massimo 2 righe, con spazio sempre
+   riservato per 2 righe nel box (#griglia-film h3).
+   1) se entra su una riga, resta su una riga;
+   2) se non entra, viene diviso in 2 righe il più possibile
+      uguali tra loro (stessa dimensione dei titoli corti);
+   3) se nemmeno così la riga più lunga entra, riduce il font
+      in proporzione finché entra su 2 righe. */
+function adattaTitoloCard(titolo) {
+
+    /* Testo originale: è conservato nel dataset alla prima
+       chiamata, perché poi il titolo contiene gli span. */
+    if (!titolo.dataset.titoloOriginale) {
+        titolo.dataset.titoloOriginale =
+            titolo.textContent.trim();
+    }
+
+    const testoOriginale =
+        titolo.dataset.titoloOriginale;
+
+    titolo.style.fontSize = "";
+    titolo.textContent = testoOriginale;
+
+    const larghezzaDisponibile =
+        titolo.clientWidth;
+
+    if (!larghezzaDisponibile || !testoOriginale) {
+        return;
+    }
+
+    const stile =
+        getComputedStyle(titolo);
+
+    const larghezzaTestoSuUnaRiga = misurareTesto(
+        titolo,
+        testoOriginale,
+        stile
+    );
+
+    if (
+        !larghezzaTestoSuUnaRiga ||
+        larghezzaTestoSuUnaRiga <= larghezzaDisponibile
+    ) {
+        return;
+    }
+
+    /* Suddivisione in 2 righe quasi uguali: si prova ogni
+       punto di taglio tra le parole e si tiene il più
+       equilibrato (differenza di larghezza minima). */
+    const parole =
+        testoOriginale.split(/\s+/).filter(Boolean);
+
+    if (parole.length < 2) {
+        /* Una sola parola: resta su una riga e si riduce. */
+        riduciFontPerUnaRiga(
+            titolo,
+            larghezzaTestoSuUnaRiga,
+            larghezzaDisponibile
+        );
+        return;
+    }
+
+    let migliore = null;
+
+    for (let taglio = 1; taglio < parole.length; taglio++) {
+
+        const riga1 =
+            parole.slice(0, taglio).join(" ");
+        const riga2 =
+            parole.slice(taglio).join(" ");
+
+        const larghezza1 =
+            misurareTesto(titolo, riga1, stile);
+        const larghezza2 =
+            misurareTesto(titolo, riga2, stile);
+
+        if (!larghezza1 || !larghezza2) {
+            continue;
+        }
+
+        const differenza =
+            Math.abs(larghezza1 - larghezza2);
+
+        if (
+            !migliore ||
+            differenza < migliore.differenza
+        ) {
+            migliore = {
+                riga1,
+                riga2,
+                larghezzaMaggiore:
+                    Math.max(larghezza1, larghezza2),
+                differenza
+            };
+        }
+    }
+
+    if (!migliore) {
+        return;
+    }
+
+    /* Due span: nel contenitore flex in colonna si impilano
+       da soli su due righe. Niente <br>: diventerebbe un terzo
+       elemento flex e ruberebbe spazio alla seconda riga,
+       facendola uscire dal box. Il nodo di spazio tra gli span
+       serve solo alla lettura del testo completo. */
+    titolo.textContent = "";
+
+    titolo.append(
+        creaElementoTestuale(
+            "span",
+            "",
+            migliore.riga1
+        ),
+        document.createTextNode(" "),
+        creaElementoTestuale(
+            "span",
+            "",
+            migliore.riga2
+        )
+    );
+
+    /* Se la riga più lunga supera la card, scala il font. */
+    if (migliore.larghezzaMaggiore > larghezzaDisponibile) {
+
+        const fontSize =
+            parseFloat(stile.fontSize);
+
+        titolo.style.fontSize =
+            `${fontSize * larghezzaDisponibile * 0.94 / migliore.larghezzaMaggiore}px`;
+    }
+}
+
+/* Misura una stringa con lo stesso font del titolo,
+   senza toccare il DOM visibile: usa un elemento nascosto. */
+function misurareTesto(titolo, testo, stile) {
+
+    const misuratore =
+        misurareTesto.misuratore ||
+        (misurareTesto.misuratore =
+            (() => {
+
+                const elemento =
+                    document.createElement("span");
+
+                elemento.style.position = "absolute";
+                elemento.style.visibility = "hidden";
+                elemento.style.whiteSpace = "nowrap";
+                elemento.style.left = "-9999px";
+                elemento.style.top = "0";
+
+                document.body.appendChild(elemento);
+
+                return elemento;
+            })());
+
+    misuratore.style.fontFamily =
+        stile.fontFamily;
+    misuratore.style.fontSize =
+        stile.fontSize;
+    misuratore.style.fontWeight =
+        stile.fontWeight;
+    misuratore.style.letterSpacing =
+        stile.letterSpacing;
+    misuratore.style.textTransform =
+        stile.textTransform;
+
+    misuratore.textContent = testo;
+
+    return misuratore.getBoundingClientRect().width;
+}
+
+/* Riduce il font finché il testo entra su una riga. */
+function riduciFontPerUnaRiga(
+    titolo,
+    larghezzaTesto,
+    larghezzaDisponibile
+) {
+    for (let passo = 0; passo < 4; passo++) {
+
+        if (
+            !larghezzaTesto ||
+            larghezzaTesto <= larghezzaDisponibile
+        ) {
+            return;
+        }
+
+        const fontSize =
+            parseFloat(
+                getComputedStyle(titolo).fontSize
+            );
+
+        titolo.style.fontSize =
+            `${fontSize * larghezzaDisponibile * 0.94 / larghezzaTesto}px`;
+
+        const intervallo =
+            document.createRange();
+        intervallo.selectNodeContents(titolo);
+
+        larghezzaTesto =
+            intervallo.getBoundingClientRect().width;
+    }
+}
+
+function adattaTitoliCard() {
+    document
+        .querySelectorAll("#griglia-film h3")
+        .forEach(titolo => adattaTitoloCard(titolo));
 }
 
 function validaPosterCatalogo(percorso) {
@@ -174,6 +402,32 @@ function aggiornaStatistiche(
     ).textContent =
         percentuale + "%";
 
+    /* Tempo rimanente: somma delle durate dei titoli
+       non ancora completati, in formato "92h 40m". */
+    const minutiRimanenti =
+        catalogo
+            .filter(
+                film =>
+                    !completatiValidi.has(
+                        film.content_id
+                    )
+            )
+            .reduce(
+                (totale, film) =>
+                    totale + film.durata,
+                0
+            );
+
+    const oreRimanenti =
+        Math.floor(minutiRimanenti / 60);
+    const minutiExtra =
+        minutiRimanenti % 60;
+
+    document.getElementById(
+        "tempo-rimanente"
+    ).textContent =
+        `${oreRimanenti}h ${minutiExtra}m`;
+
     document.getElementById(
         "riepilogo-mcu"
     ).textContent =
@@ -232,7 +486,8 @@ async function caricaCatalogo() {
                     !Number.isSafeInteger(film.fase) ||
                     !Number.isFinite(film.durata) ||
                     typeof film.saga !== "string" ||
-                    typeof film.trama !== "string"
+                    typeof film.trama !== "string" ||
+                    typeof film.tipo !== "string"
                 ) {
                     throw new TypeError(
                         "Un record del catalogo non contiene i campi obbligatori."
@@ -324,12 +579,31 @@ async function caricaCatalogo() {
         const sagaSelezionata =
             filtroSaga.value;
 
+        const faseSelezionata =
+            filtroFase.value;
+
+        const tipoSelezionato =
+            filtroTipo.value;
+
         const testoRicerca =
             ricercaFilm.value
                 .toLowerCase()
                 .trim();
 
         griglia.replaceChildren();
+
+        /* Ritardo dell'entrata calcolato per posizione visibile
+           (riga/colonna della lista filtrata), non per id film. */
+        let indiceVisibile = 0;
+
+        const colonneGriglia = Math.max(
+            1,
+            getComputedStyle(griglia)
+                .gridTemplateColumns
+                .split(" ")
+                .filter(Boolean)
+                .length || 1
+        );
 
         catalogo.forEach(film => {
 
@@ -364,6 +638,24 @@ async function caricaCatalogo() {
             }
 
             if (
+                faseSelezionata !==
+                "Tutte le fasi" &&
+                `Fase ${film.fase}` !==
+                faseSelezionata
+            ) {
+                return;
+            }
+
+            if (
+                tipoSelezionato !==
+                "Tutti" &&
+                film.tipo !==
+                tipoSelezionato
+            ) {
+                return;
+            }
+
+            if (
                 testoRicerca &&
                 !film.titolo
                     .toLowerCase()
@@ -388,8 +680,22 @@ async function caricaCatalogo() {
                 `${film.titolo}. Premi Invio o Spazio per aprire i dettagli.`
             );
 
+            const rigaVisibile = Math.floor(
+                indiceVisibile / colonneGriglia
+            );
+            const colonnaVisibile =
+                indiceVisibile % colonneGriglia;
+            const ritardoEntrata = Math.min(
+                (rigaVisibile * 2 + colonnaVisibile) * 0.035,
+                0.35
+            );
+            indiceVisibile++;
+
             card.classList.add("card-animata");
-            card.style.animationDelay = `${film.id * 0.03}s`;
+            card.style.setProperty(
+                "--d",
+                `${ritardoEntrata.toFixed(3)}s`
+            );
 
             card.classList.add(
                 "card-da-vedere"
@@ -410,18 +716,13 @@ async function caricaCatalogo() {
                     film.titolo
                 );
 
-            const annoCard =
+            /* Anno e durata in un unico paragrafo: sempre
+               sulla stessa riga, centrato nella card */
+            const annoDurataCard =
                 creaElementoTestuale(
                     "p",
                     "",
-                    film.anno
-                );
-
-            const durataCard =
-                creaElementoTestuale(
-                    "p",
-                    "",
-                    `${film.durata} min`
+                    `${film.anno} • ${film.durata} min`
                 );
 
             const bottone =
@@ -433,8 +734,7 @@ async function caricaCatalogo() {
 
             card.appendChild(poster);
             card.appendChild(titoloCard);
-            card.appendChild(annoCard);
-            card.appendChild(durataCard);
+            card.appendChild(annoDurataCard);
             card.appendChild(bottone);
 
                 if (
@@ -740,6 +1040,9 @@ async function caricaCatalogo() {
 
         });
 
+        /* Dopo il rendering: titoli su una sola riga */
+        requestAnimationFrame(adattaTitoliCard);
+
     }
 
     catch (errore) {
@@ -782,8 +1085,27 @@ function configuraMenuFiltro(
         );
 
     function aggiornaSelezione() {
+        /* Pillola Tipo: con valore "Tutti" il trigger non mostra
+           il generico "Tutti" (identico alla pillola Stato) ma la
+           dicitura descrittiva "Film/Serie TV". Scegliendo Film o
+           Serie TV mostra quel valore. Il valore del select resta
+           "Tutti", quindi il filtro in caricaCatalogo non cambia. */
         pulsante.textContent =
-            select.value;
+            select.id === "filtro-tipo" &&
+            select.value === "Tutti"
+                ? "Film/Serie TV"
+                : select.value;
+
+        /* Vista "Completati": la pillola Stato si accende in
+           dorato (regola .filtro-stato-completati nel CSS).
+           In "Tutti"/"Da vedere" resta neutra come le altre. */
+        pulsante.classList.toggle(
+            "filtro-stato-completati",
+            select.id ===
+                "filtro-stato" &&
+            select.value ===
+                "Completati"
+        );
 
         opzioni.forEach(
             opzione => {
@@ -866,6 +1188,31 @@ configuraMenuFiltro(
     filtroSaga
 );
 
+configuraMenuFiltro(
+    filtroFase
+);
+
+configuraMenuFiltro(
+    filtroTipo
+);
+
+/* Toggle della pillola Preferiti: attiva/disattiva solo lo stato
+   visivo (aria-pressed). Nessun filtraggio per ora: quando i
+   preferiti esisteranno, qui si chiamerà caricaCatalogo(). */
+filtroPreferiti.addEventListener(
+    "click",
+    () => {
+        filtroPreferiti.setAttribute(
+            "aria-pressed",
+            String(
+                filtroPreferiti.getAttribute(
+                    "aria-pressed"
+                ) !== "true"
+            )
+        );
+    }
+);
+
 ricercaFilm.addEventListener(
     "input",
     () => {
@@ -886,6 +1233,16 @@ filtroStato.addEventListener(
 );
 
 filtroSaga.addEventListener(
+    "change",
+    caricaCatalogo
+);
+
+filtroFase.addEventListener(
+    "change",
+    caricaCatalogo
+);
+
+filtroTipo.addEventListener(
     "change",
     caricaCatalogo
 );
@@ -965,6 +1322,9 @@ window.addEventListener(
                 if (titolo) {
                     adattaTitoloDettaglio(titolo);
                 }
+
+                /* Anche i titoli delle card seguono la larghezza */
+                adattaTitoliCard();
 
                 frameAdattamentoTitolo = null;
             });

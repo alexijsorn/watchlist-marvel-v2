@@ -408,6 +408,11 @@
                 <p id="percentuale-completamento">-</p>
             </div>
 
+            <div>
+                <h3>Tempo rimanente</h3>
+                <p id="tempo-rimanente">-</p>
+            </div>
+
         </section>
 
 <!-- ==================================================================
@@ -438,14 +443,7 @@
 
         <section id="filtri" aria-label="Filtri e ricerca">
 
-            <label class="visually-hidden" for="ricerca-film">Cerca film</label>
-            <input
-                type="text"
-                id="ricerca-film"
-                placeholder="Cerca film..."
-                autocomplete="off"
-            >
-
+            <!-- Ordine pillole: Stato (Tutti) > Preferiti > Cerca film > Tipo (Film/Serie TV) > Fasi > Saghe (6 controlli, 175px l'uno + gap 20px). La ricerca resta vicina al centro fisico (terzo su sei). Lo spostamento e' nel DOM (non via CSS order) cosi' anche l'ordine di tabulazione segue quello visivo. -->
             <label class="visually-hidden" for="filtro-stato">Stato</label>
             <select
                 id="filtro-stato"
@@ -500,6 +498,177 @@
                         aria-selected="false"
                     >
                         Completati
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Pillola "Preferiti": come Tutti/Tutte le saghe, ma senza
+                 menu a tendina. Per ora è solo predisposta (toggle
+                 aria-pressed); il filtraggio verrà collegato quando
+                 implementeremo il discorso preferiti. -->
+            <div class="filtro-menu">
+
+                <button
+                    id="filtro-preferiti-pillola"
+                    class="filtro-menu-trigger filtro-pillola-preferiti"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Mostra solo i preferiti"
+                >
+                    Preferiti
+                </button>
+
+            </div>
+
+            <label class="visually-hidden" for="ricerca-film">Cerca film</label>
+            <input
+                type="text"
+                id="ricerca-film"
+                placeholder="Cerca film..."
+                autocomplete="off"
+            >
+
+            <label class="visually-hidden" for="filtro-tipo">Film/Serie TV</label>
+            <select
+                id="filtro-tipo"
+                hidden
+                aria-hidden="true"
+                tabindex="-1"
+            >
+                <option>Tutti</option>
+                <option>Film</option>
+                <option>Serie TV</option>
+            </select>
+
+            <div class="filtro-menu" data-filtro-menu="filtro-tipo">
+
+                <button
+                    class="filtro-menu-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="filtro-tipo-menu"
+                >
+                    Film/Serie TV
+                </button>
+
+                <div
+                    id="filtro-tipo-menu"
+                    class="filtro-menu-list"
+                    role="listbox"
+                    aria-label="Film/Serie TV"
+                    hidden
+                >
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Tutti"
+                        aria-selected="true"
+                    >
+                        Tutti
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Film"
+                        aria-selected="false"
+                    >
+                        Film
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Serie TV"
+                        aria-selected="false"
+                    >
+                        Serie TV
+                    </button>
+                </div>
+
+            </div>
+
+            <label class="visually-hidden" for="filtro-fase">Fase</label>
+            <select
+                id="filtro-fase"
+                hidden
+                aria-hidden="true"
+                tabindex="-1"
+            >
+                <option>Tutte le fasi</option>
+                <option>Fase 1</option>
+                <option>Fase 2</option>
+                <option>Fase 3</option>
+                <option>Fase 4</option>
+                <option>Fase 5</option>
+            </select>
+
+            <div class="filtro-menu" data-filtro-menu="filtro-fase">
+
+                <button
+                    class="filtro-menu-trigger"
+                    type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                    aria-controls="filtro-fase-menu"
+                >
+                    Tutte le fasi
+                </button>
+
+                <div
+                    id="filtro-fase-menu"
+                    class="filtro-menu-list"
+                    role="listbox"
+                    aria-label="Fase"
+                    hidden
+                >
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Tutte le fasi"
+                        aria-selected="true"
+                    >
+                        Tutte le fasi
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Fase 1"
+                        aria-selected="false"
+                    >
+                        Fase 1
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Fase 2"
+                        aria-selected="false"
+                    >
+                        Fase 2
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Fase 3"
+                        aria-selected="false"
+                    >
+                        Fase 3
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Fase 4"
+                        aria-selected="false"
+                    >
+                        Fase 4
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Fase 5"
+                        aria-selected="false"
+                    >
+                        Fase 5
                     </button>
                 </div>
 
@@ -563,7 +732,6 @@
                 </div>
 
             </div>
-
         </section>
 
 <!-- ==================================================================
