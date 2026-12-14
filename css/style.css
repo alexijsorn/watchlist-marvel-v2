@@ -26,7 +26,9 @@ body {
 
     width: 100%;
     height: 100vh;
+    height: 100svh;
     min-height: 100vh;
+    min-height: 100svh;
 
     overflow-x: hidden;
     margin: 0;
@@ -334,10 +336,6 @@ header p {
 
     align-self: center;
 
-    margin-top: calc(
-        0 * (1.2 * clamp(0.38rem, 1vw, 0.9rem) + 6px + 12px)
-    );
-
     color: rgba(255, 255, 255, 0.5);
 
     text-shadow:
@@ -468,15 +466,6 @@ header p {
         0 0 20px rgba(168,85,247,0.25);
 }
 
-/* "Tempo rimanente" (es. "92h 40m") è più lungo degli altri
-   valori: formato ridotto per non farlo traboccare dalla casella.
-   Il selettore deve includere #statistiche p, altrimenti la
-   regola generale sui numeri (più specifica) lo sovrascriverebbe. */
-#statistiche p#tempo-rimanente {
-
-    font-size: clamp(0.45rem, 2vw, 2rem);
-}
-
 /* Le dimensioni uniche delle etichette sono definite in
    #statistiche h3: nessuna regola separata per etichette lunghe. */
 
@@ -554,7 +543,10 @@ header p {
     text-align-last: center;
 
     transition:
-        all 0.25s ease;
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
 
     appearance: none;
 }
@@ -747,9 +739,6 @@ box-shadow:
     -webkit-backdrop-filter: blur(18px);
 
     padding: 20px;
-}
-
-#griglia-film {
 
     display: grid;
 
@@ -774,7 +763,10 @@ box-shadow:
 
     overflow: hidden;
 
-    transition: 0.3s;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 
     cursor: pointer;
 
@@ -1015,7 +1007,11 @@ box-shadow:
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.16),
@@ -1028,7 +1024,6 @@ box-shadow:
 
     /* Niente margin-top: auto qui: lo spazio elastico è sopra
        anno/durata, così pillola e anno/durata stanno vicini. */
-    margin-top: 0;
     align-self: center;
 
     font-size: 0.8rem;
@@ -1050,57 +1045,57 @@ box-shadow:
     transform: translateY(-2px);
 }
 
-.card-completata {
+#griglia-film div.card-completata {
 
     border-color:
-        rgba(34,197,94,0.35) !important;
+        rgba(34,197,94,0.35);
 
     box-shadow:
-        0 10px 30px rgba(34,197,94,0.08) !important;
+        0 10px 30px rgba(34,197,94,0.08);
 }
 
-.card-completata:hover {
+#griglia-film div.card-completata:hover {
     box-shadow:
         0 0 12px rgba(34,197,94,0.20),
         0 0 25px rgba(34,197,94,0.15),
         0 15px 35px rgba(0,0,0,0.35);
 }
 
-.card-da-vedere {
+#griglia-film div.card-da-vedere {
 
     border-color:
-        rgba(230,36,41,0.35) !important;
+        rgba(230,36,41,0.35);
 
     box-shadow:
-        0 10px 30px rgba(230,36,41,0.08) !important;
+        0 10px 30px rgba(230,36,41,0.08);
 }
 
-.card-da-vedere:hover {
+#griglia-film div.card-da-vedere:hover {
     box-shadow:
         0 0 12px rgba(230,36,41,0.20),
         0 0 25px rgba(230,36,41,0.15),
         0 15px 35px rgba(0,0,0,0.35);
 }
 
-.card-completata-oro {
+#griglia-film div.card-completata-oro {
 
     border-color:
-        rgba(255,184,77,0.35) !important;
+        rgba(255,184,77,0.35);
 
     box-shadow:
-        0 10px 30px rgba(255,184,77,0.08) !important;
+        0 10px 30px rgba(255,184,77,0.08);
 }
 
-.completato {
+#griglia-film button.completato {
 
     background: linear-gradient(
         135deg,
         rgba(20,94,49,0.96),
         rgba(32,138,72,0.92)
-    ) !important;
+    );
 
-    border: 1px solid rgba(255,255,255,0.16) !important;
-    color: rgba(255, 255, 255, 0.75) !important;
+    border: 1px solid rgba(255,255,255,0.16);
+    color: rgba(255, 255, 255, 0.75);
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.16),
@@ -1112,17 +1107,17 @@ box-shadow:
    col bordo ambra) anche la pillola "COMPLETATO" diventa
    dorata/ambra/champagne. In "Tutti"/"Da vedere" resta verde
    come da regola .completato qui sopra. */
-.card-completata-oro .completato {
+#griglia-film div.card-completata-oro button.completato {
 
     background: linear-gradient(
         135deg,
         #8f6a1d 0%,
         #c9971c 45%,
         #efd06a 100%
-    ) !important;
+    );
 
-    border: 1px solid rgba(255,235,180,0.65) !important;
-    color: #2b1d02 !important;
+    border: 1px solid rgba(255,235,180,0.65);
+    color: #2b1d02;
 
     box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.35),
@@ -1438,6 +1433,7 @@ box-shadow:
     min-width: 900px;
     max-width: 1440px;
     max-height: calc(100vh - 56px);
+    max-height: calc(100svh - 56px);
     transform: translateY(25px) scale(0.96);
     opacity: 0;
     transition: transform 0.35s ease, opacity 0.35s ease;
@@ -1575,9 +1571,6 @@ box-shadow:
     font-weight: 500;
 
     text-transform: uppercase;
-
-    text-shadow:
-        0 1px 0 rgba(255,255,255,0.0);
 }
 
 #dettaglio-film h3 {
@@ -1706,6 +1699,7 @@ box-shadow:
 
 #auth-container {
     min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     flex-direction: column;
@@ -1819,7 +1813,12 @@ box-shadow:
     font-weight: 250;
     letter-spacing: 0.3px;
 
-    transition: all 0.25s ease;
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        color 0.25s ease;
 
     color: white;
 
@@ -1846,23 +1845,23 @@ box-shadow:
         0 12px 30px rgba(230,36,41,0.35);
 }
 
-.btn-secondario {
-    background: transparent !important;
+#auth-container button.btn-secondario {
+    background: transparent;
 
     border: 1px solid
-        rgba(230,36,41,0.45) !important;
+        rgba(230,36,41,0.45);
 
     color: rgba(255,255,255,0.85);
 
-    box-shadow: none !important;
+    box-shadow: none;
 }
 
-.btn-secondario:hover {
+#auth-container button.btn-secondario:hover {
     background:
-        rgba(230,36,41,0.12) !important;
+        rgba(230,36,41,0.12);
 
     border-color:
-        rgba(230,36,41,0.70) !important;
+        rgba(230,36,41,0.70);
 }
 
 .auth-logo {
@@ -1912,12 +1911,12 @@ box-shadow:
     color: rgba(255,255,255,0.50);
 }
 
-.link-reset {
-    background: transparent !important;
+#auth-container button.link-reset {
+    background: transparent;
 
-    border: none !important;
+    border: none;
 
-    box-shadow: none !important;
+    box-shadow: none;
 
     width: 100%;
 
@@ -1925,11 +1924,11 @@ box-shadow:
 
     text-align: center;
 
-    padding: 0 !important;
+    padding: 0;
 
     margin-top: 10px;
 
-    color: rgba(255,255,255,0.25) !important;
+    color: rgba(255,255,255,0.25);
 
     font-size: 0.9rem;
 
@@ -1940,7 +1939,7 @@ box-shadow:
     text-decoration: none;
 }
 
-.link-reset:hover {
+#auth-container button.link-reset:hover {
     color: rgba(255,255,255,0.90);
 }
 
@@ -2023,7 +2022,9 @@ box-shadow:
 
     cursor: pointer;
 
-    transition: all 0.25s ease;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
 }
 
 #account-menu-trigger:hover,
@@ -2081,7 +2082,9 @@ box-shadow:
 
     cursor: pointer;
 
-    transition: all 0.25s ease;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
 }
 
 #logout-btn:hover {
@@ -2090,7 +2093,7 @@ box-shadow:
 }
 
 .link-account {
-    box-shadow: none !important;
+    box-shadow: none;
 
     font-size: 0.75rem;
     font-weight: 300;
@@ -2100,17 +2103,12 @@ box-shadow:
 
     width: 100%;
     min-height: 30px;
-    padding: 5px 12px !important;
+    padding: 5px 12px;
 
-    border: 0.5px solid rgba(255,255,255,0.16) !important;
+    border: 0.5px solid rgba(255,255,255,0.16);
     border-radius: 999px;
-    background: rgba(0,0,0,0.20) !important;
+    background: rgba(0,0,0,0.20);
     color: rgba(255,255,255,0.50);
-}
-
-.link-account:hover {
-    color: rgba(255,255,255,0.50);
-
 }
 
 .account-info-action {
@@ -2432,6 +2430,7 @@ box-shadow:
     #statistiche div {
         min-height: clamp(48px, 8vw, 88px);
     }
+}
 
 /* Login iPhone: stessa card contenuta di iPad verticale,
    ridimensionata in proporzione (~0.78x) invece che a tutta
@@ -2531,8 +2530,6 @@ box-shadow:
         height: 44px;
         font-size: 0.8rem;
     }
-}
-
 }
 
 @media (max-width: 480px) {
@@ -2693,7 +2690,7 @@ box-shadow:
         font-size: clamp(0.483rem, 0.86vw, 0.75rem);
         letter-spacing: clamp(0.16px, 0.02vw, 0.25px);
         min-height: clamp(19.3px, 2.14vw, 30px);
-        padding: clamp(3.2px, 0.36vw, 5px) clamp(7.7px, 0.86vw, 12px) !important;
+        padding: clamp(3.2px, 0.36vw, 5px) clamp(7.7px, 0.86vw, 12px);
     }
 
     .account-info-action {
@@ -2722,6 +2719,7 @@ box-shadow:
         width: 100%;
         min-width: 0;
         max-height: calc(100vh - 24px);
+        max-height: calc(100svh - 24px);
         overflow-y: auto;
         padding: 16px;
     }
@@ -2739,12 +2737,10 @@ box-shadow:
     #dettaglio-film img {
         width: min(230px, 88%);
         height: auto;
-        float: none;
         margin: 44px auto 0;
     }
 
     #dettaglio-film h2 {
-        padding-right: 0;
         font-size: clamp(1.5rem, 7vw, 2.4rem);
         text-align: center;
     }
@@ -2803,7 +2799,6 @@ box-shadow:
 
     .titolo-watchlist {
         display: block;
-        grid-column: 2;
         width: 100%;
         /* Come sul desktop: riga piccola e centrata, larga
            solo quanto lo spazio tra A e V di MARVEL.
@@ -2816,7 +2811,6 @@ box-shadow:
 
     .titolo-marvel {
         display: block;
-        grid-column: 2;
         width: 100%;
         /* Sotto i 900px il titolo è a piena larghezza: si riduce
            in proporzione senza mai superare la riga. */
@@ -2824,7 +2818,6 @@ box-shadow:
     }
 
     .titolo-mcu {
-        grid-column: 2;
         width: 100%;
         /* Niente vuoto tra MCU e "Ciao": il padding-bottom
            del blocco fluido (16-25px) si somma a questo. */
@@ -2840,21 +2833,12 @@ box-shadow:
 
     /* Header impilato a tutta larghezza (logo sopra, utente sotto):
        la vecchia griglia 3 colonne schiacciava il blocco utente. */
-    .titolo-watchlist,
-    .titolo-marvel,
-    .titolo-mcu {
-        grid-column: auto;
-    }
-
     .hero-logo {
         display: flex;
         flex-direction: column;
         /* Blocco proporzionale a MARVEL: la larghezza segue
            il titolo, così WATCHLIST resta piccola, centrata
            e contenuta tra A e V a ogni schermo. */
-        width: min(520px, 88vw);
-        max-width: 94%;
-        margin: 0 auto;
         width: 100%;
         max-width: 100%;
         margin: 0;
@@ -2906,10 +2890,10 @@ box-shadow:
     #user-info .link-account {
         width: 100%;
         min-height: 35px;
-        padding: 8px !important;
+        padding: 8px;
         color: rgba(255,255,255,0.82);
-        background: rgba(0,0,0,0.18) !important;
-        border: 1px solid rgba(255,255,255,0.18) !important;
+        background: rgba(0,0,0,0.18);
+        border: 1px solid rgba(255,255,255,0.18);
         border-radius: 999px;
     }
 
@@ -2926,7 +2910,8 @@ box-shadow:
 }
 
 /* ==================================================================
-   14. ACCESSIBILITÀ — riduzione del movimento
+   14. ACCESSIBILITÀ E SCHEDA DESKTOP — riduzione del movimento
+   e scheda dettagli a dimensione fissa sopra i 900px
    ================================================================== */
 
 /* Scheda dettagli a dimensione fissa: sopra i 900px (desktop +

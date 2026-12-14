@@ -16,6 +16,8 @@ let nomeVisualizzatoCorrente = "";
 
 let ricercaTimeout = null;
 
+let sequenzaCaricamentoCatalogo = 0;
+
 /* ==================================================================
    2. ELEMENTI DOM
    ================================================================== */
@@ -73,6 +75,10 @@ const accountMenuTrigger =
 const accountMenu =
     document.getElementById(
         "account-menu"
+    );
+const userActions =
+    document.getElementById(
+        "user-actions"
     );
 
 /* ==================================================================
@@ -345,12 +351,12 @@ function abilitaChiusuraConEscape(dialogo) {
             if (evento.key === "Escape") {
                 evento.preventDefault();
 
-                const pulsanteInvio =
+                const salvataggioInCorso =
                     dialogo.querySelector(
-                        "button[type='submit']"
+                        "button[disabled]"
                     );
 
-                if (!pulsanteInvio || !pulsanteInvio.disabled) {
+                if (!salvataggioInCorso && dialogo.open) {
                     dialogo.close();
                 }
             }
@@ -434,9 +440,37 @@ function aggiornaStatistiche(
         percentuale + "%";
 
     document.getElementById(
-        "progresso-mcu"
-    ).style.width =
+        "sotto-riepilogo-mcu"
+    ).textContent =
+        `${completatiNelCatalogo} di ${catalogo.length} titoli completati`;
+
+    const barraProgresso =
+        document.getElementById(
+            "progresso-mcu"
+        );
+
+    barraProgresso.style.width =
         percentuale + "%";
+    barraProgresso.setAttribute(
+        "role",
+        "progressbar"
+    );
+    barraProgresso.setAttribute(
+        "aria-valuemin",
+        "0"
+    );
+    barraProgresso.setAttribute(
+        "aria-valuemax",
+        "100"
+    );
+    barraProgresso.setAttribute(
+        "aria-valuenow",
+        String(percentuale)
+    );
+    barraProgresso.setAttribute(
+        "aria-label",
+        "Progresso di completamento MCU"
+    );
 }
 
 /* ==================================================================
@@ -448,6 +482,11 @@ async function caricaCatalogo() {
         document.getElementById(
             "griglia-film"
         );
+
+    const sequenza =
+        ++sequenzaCaricamentoCatalogo;
+
+    griglia.tabIndex = -1;
 
     try {
 
@@ -514,6 +553,10 @@ async function caricaCatalogo() {
                 catalogoCaricato;
         }
 
+        if (sequenza !== sequenzaCaricamentoCatalogo) {
+            return;
+        }
+
         const catalogo =
             catalogoCache;
         
@@ -564,6 +607,10 @@ async function caricaCatalogo() {
 
             completati =
                 completatiCache;
+        }
+
+        if (sequenza !== sequenzaCaricamentoCatalogo) {
+            return;
         }
 
         aggiornaStatistiche(
@@ -784,6 +831,8 @@ async function caricaCatalogo() {
                         completati.includes(
                             film.content_id
                         );
+                    const sequenzaToggle =
+                        sequenzaCaricamentoCatalogo;
 
                     bottone.disabled = true;
 
@@ -828,6 +877,17 @@ async function caricaCatalogo() {
                                 : "Errore durante il salvataggio del completamento nel cloud."
                         );
                         bottone.disabled = false;
+                        return;
+                    }
+
+                    if (!card.isConnected ||
+                        sequenzaToggle !==
+                            sequenzaCaricamentoCatalogo) {
+                        if (sequenzaToggle ===
+                            sequenzaCaricamentoCatalogo) {
+                            bottone.disabled = false;
+                        }
+
                         return;
                     }
 
@@ -897,7 +957,16 @@ async function caricaCatalogo() {
                             eraCompletato
                         )
                     ) {
+                        const focusEraInCard =
+                            card.contains(
+                                document.activeElement
+                            );
+
                         card.remove();
+
+                        if (focusEraInCard) {
+                            griglia.focus();
+                        }
                     }
                 }
             );
@@ -1007,6 +1076,7 @@ async function caricaCatalogo() {
                         titoloDettaglio.id
                     );
                     filmModal.classList.add("aperto");
+                    impostaSfondoModaleInerte(true);
                     adattaTitoloDettaglio(
                         titoloDettaglio
                     );
@@ -1048,6 +1118,10 @@ async function caricaCatalogo() {
     }
 
     catch (errore) {
+
+        if (sequenza !== sequenzaCaricamentoCatalogo) {
+            return;
+        }
 
         console.error(errore);
         griglia.textContent =
@@ -1144,25 +1218,119 @@ function configuraMenuFiltro(
         }
     );
 
+    function indiceSelezionato() {
+        return opzioni.findIndex(
+            opzione =>
+                opzione.dataset.value ===
+                select.value
+        );
+    }
+
+    function selezionaOpzione(opzione) {
+        select.value = opzione.dataset.value;
+        select.dispatchEvent(
+            new Event("change", { bubbles: true })
+        );
+        aggiornaSelezione();
+        chiudiMenu();
+        pulsante.focus();
+    }
+
     opzioni.forEach(
         opzione => {
             opzione.addEventListener(
                 "click",
-                () => {
-                    select.value =
-                        opzione.dataset.value;
-                    select.dispatchEvent(
-                        new Event(
-                            "change",
-                            {
-                                bubbles: true
-                            }
-                        )
-                    );
-                    aggiornaSelezione();
-                    chiudiMenu();
-                }
+                () => selezionaOpzione(opzione)
             );
+        }
+    );
+
+    /* Tastiera (pattern listbox): frecce sul trigger aprono
+       il menu e portano il focus sull'opzione corrente;
+       nel menu frecce/Home/End spostano il focus, Escape
+       chiude e restituisce il focus al trigger, Tab chiude
+       lasciando proseguire la tabulazione. Invio/Spazio
+       restano l'attivazione nativa dei pulsanti-opzione. */
+    pulsante.addEventListener(
+        "keydown",
+        evento => {
+            if (
+                evento.key !== "ArrowDown" &&
+                evento.key !== "ArrowUp"
+            ) {
+                return;
+            }
+
+            evento.preventDefault();
+            menu.hidden = false;
+            pulsante.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            const indiceCorrente =
+                indiceSelezionato();
+            const indiceDestino =
+                evento.key === "ArrowDown"
+                    ? indiceCorrente >= 0
+                        ? indiceCorrente
+                        : 0
+                    : indiceCorrente >= 0
+                        ? indiceCorrente
+                        : opzioni.length - 1;
+
+            opzioni[indiceDestino].focus();
+        }
+    );
+
+    menu.addEventListener(
+        "keydown",
+        evento => {
+            if (evento.key === "Escape") {
+                evento.preventDefault();
+                chiudiMenu();
+                pulsante.focus();
+                return;
+            }
+
+            if (evento.key === "Tab") {
+                chiudiMenu();
+                pulsante.focus();
+                return;
+            }
+
+            const indiceCorrente = opzioni.indexOf(
+                document.activeElement
+            );
+
+            if (indiceCorrente === -1) {
+                return;
+            }
+
+            let indiceDestino;
+
+            if (evento.key === "ArrowDown") {
+                indiceDestino =
+                    (indiceCorrente + 1) %
+                    opzioni.length;
+            } else if (
+                evento.key === "ArrowUp"
+            ) {
+                indiceDestino =
+                    (indiceCorrente - 1 +
+                        opzioni.length) %
+                    opzioni.length;
+            } else if (evento.key === "Home") {
+                indiceDestino = 0;
+            } else if (evento.key === "End") {
+                indiceDestino =
+                    opzioni.length - 1;
+            } else {
+                return;
+            }
+
+            evento.preventDefault();
+            opzioni[indiceDestino].focus();
         }
     );
 
@@ -1333,8 +1501,23 @@ window.addEventListener(
     }
 );
 
+/* Modale film aperta: lo sfondo (header, filtri, griglia)
+   diventa inerte, cosi' non e' raggiungibile da tastiera
+   ne' letto dai lettori di schermo. Va rimosso prima di
+   restituire il focus alla card. */
+function impostaSfondoModaleInerte(inerte) {
+    filmModal.parentElement
+        .querySelectorAll(
+            ":scope > *:not(#film-modal)"
+        )
+        .forEach(elemento => {
+            elemento.inert = inerte;
+        });
+}
+
 function chiudiDettaglioFilm() {
     filmModal.classList.remove("aperto");
+    impostaSfondoModaleInerte(false);
 
     if (
         elementoDaRiprendereFocus &&
@@ -1521,7 +1704,8 @@ document
 
             if (
                 window.location.hostname === "localhost" ||
-                window.location.hostname === "127.0.0.1"
+                window.location.hostname === "127.0.0.1" ||
+                window.location.hostname === "::1"
             ) {
                 signupOptions.emailRedirectTo =
                     window.location.origin;
@@ -1593,7 +1777,42 @@ document
         }
     );
 
+function resettaInterfacciaSenzaSessione() {
+    utenteCorrente = null;
+    progressCacheUserId = null;
+    progressCacheFetchedAt = 0;
+    completatiCache = [];
+    nomeVisualizzatoCorrente = "";
+
+    /* Il token invalida eventuali caricamenti del catalogo
+       ancora in volo per la sessione precedente. */
+    sequenzaCaricamentoCatalogo++;
+
+    document
+        .getElementById("user-display-name")
+        .textContent = "Utente";
+
+    document
+        .getElementById("app-container")
+        .style.display = "none";
+
+    document
+        .getElementById("auth-container")
+        .style.display = "flex";
+}
+
 async function attivaSessione(user) {
+    /* Idempotenza: un'attivazione gia' in corso (login +
+       onAuthStateChange) o per lo stesso utente non deve
+       rigenerare il profilo ne' ricaricare il catalogo. */
+    if (!user || !user.id) {
+        return;
+    }
+
+    if (utenteCorrente && utenteCorrente.id === user.id) {
+        return;
+    }
+
     utenteCorrente = user;
     progressCacheUserId = null;
     progressCacheFetchedAt = 0;
@@ -1630,6 +1849,12 @@ async function attivaSessione(user) {
         alert(
             "Accesso riuscito, ma non è stato possibile caricare il profilo."
         );
+    }
+
+    /* Logout (o nuovo login) mentre il profilo era in
+       caricamento: non mostrare l'app per la sessione vecchia. */
+    if (!utenteCorrente || utenteCorrente.id !== user.id) {
+        return;
     }
 
     document
@@ -1715,29 +1940,7 @@ document
                     throw error;
                 }
 
-                utenteCorrente = null;
-                progressCacheUserId = null;
-                progressCacheFetchedAt = 0;
-                completatiCache = [];
-                nomeVisualizzatoCorrente = "";
-
-                document
-                    .getElementById(
-                        "user-display-name"
-                    )
-                    .textContent = "Utente";
-
-                document
-                    .getElementById(
-                        "app-container"
-                    )
-                    .style.display = "none";
-
-                document
-                    .getElementById(
-                        "auth-container"
-                    )
-                    .style.display = "flex";
+                resettaInterfacciaSenzaSessione();
             } catch (errore) {
                 console.error(errore);
                 alert(
@@ -1859,11 +2062,33 @@ accountMenu.addEventListener(
 document.addEventListener(
     "click",
     evento => {
+        if (!userActions.contains(evento.target)) {
+            chiudiMenuAccount();
+        }
+    }
+);
+
+/* Se il focus lascia il menu (Tab/Shift+Tab o click su
+   elemento esterno) il menu si chiude e aria-expanded
+   torna a false, invece di restare aperto. */
+userActions.addEventListener(
+    "focusout",
+    evento => {
         if (
-            !document
-                .getElementById("user-actions")
-                .contains(evento.target)
+            !userActions.contains(
+                evento.relatedTarget
+            )
         ) {
+            chiudiMenuAccount();
+        }
+    }
+);
+
+accountMenuTrigger.addEventListener(
+    "keydown",
+    evento => {
+        if (evento.key === "Escape") {
+            evento.preventDefault();
             chiudiMenuAccount();
         }
     }
@@ -2290,21 +2515,30 @@ document.addEventListener(
     }
 );
 
-supabaseClient.auth.getSession()
-    .then(async ({ data, error }) => {
-        if (error) {
-            throw error;
-        }
-
-        if (data.session) {
-            await attivaSessione(
-                data.session.user
-            );
-        }
-    })
-    .catch(errore => {
-        console.error(errore);
-        alert(
-            "Errore durante il ripristino della sessione."
-        );
-    });
+/* Sessione centralizzata: copre ripristino da storage,
+   login/logout e scadenza del token (anche da altra scheda).
+   Senza questo listener una sessione scaduta lasciava
+   l'app "loggata" con progressi non piu' salvabili;
+   l'idempotenza in attivaSessione evita doppie attivazioni. */
+supabaseClient.auth.onAuthStateChange(
+    (evento, sessione) => {
+        /* Fuori dalla callback: query Supabase awaitate qui
+           dentro possono bloccare il lock interno dell'auth. */
+        setTimeout(async () => {
+            if (
+                evento === "SIGNED_IN" ||
+                evento === "INITIAL_SESSION" ||
+                evento === "TOKEN_REFRESHED"
+            ) {
+                if (sessione && sessione.user) {
+                    await attivaSessione(sessione.user);
+                }
+            } else if (
+                evento === "SIGNED_OUT" &&
+                utenteCorrente
+            ) {
+                resettaInterfacciaSenzaSessione();
+            }
+        }, 0);
+    }
+);

@@ -4,7 +4,8 @@
 
 const isLocalDevelopment =
     window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1";
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "::1";
 
 /* ==================================================================
    2. CONFIGURAZIONE SUPABASE
@@ -23,6 +24,12 @@ const SUPABASE_PUBLISHABLE_KEY = isLocalDevelopment
 /* ==================================================================
    3. CLIENT SUPABASE
    ================================================================== */
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error(
+        "Il client Supabase non è disponibile. Controlla la connessione e ricarica la pagina."
+    );
+}
 
 const supabaseClient =
     window.supabase.createClient(
