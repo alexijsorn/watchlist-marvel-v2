@@ -202,7 +202,7 @@ header p {
 
     margin-top: 2px;
 
-    padding-bottom: 25px;
+    padding-bottom: 100px;
 
     font-size: 1.25rem;
 
@@ -1428,15 +1428,26 @@ box-shadow:
     visibility: visible;
 }
 
+/* Wrapper della scheda: porta dimensioni e animazione di
+   apertura. Sta fuori da #film-modal-contenuto (che ha
+   overflow: hidden) così la X può stare completamente fuori
+   dal bordo destro senza venire tagliata. */
+.film-modal-wrapper {
+    position: relative;
+    width: 75vw;
+    min-width: 900px;
+    max-width: 1440px;
+    max-height: calc(100vh - 56px);
+    transform: translateY(25px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
 #film-modal-contenuto {
 
-    width: 75vw;
+    width: 100%;
 
-    min-width: 900px;
-
-    max-width: 1440px;
-
-    max-height: calc(100vh - 56px);
+    height: 100%;
 
     overflow: hidden;
 
@@ -1463,16 +1474,11 @@ box-shadow:
         0 14px 38px rgba(0,0,0,0.42);
 
     backdrop-filter: blur(10px);
-
-    transform: translateY(25px) scale(0.96);
-    opacity: 0;
-
-    transition:
-        transform 0.35s ease,
-        opacity 0.35s ease;
 }
 
-#film-modal.aperto #film-modal-contenuto {
+/* L'animazione sta sul wrapper: si muovono insieme scheda e X,
+   così la X resta agganciata al bordo durante l'apertura. */
+#film-modal.aperto .film-modal-wrapper {
     transform: translateY(0) scale(1);
     opacity: 1;
 }
@@ -1523,6 +1529,20 @@ box-shadow:
             rgba(24,25,31,0.98),
             rgba(6,7,10,0.96)
         );
+}
+
+/* X completamente fuori dalla scheda, sul velo scuro: libera
+   la banda superiore così i titoli lunghi non ci finiscono
+   sotto. Solo da 1024px in su c'è lo spazio laterale per
+   tenerla fuori senza farla uscire dallo schermo (sotto,
+   la scheda da 900px lascia meno margine e la X resta dentro
+   in alto a destra, come prima). -50px = 42px di pulsante
+   + 8px di luce dal bordo. */
+@media (min-width: 1024px) {
+    #chiudi-modal {
+        top: 18px;
+        right: -50px;
+    }
 }
 
 .label-originale {
@@ -2412,6 +2432,107 @@ box-shadow:
     #statistiche div {
         min-height: clamp(48px, 8vw, 88px);
     }
+
+/* Login iPhone: stessa card contenuta di iPad verticale,
+   ridimensionata in proporzione (~0.78x) invece che a tutta
+   larghezza. Card contenuta, padding e font scalati allo
+   stesso rapporto, cosi' il respiro resta quello dell'iPad. */
+@media (max-width: 480px) {
+    .auth-card {
+        width: min(480px, 92vw);
+        max-width: 92vw;
+        padding: 52px 34px;
+        border-radius: 20px;
+        min-height: 0;
+    }
+
+    /* Logo centrato come su iPad verticale (desktop): la
+       regola base lo allinea a sinistra, qui va centrato e
+       i testi interni vanno centrati di conseguenza. */
+    .auth-logo {
+        align-items: center;
+        text-align: center;
+        margin-bottom: 44px;
+    }
+
+    .auth-watchlist {
+        font-size: 0.68rem;
+        letter-spacing: 7.5px;
+    }
+
+    .auth-marvel {
+        font-size: 3.9rem;
+    }
+
+    .auth-mcu {
+        font-size: clamp(0.55rem, 2.8vw, 1rem);
+        letter-spacing: clamp(1px, 0.4vw, 3px);
+        white-space: nowrap;
+    }
+
+    /* Campi e pulsanti contenuti con margini laterali dentro
+       la card, come su iPad verticale: non piu' a tutta
+       larghezza utile. 280px = 320px desktop scalati ~0.875x. */
+    #auth-container input,
+    #auth-container button:not(.link-reset) {
+        width: min(280px, 100%);
+        max-width: 100%;
+    }
+
+    /* Statistiche iPhone 2 per riga, 3 righe: TOTALI/Da vedere,
+       Completati/Completamento, Tempo rimanente a tutta
+       larghezza. Su una riga sola le etichette erano
+       illeggibili; 3+2 lasciava la seconda riga sbilanciata. */
+    #statistiche {
+        flex-wrap: wrap;
+    }
+
+    #statistiche div {
+        flex: 1 1 calc(50% - 8px);
+        min-width: calc(50% - 8px);
+    }
+
+    #statistiche div:nth-child(5) {
+        flex: 1 1 100%;
+        min-width: 100%;
+    }
+
+    #statistiche h3 {
+        font-size: 0.6rem;
+        line-height: 1.15;
+        white-space: normal;
+        word-spacing: 0;
+    }
+
+    /* Filtri iPhone su due righe da tre: pillole grandi
+       e leggibili, niente piu' cerchi schiacciati. */
+    #filtri {
+        --filter-control-width: none;
+        --filtro-gap: 8px;
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .filtro-menu,
+    #ricerca-film {
+        flex: 1 1 calc(33.333% - 8px);
+        width: auto;
+        min-width: 0;
+    }
+
+    #filtri .filtro-menu-trigger {
+        font-size: 0.72rem;
+        letter-spacing: 0.2px;
+        word-spacing: 0;
+        height: 44px;
+    }
+
+    #ricerca-film {
+        height: 44px;
+        font-size: 0.8rem;
+    }
+}
+
 }
 
 @media (max-width: 480px) {
@@ -2431,19 +2552,24 @@ box-shadow:
 @media (min-width: 901px) {
 
     header {
+        /* Piu' rosso sotto MARVEL CINEMATIC UNIVERSE su
+           desktop/iPad orizzontale: il padding-bottom
+           dell'header cresce (era 3-5px), l'utente
+           assoluto resta agganciato in alto. */
         padding: clamp(6.4px, 0.71vw, 10px) clamp(16.1px, 1.79vw, 25px)
-            clamp(3.2px, 0.36vw, 5px);
+            clamp(20px, 2vw, 32px);
     }
 
     .titolo-watchlist {
-        font-size: clamp(0.644rem, 1.14vw, 1rem);
-        letter-spacing: clamp(9.7px, 1.07vw, 15px);
+        font-size: clamp(0.2rem, 1.14vw, 1rem);
+        letter-spacing: clamp(1px, 0.85vw, 12px);
         margin-bottom: clamp(-8px, -0.57vw, -5.2px);
     }
 
     .titolo-marvel {
-        font-size: clamp(3.86rem, 6.86vw, 6rem);
+        font-size: clamp(1rem, 6.86vw, 6rem);
         letter-spacing: clamp(-1.5px, -0.11vw, -0.97px);
+        line-height: 0.95;
         /* Nessuna ombra qui: filter/drop-shadow e text-shadow
            restano quelli della regola base, intatti. */
     }
@@ -2454,17 +2580,67 @@ box-shadow:
 
     .titolo-mcu {
         margin-top: clamp(1.3px, 0.14vw, 2px);
-        padding-bottom: clamp(16.1px, 1.79vw, 25px);
-        font-size: clamp(0.804rem, 1.43vw, 1.25rem);
-        letter-spacing: clamp(1.3px, 0.14vw, 2px);
-        word-spacing: clamp(6.4px, 0.71vw, 10px);
+        padding-bottom: clamp(2px, 0.3vw, 4px);
+        font-size: clamp(0.25rem, 1.14vw, 1.05rem);
+        letter-spacing: clamp(0px, 0.14vw, 2px);
+        word-spacing: clamp(0px, 0.35vw, 5px);
     }
 
     #user-info {
-        top: clamp(16.1px, 1.79vw, 25px);
+        /* Blocco utente centrato in verticale rispetto
+           all'header su desktop/iPad orizzontale:
+           top/bottom a 0 + align-items: center della
+           regola base lo mettono a meta' altezza.
+           Sinistra/destra/gap invariati. */
+        top: 0;
+        bottom: 0;
         left: clamp(16.1px, 1.79vw, 25px);
         right: clamp(16.1px, 1.79vw, 25px);
         gap: clamp(20.6px, 2.29vw, 32px);
+    }
+
+    /* Blocco utente centrato nella sua colonna su
+       desktop/iPad orizzontale: Ciao, nome, tagline e
+       pillola stanno al centro (come su iPad verticale).
+       Selettore qualificato con #user-info, come le
+       regole di compressione qui sotto: stessa
+       specificita' efficace di prima. */
+    #user-info #user-welcome {
+        /* Ancorato a sinistra e largo quanto la riga piu'
+           lunga (la tagline): Ciao, nome, tagline e pillola
+           si centrano tra loro senza finire sopra MARVEL. */
+        justify-self: start;
+        width: fit-content;
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Su desktop/iPad orizzontale il blocco utente e'
+       assoluto a destra: va compresso in altezza cosi'
+       la pillola resta dentro l'header (niente taglio
+       sul bordo inferiore). Tagline e pillola piu'
+       compatte, senza toccare iPad verticale/iPhone.
+       Selettori qualificati con #user-info: stessa
+       specificita' efficace delle precedenti regole
+       annidate. */
+    #user-info #user-greeting {
+        line-height: 1.15;
+    }
+
+    #user-info #user-display-name {
+        margin-top: 1px;
+        line-height: 1.1;
+    }
+
+    #user-info #user-tagline {
+        margin-top: 1px;
+        line-height: 1.2;
+    }
+
+    #user-info .account-info-action {
+        margin-top: clamp(6px, 0.6vw, 10px);
+        padding: clamp(5px, 0.5vw, 8px) clamp(14px, 1.3vw, 20px);
     }
 
     #user-greeting {
@@ -2482,7 +2658,16 @@ box-shadow:
     }
 
     #user-actions {
-        top: clamp(-50px, -3.57vw, -32.2px);
+        /* Pillola ⋮ in alto a destra, in linea con
+           WATCHLIST/Ciao su desktop/iPad orizzontale:
+           agganciata al bordo superiore dell'header
+           (era in flusso dopo il logo, a meta' altezza).
+           right: 0 perche' #user-info e' gia' insettato
+           dal bordo destro con lo stesso spazio della
+           sinistra: niente doppio margine. */
+        position: absolute;
+        top: clamp(8px, 0.9vw, 14px);
+        right: 0;
     }
 
     #account-menu-trigger {
@@ -2523,6 +2708,15 @@ box-shadow:
     #film-modal {
         padding: 12px;
     }
+
+    .film-modal-wrapper {
+        width: 100%;
+        min-width: 0;
+        max-width: none;
+        max-height: none;
+        height: 100%;
+    }
+
 
     #film-modal-contenuto {
         width: 100%;
@@ -2611,7 +2805,13 @@ box-shadow:
         display: block;
         grid-column: 2;
         width: 100%;
-        letter-spacing: clamp(6px, 2.4vw, 12px);
+        /* Come sul desktop: riga piccola e centrata, larga
+           solo quanto lo spazio tra A e V di MARVEL.
+           Su iPhone (390px) 2.17vw = ~8.5px, staccata dal
+           titolo con margine sotto maggiorato. */
+        font-size: clamp(0.35rem, 2.17vw, 1rem);
+        letter-spacing: clamp(1px, 0.85vw, 12px);
+        margin-bottom: clamp(-2px, 0.6vw, 8px);
     }
 
     .titolo-marvel {
@@ -2620,16 +2820,22 @@ box-shadow:
         width: 100%;
         /* Sotto i 900px il titolo è a piena larghezza: si riduce
            in proporzione senza mai superare la riga. */
-        font-size: clamp(2.6rem, 13vw, 5rem);
+        font-size: clamp(1rem, 13vw, 5rem);
     }
 
     .titolo-mcu {
         grid-column: 2;
         width: 100%;
-        padding-bottom: 12px;
-        font-size: clamp(0.65rem, 3.2vw, 1rem);
-        letter-spacing: 1px;
-        word-spacing: 2px;
+        /* Niente vuoto tra MCU e "Ciao": il padding-bottom
+           del blocco fluido (16-25px) si somma a questo. */
+        padding-bottom: 2px;
+        /* Proporzione desktop: MCU e' 1.25rem su MARVEL 6rem
+           (x0.208). Qui segue lo stesso rapporto su 13vw:
+           resta su una riga e piu' stretto di MARVEL. */
+        font-size: clamp(0.5rem, 2.71vw, 1.25rem);
+        letter-spacing: clamp(0px, 0.27vw, 2px);
+        word-spacing: 0;
+        white-space: nowrap;
     }
 
     /* Header impilato a tutta larghezza (logo sopra, utente sotto):
@@ -2643,6 +2849,12 @@ box-shadow:
     .hero-logo {
         display: flex;
         flex-direction: column;
+        /* Blocco proporzionale a MARVEL: la larghezza segue
+           il titolo, così WATCHLIST resta piccola, centrata
+           e contenuta tra A e V a ogni schermo. */
+        width: min(520px, 88vw);
+        max-width: 94%;
+        margin: 0 auto;
         width: 100%;
         max-width: 100%;
         margin: 0;
@@ -2669,6 +2881,12 @@ box-shadow:
 
     #user-tagline {
         margin-top: 6px;
+    }
+
+    /* Pillola account piu' vicina alla tagline su iPad
+       verticale/iPhone (base: margin-top 25px). */
+    .account-info-action {
+        margin-top: 12px;
     }
 
     #user-actions {
@@ -2723,9 +2941,16 @@ box-shadow:
    (scheda a tutta larghezza, altezza dal contenuto, scroll). */
 @media (min-width: 901px) {
 
-    #film-modal-contenuto {
+    .film-modal-wrapper {
         width: 75vw;
         height: 75vh;
+        min-width: 900px;
+        max-width: 1440px;
+    }
+
+    #film-modal-contenuto {
+        width: 100%;
+        height: 100%;
         min-width: 0;
         max-width: none;
     }

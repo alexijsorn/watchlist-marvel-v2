@@ -7,7 +7,7 @@
 
     <title>Watchlist Marvel V2</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261214-13">
 </head>
 
 <body>
@@ -751,7 +751,13 @@
             aria-labelledby="titolo-dettaglio-film"
         >
 
-            <div id="film-modal-contenuto">
+            <div class="film-modal-wrapper">
+
+                <div id="film-modal-contenuto">
+
+                    <div id="dettaglio-film"></div>
+
+                </div>
 
                 <button
                     id="chiudi-modal"
@@ -760,8 +766,6 @@
                 >
                     ✕
                 </button>
-
-                <div id="dettaglio-film"></div>
 
             </div>
 
