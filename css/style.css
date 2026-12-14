@@ -1258,13 +1258,13 @@ box-shadow:
    cosi' il modale ha un'unica cornice (niente effetto
    "cornice nella cornice"). Qui restano margini/padding/verticale. */
 #dettaglio-film {
-    margin: 0 25px 0 25px;
+    margin: 0 10px 0 10px;
 
     background: transparent;
 
     border-radius: 12px;
 
-    padding: 25px 25px;
+    padding: 20px 20px;
 
     border: none;
 
@@ -1287,11 +1287,13 @@ box-shadow:
 
     display: block;
 
-    float: left;
+    /* Dentro .film-layout (flex a due colonne) il poster non deve
+       galleggiare: niente float ne' margini da vecchio layout,
+       sta nella sua colonna e viene centrato verticalmente
+       da align-items: center del contenitore. */
+    flex-shrink: 0;
 
-    margin-right: 25px;
-
-    margin-bottom: 15px;
+    align-self: center;
 
     border:
         1px solid rgba(168,85,247,0.25);
@@ -1305,7 +1307,7 @@ box-shadow:
 
     width: 100%;
 
-    font-size: clamp(2rem, 2vw, 2.65rem);
+    font-size: clamp(1.75rem, 2vw, 2.65rem);
 
     font-weight: 900;
 
@@ -1345,7 +1347,7 @@ box-shadow:
        andare a capo su due righe. */
     flex-wrap: nowrap;
 
-    gap: clamp(4px, 0.9vw, 12px);
+    gap: clamp(4px, 0.5vw, 12px);
 
     justify-content: center;
 
@@ -1448,7 +1450,7 @@ box-shadow:
 
     border-radius: 20px;
 
-    padding: 24px;
+    padding: 0px;
 
     position: relative;
 
@@ -1538,7 +1540,7 @@ box-shadow:
 
 .valore-originale {
 
-    font-size: 1.25rem;
+    font-size: 1.05rem;
 
     background:
         linear-gradient(
@@ -1591,7 +1593,7 @@ box-shadow:
 
     font-weight: 250;
 
-    line-height: 2;
+    line-height: 1.5;
 
     text-align: justify;
 }
@@ -1626,6 +1628,10 @@ box-shadow:
     display: flex;
     gap: 30px;
     align-items: center;
+    /* La scheda ha altezza fissa (75vh sopra i 900px): il layout
+       deve riempirla tutta, altrimenti il poster si centra solo
+       rispetto al testo e resta visivamente in alto. */
+    height: 100%;
 }
 
 .contenuto-dettaglio {
@@ -2381,11 +2387,19 @@ box-shadow:
    13. RESPONSIVE — adattamenti per schermi ridotti
    ================================================================== */
 
-/* Griglia: 5 colonne su desktop, 3 su iPad/schermi piccoli,
-   poi 2 / 1 sui telefoni più stretti. */
-@media (max-width: 1200px) {
+/* Soglia UNICA del progetto: 900px.
+   Sopra i 900px (desktop + iPad orizzontale) valgono i layout
+   desktop scalati/proporzionali; sotto i 900px (iPad verticale
+   e iPhone) valgono i layout piccoli. Come per header fluido
+   (min-width: 901px) e impilato (max-width: 900px) qui sotto,
+   e per la scheda dettagli a fondo file. */
+
+/* Griglia: 5 colonne sopra i 900px (regola base), 2 colonne sotto
+   i 900px (iPad verticale/telefoni), 1 colonna solo sui telefoni
+   stretti (<=480px) per non far esplodere i poster. */
+@media (max-width: 900px) {
     #griglia-film {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     /* Statistiche: UNICA RIGA sempre, come su desktop. Le caselle
@@ -2397,12 +2411,6 @@ box-shadow:
        compatte anche quando sono più strette. */
     #statistiche div {
         min-height: clamp(48px, 8vw, 88px);
-    }
-}
-
-@media (max-width: 768px) {
-    #griglia-film {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2702,6 +2710,48 @@ box-shadow:
 /* ==================================================================
    14. ACCESSIBILITÀ — riduzione del movimento
    ================================================================== */
+
+/* Scheda dettagli a dimensione fissa: sopra i 900px (desktop +
+   iPad orizzontale) la scheda e' sempre il 75% della larghezza
+   e il 75% dell'altezza della finestra, senza min/max in px:
+   stessa misura per ogni film, indipendentemente dalla
+   lunghezza della trama. Una trama piu' lunga viene troncata
+   in basso (overflow: hidden gia' presente sul contenitore);
+   font e interlinea della trama restano invariati e verranno
+   gestiti in un secondo momento. Sotto i 900px (iPad verticale
+   e iPhone) resta esattamente il comportamento attuale, intatto
+   (scheda a tutta larghezza, altezza dal contenuto, scroll). */
+@media (min-width: 901px) {
+
+    #film-modal-contenuto {
+        width: 75vw;
+        height: 75vh;
+        min-width: 0;
+        max-width: none;
+    }
+
+    /* Il poster si centra rispetto alla scheda intera, non solo
+       al blocco di testo: #dettaglio-film (flex in colonna) deve
+       avere altezza definita e .film-layout deve occupare tutto
+       lo spazio libero rimasto (flex: 1), cosi' align-items:
+       center lavora sull'altezza della scheda (75vh). */
+    #dettaglio-film {
+        height: 100%;
+    }
+
+    .film-layout {
+        flex: 1;
+        min-height: 0;
+        /* Poster vicino al lato sinistro della scheda, con lo
+           stesso spazio che c'e' tra poster e testo (gap sopra)
+           e tra testo e bordo destro: il blocco poster+testo
+           e' ancorato a sinistra invece che centrato, cosi'
+           la colonna poster non resta lontana dal bordo. */
+        width: fit-content;
+        max-width: 100%;
+        margin: 0;
+    }
+}
 
 @media (prefers-reduced-motion: reduce) {
     *,

@@ -8,7 +8,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 126,
-        "trama": "Tony Stark, un imprenditore miliardario e geniale inventore, è rapito e costretto a fabbricare un'arma devastante. Sfruttando la sua intelligenza, Tony crea invece un'armatura high tech ed evade dalla sua prigione. Quando capisce che si tratta di una trama efferata dalle implicazioni globali, indossa la sua potente armatura e si impegna a proteggere il mondo come Iron Man. Contiene riferimenti al tabacco.",
+        "trama": "Tony Stark è un brillante imprenditore e geniale inventore alla guida di una delle più importanti aziende tecnologiche del settore bellico. Durante una dimostrazione militare in territorio straniero, un evento inaspettato mette improvvisamente in discussione le sue certezze e il significato del suo lavoro. Costretto a confrontarsi con le conseguenze delle proprie invenzioni, Stark decide di intraprendere un percorso che potrebbe cambiare per sempre la sua vita. Tra tecnologia avanzata, nuove responsabilità e minacce sempre più vicine, dovrà mettere alla prova il suo ingegno per affrontare una sfida che va ben oltre il mondo degli affari.",
         "poster": "assets/poster/001_iron_man.jpg",
         "content_id": "movie-iron-man-2008"
     },
@@ -21,7 +21,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 112,
-        "trama": "Bruce Banner affronta il nemico dopo essere stato costretto a venir fuori dal suo nascondiglio.",
+        "trama": "Bruce Banner è un brillante scienziato costretto a vivere nell'ombra dopo che un esperimento finito male ha trasformato la sua vita. Mentre cerca disperatamente una cura per liberarsi della creatura che emerge nei momenti di forte stress, è costretto a spostarsi continuamente per sfuggire alle autorità che lo stanno cercando. Quando nuove minacce e interessi militari si intrecciano al suo destino, Banner dovrà affrontare i pericoli del proprio passato e il peso di un potere che fatica a controllare. La sua ricerca di una soluzione lo condurrà verso sfide sempre più imprevedibili.",
         "poster": "assets/poster/002_the_incredible_hulk.jpg",
         "content_id": "movie-the-incredible-hulk-2008"
     },
@@ -34,7 +34,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 124,
-        "trama": "Ora che il mondo sa che il miliardario Tony Stark è Iron Man, i militari vorrebbero conoscere i segreti della sua corazza speciale. Ma lui teme che possano cadere in mani sbagliate. Aiutato da Pepper Potts e \"Rhodey\" Rhodes, dovrà stringere nuove alleanze e affrontare un nuovo nemico, dopo essersi reso conto che la tecnologia che dovrebbe salvargli la vita lo sta lentamente uccidendo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo aver rivelato al mondo la propria identità come Iron Man, Tony Stark si trova a gestire le conseguenze della crescente attenzione pubblica e delle pressioni legate alla sua tecnologia. Mentre governi e organizzazioni cercano di ottenere il controllo delle sue invenzioni, nuove minacce emergono dal passato della famiglia Stark, mettendo in discussione tutto ciò che ha costruito. Affiancato da alleati fidati e costretto ad affrontare sfide sempre più complesse, Tony dovrà fare i conti con responsabilità, ambizioni e pericoli che rischiano di cambiare il suo futuro. Una nuova prova lo attende, dentro e fuori l'armatura.",
         "poster": "assets/poster/003_iron_man_2.jpg",
         "content_id": "movie-iron-man-2-2010"
     },
@@ -47,7 +47,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 115,
-        "trama": "Dopo aver riacceso un antico conflitto, l'arrogante guerriero Thor viene bandito da Asgard, sua patria, ed esiliato sulla Terra per decisione del padre Odino. Da lì, dovrà fermare il malvagio fratello Loki che intende sottrarre il trono a Odino. Quando la minaccia alla Terra sarà reale, scoprirà cosa serve davvero per essere eroi.",
+        "trama": "Thor è un potente guerriero del regno di Asgard, cresciuto per diventare uno dei più valorosi difensori del suo popolo. Quando le sue azioni impulsive mettono a rischio un fragile equilibrio tra mondi diversi, viene privato dei suoi poteri e mandato sulla Terra come punizione. Lontano dalla sua casa e costretto a confrontarsi con una realtà completamente nuova, Thor intraprende un percorso che lo porterà a mettere in discussione il significato della forza, dell'onore e della responsabilità. Mentre antiche tensioni continuano a crescere, il destino di più di un mondo potrebbe dipendere dalle sue scelte.",
         "poster": "assets/poster/004_thor.jpg",
         "content_id": "movie-thor-2011"
     },
@@ -60,7 +60,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 124,
-        "trama": "Dopo essere stato giudicato non idoneo al servizio militare, Steve Rogers parte come volontario per un progetto top secret che lo porta a diventare Capitan America, un supereroe impegnato a difendere gli ideali americani e a battersi per la libertà. Quando una forza spaventosa minaccia l'umanità, dichiara guerra all'HYDRA, un'organizzazione di cattivi capeggiata dal perfido Teschio Rosso.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Durante la Seconda guerra mondiale, Steve Rogers è un giovane determinato a servire il proprio Paese nonostante una costituzione fisica che gli impedisce di arruolarsi. La sua incrollabile forza di volontà attira l'attenzione di chi sta lavorando a un progetto sperimentale destinato a cambiare il corso del conflitto. Trasformato in qualcosa di straordinario, Steve si trova ad affrontare nuove responsabilità mentre una pericolosa organizzazione legata alle forze dell'Asse sviluppa tecnologie in grado di minacciare il mondo intero. Per fermare questo pericolo dovrà mettere alla prova il coraggio che lo ha sempre contraddistinto.",
         "poster": "assets/poster/005_captain_america_first_avenger.jpg",
         "content_id": "movie-captain-america-the-first-avenger-2011"
     },
@@ -73,7 +73,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 143,
-        "trama": "Nick Fury, direttore dell'agenzia internazionale di difesa della Pace S.H.I.E.L.D., ha bisogno di una squadra potente per salvare il mondo: gli Avengers. Iron Man, l'incredibile Hulk, Thor e Capitan America si uniscono alla Vedova Nera e a Occhio di Falco per contrastare un nemico inaspettato: il re asgardiano Loki, ora alla guida di un potente esercito di Chitauri che minaccia la Terra.",
+        "trama": "Quando una minaccia senza precedenti mette a rischio la sicurezza globale, l'organizzazione S.H.I.E.L.D. avvia un'iniziativa ambiziosa che riunisce alcuni degli individui più straordinari del pianeta. Iron Man, Captain America, Thor, Hulk, Vedova Nera e Occhio di Falco si trovano così a collaborare nonostante differenze, rivalità e visioni contrastanti. Mentre il pericolo continua a crescere e il tempo a disposizione diminuisce, il gruppo dovrà imparare a lavorare come una vera squadra per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
         "poster": "assets/poster/006_the_avengers.jpg",
         "content_id": "movie-the-avengers-2012"
     },
@@ -86,7 +86,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 130,
-        "trama": "Il mondo dell'industriale Tony Stark/Iron Man è stato distrutto e lui è deciso a scovare i responsabili. Ma l'impresa richiederà tutto il suo coraggio. Messo con le spalle al muro, dovrà affidarsi alla propria inventiva e ai propri istinti per proteggere chi gli è più caro e scoprire la risposta alla domanda che lo tormenta da sempre: è l'uomo a fare la corazza o è la corazza a fare l'uomo?<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo gli eventi che hanno coinvolto gli Avengers, Tony Stark continua a dedicarsi allo sviluppo delle sue tecnologie mentre cerca di adattarsi a una nuova realtà segnata da minacce sempre più grandi. Quando una serie di attacchi legati a un misterioso nemico conosciuto come Mandarino getta il mondo nel caos, la vita di Tony viene colpita in modo diretto e inaspettato. Privato di molte delle sue certezze e costretto ad affrontare situazioni fuori dal suo controllo, dovrà affidarsi non solo alle sue invenzioni, ma anche alle proprie capacità per superare una sfida che metterà alla prova ogni aspetto della sua identità.",
         "poster": "assets/poster/007_iron_man_3.jpg",
         "content_id": "movie-iron-man-3-2013"
     },
@@ -99,7 +99,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 112,
-        "trama": "Proseguono le avventure di Thor che si batte per salvare la Terra e i Nove Regni. Thor combatte per ripristinare l'ordine cosmico, ma Malekith vuol far ripiombare l'universo nell'oscurità. Thor affronterà il suo viaggio più pericoloso per salvare la sua gente e l'universo.",
+        "trama": "Dopo aver contribuito a riportare la pace nei Nove Regni, Thor continua a proteggere Asgard e a mantenere l'equilibrio tra i mondi. Quando un'antica forza ritenuta perduta riemerge improvvisamente, una nuova minaccia inizia a mettere in pericolo non solo il suo regno, ma l'intero universo. Mentre eventi misteriosi coinvolgono anche la Terra e le persone a lui più care, Thor si ritrova al centro di una crisi che affonda le proprie radici in un passato remoto. Per affrontare questo pericolo dovrà intraprendere una missione che lo porterà a confrontarsi con sfide sempre più grandi e imprevedibili.",
         "poster": "assets/poster/008_thor_the_dark_world.jpg",
         "content_id": "movie-thor-the-dark-world-2013"
     },
@@ -112,7 +112,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 136,
-        "trama": "Mentre Capitan America vive ormai a Washington, un suo collega dello S.H.I.E.L.D. viene attaccato. Coalizzatosi con la Vedova Nera, fatica a denunciare questo complotto e deve sbarazzarsi degli assassini professionisti che lo attaccano. Quando il piano è finalmente svelato, Capitan America e la Vedova Nera reclutano Falcon. I tre devono affrontare un temibile nemico: il Soldato d'Inverno. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo gli eventi che hanno portato alla formazione degli Avengers, Steve Rogers cerca di adattarsi alla vita nel mondo moderno mentre collabora con la S.H.I.E.L.D. in missioni sempre più delicate. Quando un attacco improvviso e una serie di eventi sospetti mettono in discussione ciò che crede di sapere, Captain America si ritrova coinvolto in una complessa rete di segreti, alleanze incerte e minacce nascoste. Affiancato da fidati alleati, dovrà affrontare un avversario tanto pericoloso quanto enigmatico, mentre il confine tra amici e nemici diventa sempre più difficile da distinguere.",
         "poster": "assets/poster/009_captain_america_winter_soldier.jpg",
         "content_id": "movie-captain-america-the-winter-soldier-2014"
     },
@@ -125,7 +125,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 121,
-        "trama": "La squadra appena formata dei Guardiani della Galassia trova una mappa del tesoro mistica che conduce a un'arma potente, nota come il Seme Cosmico. I nostri eroi devono trovarla, proteggerla e infine distruggerla, per impedire che finisca nelle mani di chi abuserebbe del suo potere – dal grande capo galattico Thanos, a Ronan resuscitato, fino all'ingannatore supremo, Loki. Lungo il percorso visiteranno pianeti sia antichi che nuovi, del cui passato scopriranno i segreti. La loro ricerca li porterà infine sulla Terra, ma con loro arriveranno le forze più letali dell'universo!",
+        "trama": "Peter Quill è un avventuriero spaziale che si muove ai margini della legge, vivendo di espedienti tra pianeti lontani e civiltà extraterrestri. Quando entra in possesso di un misterioso artefatto ricercato da forze estremamente pericolose, si ritrova al centro di una caccia che coinvolge criminali, cacciatori di taglie e potenti minacce provenienti da tutta la galassia. Costretto a collaborare con un gruppo di improbabili alleati, ciascuno con il proprio passato e le proprie motivazioni, Peter dovrà affrontare una situazione molto più grande di quanto immaginasse. Il destino di interi mondi potrebbe dipendere dalle scelte di questa insolita squadra.",
         "poster": "assets/poster/010_guardians_of_the_galaxy.jpg",
         "content_id": "movie-guardians-of-the-galaxy-2014"
     },
@@ -138,7 +138,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 141,
-        "trama": "Le buone intenzioni si rivelano disastrose quando Tony Stark crea, senza volerlo, Ultron, una terrificante intelligenza artificiale determinata a ottenere \"la pace nel mondo\" attraverso lo sterminio. Iron Man, Capitan America, Thor, Hulk, la Vedova Nera, Occhio di Falco e Nick Fury devono ora riunirsi per sconfiggere Ultron e salvare l'umanità. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo numerose missioni combattute insieme, gli Avengers continuano a proteggere il pianeta dalle minacce che mettono in pericolo la stabilità globale. Nel tentativo di trovare una soluzione capace di garantire maggiore sicurezza al mondo, Tony Stark avvia un ambizioso progetto che nasce dalle tecnologie e dalle conoscenze ottenute negli anni precedenti. Tuttavia, eventi imprevisti trasformano rapidamente quella che sembrava un'opportunità in un nuovo e pericoloso problema. Con il futuro dell'umanità in gioco, gli Avengers dovranno affrontare una sfida senza precedenti che metterà alla prova la loro unità e la loro determinazione.",
         "poster": "assets/poster/011_avengers_age_of_ultron.jpg",
         "content_id": "movie-avengers-age-of-ultron-2015"
     },
@@ -151,7 +151,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 117,
-        "trama": "Dotato dell'incredibile capacità di aumentare la propria forza rimpicciolendosi, l'abile ladro Scott Lang deve abbracciare il proprio eroe interiore e aiutare il suo mentore, Hank Pym, a proteggere il segreto della tuta di Ant Man, organizzando con lui un furto che salverà il mondo. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Scott Lang è un uomo determinato a ricostruire la propria vita e a riconquistare un posto accanto alla sua famiglia dopo aver commesso errori che hanno segnato il suo passato. Quando un'occasione inaspettata lo mette in contatto con una tecnologia straordinaria capace di alterare le dimensioni del suo corpo, Scott si ritrova coinvolto in una missione molto più grande di quanto avesse immaginato. Guidato da un brillante scienziato e costretto ad apprendere abilità del tutto nuove, dovrà affrontare una minaccia che potrebbe avere conseguenze ben oltre il mondo della scienza. Per riuscirci, sarà necessario scoprire cosa significa davvero diventare un eroe.",
         "poster": "assets/poster/012_ant_man.jpg",
         "content_id": "movie-ant-man-2015"
     },
@@ -164,7 +164,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 147,
-        "trama": "Guidata da Steve Rogers, la nuova squadra degli Avengers protegge l'umanità. Ma la politica spinge perché venga istituito un ente governativo che li controlli. La squadra si divide: da una parte c'è Steve Rogers, per cui gli Avengers devono poter difendere l'umanità senza ingerenze esterne, e dall'altra Tony Stark, che sorprendentemente appoggia la scelta del governo.<br/><br/>Sekvenser med blinkende lys kan give anfald hos lysfølsomme personer.",
+        "trama": "A seguito di una serie di eventi che hanno coinvolto gli Avengers in diverse parti del mondo, cresce il dibattito sul ruolo e sulle responsabilità dei supereroi. Mentre governi e istituzioni propongono nuove misure per regolamentarne le attività, Steve Rogers e Tony Stark si ritrovano su posizioni sempre più distanti riguardo al futuro del gruppo. Le tensioni aumentano quando una nuova minaccia inizia a intrecciarsi con questioni personali e politiche, mettendo alla prova fiducia, alleanze e convinzioni. Con il destino degli Avengers in bilico, ogni scelta potrebbe avere conseguenze difficili da prevedere.",
         "poster": "assets/poster/013_captain_america_civil_war.jpg",
         "content_id": "movie-captain-america-civil-war-2016"
     },
@@ -177,7 +177,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 115,
-        "trama": "Il neurochirurgo Stephen Strange, privato dell'uso delle mani da un incidente d'auto, cerca una cura nel misterioso complesso Kamar-Taj, che scopre essere una delle roccaforti nella guerra contro oscure forze decise a distruggere la nostra realtà. Armato di nuovi poteri magici che lo rendono un potentissimo stregone, Strange dovrà scegliere tra tornare alla sua vecchia vita e difendere il mondo. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Stephen Strange è un brillante e celebre neurochirurgo la cui vita cambia radicalmente dopo un grave incidente che compromette la sua carriera e mette in crisi tutte le sue certezze. Determinato a trovare una soluzione che la medicina tradizionale non sembra potergli offrire, intraprende un viaggio che lo conduce verso conoscenze e realtà completamente inaspettate. Entrando in contatto con antiche discipline e forze che sfuggono alla comprensione comune, Strange scopre un universo molto più vasto di quanto avesse mai immaginato. Di fronte a nuove responsabilità e pericoli sconosciuti, dovrà decidere quale strada seguire per il proprio futuro.",
         "poster": "assets/poster/014_doctor_strange.jpg",
         "content_id": "movie-doctor-strange-2016"
     },
@@ -190,7 +190,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 136,
-        "trama": "Continuano le avventure dei Guardiani della Galassia ai confini del cosmo. La squadra deve lottare per restare unita, mentre indaga sulle origini di Peter Quill. Vecchi nemici diventano alleati e personaggi dei fumetti classici intervengono in loro aiuto. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo le avventure che li hanno trasformati in una squadra, i Guardiani della Galassia continuano a viaggiare nello spazio affrontando missioni sempre più rischiose. Quando un incontro inatteso porta Peter Quill a scoprire nuove informazioni sulle proprie origini, il gruppo si ritrova coinvolto in eventi che potrebbero cambiare il suo futuro per sempre. Mentre vecchi conflitti riaffiorano e nuovi legami vengono messi alla prova, i Guardiani dovranno affrontare sfide che riguardano non solo la sopravvivenza della squadra, ma anche il significato della famiglia e dell'appartenenza. Per Peter e i suoi compagni inizia così un viaggio pieno di sorprese e pericoli.",
         "poster": "assets/poster/015_guardians_of_the_galaxy_vol_2.jpg",
         "content_id": "movie-guardians-of-the-galaxy-vol-2-2017"
     },
@@ -203,7 +203,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 133,
-        "trama": "Il giovane Peter Parker/Spider-Man (Tom Holland), reduce da un clamoroso debutto in Captain America: Civil War, sperimenta la sua ritrovata identità da supereroe. Entusiasta della sua esperienza con gli Avengers, Peter torna a casa, dove vive con sua zia May (Marisa Tomei), sotto l'occhio attento del suo nuovo mentore Tony Stark (Robert Downey Jr.). Peter cerca di rientrare nella sua normale routine quotidiana, distratto dal pensiero di dimostrare di essere di più del semplice e amichevole supereroe di quartiere Spider-Man, ma quando emerge un nuovo cattivo, l'Avvoltoio (Michael Keaton), tutto ciò che per Peter è più importante verrà minacciato.",
+        "trama": "Dopo aver vissuto un'esperienza straordinaria al fianco degli Avengers, Peter Parker cerca di conciliare la vita quotidiana di uno studente con le responsabilità del suo alter ego mascherato. Desideroso di dimostrare il proprio valore come supereroe, continua a pattugliare le strade di New York in attesa dell'occasione giusta per fare la differenza. Quando una nuova minaccia inizia a emergere nel mondo criminale della città, Peter si ritrova coinvolto in una situazione più pericolosa di quanto avesse previsto. Tra scuola, amicizie e sfide sempre più grandi, dovrà capire cosa significhi davvero essere un eroe.",
         "poster": "assets/poster/016_spider_man_homecoming.jpg",
         "content_id": "movie-spider-man-homecoming-2017"
     },
@@ -216,7 +216,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 130,
-        "trama": "Thor è imprigionato dall'altra parte dell'universo senza il suo potente martello. Ma deve assolutamente tornare ad Asgard per fermare Ragnarok, ossia la distruzione del suo mondo e lo sterminio della civiltà asgardiana per mano della spietata Hela. Prima, però, dovrà sopravvivere a una mortale gara tra gladiatori, in cui si ritroverà a combattere contro un ex alleato: l'Incredibile Hulk! Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo anni trascorsi a proteggere i Nove Regni e ad affrontare minacce provenienti da mondi diversi, Thor torna ad Asgard per fare luce su eventi che potrebbero mettere in pericolo il futuro del suo popolo. Ben presto si trova coinvolto in una serie di circostanze impreviste che lo allontanano dalla sua casa e lo costringono a confrontarsi con nuove realtà, alleati inattesi e avversari estremamente potenti. Mentre una minaccia senza precedenti incombe su Asgard, il Dio del Tuono dovrà intraprendere una corsa contro il tempo per impedire che il destino del suo regno venga compromesso definitivamente.",
         "poster": "assets/poster/017_thor_ragnarok.jpg",
         "content_id": "movie-thor-ragnarok-2017"
     },
@@ -229,7 +229,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 134,
-        "trama": "Alla morte del re del Wakanda, il figlio T'Challa torna nella sua tecnologica e isolata nazione africana per succedere al trono. Ma arriva un potente nemico e T'Challa deve dimostrare di avere la stoffa del re e della Pantera Nera, in un duro conflitto che minaccia il Wakanda e il mondo intero. Deve usare tutto il potere della Pantera Nera per sconfiggere i nemici e salvare il suo popolo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo gli eventi che hanno cambiato il destino della sua famiglia, T'Challa torna in Wakanda per assumere un ruolo fondamentale all'interno della nazione più avanzata del pianeta. Mentre cerca di guidare il proprio popolo e di onorare l'eredità ricevuta, nuove minacce iniziano a emergere sia all'interno che all'esterno dei confini del regno. Quando vecchi segreti e interessi contrapposti mettono in discussione l'equilibrio del Wakanda, T'Challa si trova ad affrontare sfide che coinvolgono non solo il suo futuro, ma anche quello della sua nazione. Per proteggere ciò che ama, dovrà dimostrare di essere all'altezza delle proprie responsabilità.",
         "poster": "assets/poster/018_black_panther.jpg",
         "content_id": "movie-black-panther-2018"
     },
@@ -242,7 +242,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 149,
-        "trama": "La resa dei conti più spettacolare di tutti i tempi. Gli Avengers e i loro alleati supereroi devono tentare l'impossibile per sconfiggere il potente Thanos, prima che l'ondata di distruzione da lui scatenata metta a repentaglio la salvezza dell'universo. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Da anni, eroi provenienti dalla Terra e da angoli lontani della galassia affrontano minacce sempre più grandi, spesso senza conoscere il legame che le unisce. Quando il potente Thanos avvia la propria ricerca delle Gemme dell'Infinito, il pericolo assume una portata senza precedenti e coinvolge direttamente Avengers, Guardiani della Galassia e altri alleati. Mentre il tempo scorre rapidamente e i fronti di battaglia si moltiplicano, i protagonisti sono costretti a prendere decisioni difficili per impedire che un singolo individuo ottenga un potere in grado di alterare il destino dell'universo. La sfida che li attende cambierà ogni cosa.",
         "poster": "assets/poster/019_avengers_infinity_war.jpg",
         "content_id": "movie-avengers-infinity-war-2018"
     },
@@ -255,7 +255,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 118,
-        "trama": "Scott Lang riflette sulle sue vite da supereroe e padre. Mentre cerca un equilibrio tra la sua vita familiare e le responsabilità di Ant-Man, Hope van Dyne e il Dr. Hank Pym lo reclutano per una missione urgente. Scott deve di nuovo indossare la tuta di Ant-Man e combattere al fianco di Wasp per scoprire alcuni segreti del passato. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Mentre cerca di mantenere un equilibrio tra la vita privata e le conseguenze delle proprie scelte recenti, Scott Lang continua a fare i conti con le responsabilità legate al ruolo di Ant-Man. Quando Hope van Dyne e Hank Pym tornano a chiedere il suo aiuto per una missione di fondamentale importanza, Scott si ritrova coinvolto in una nuova avventura che esplora aspetti ancora sconosciuti della tecnologia delle particelle Pym. Tra alleanze, ostacoli inattesi e una minaccia che agisce nell'ombra, Ant-Man e Wasp dovranno collaborare per affrontare una sfida che potrebbe cambiare molte cose per il loro futuro.",
         "poster": "assets/poster/020_ant_man_and_the_wasp.jpg",
         "content_id": "movie-ant-man-and-the-wasp-2018"
     },
@@ -268,7 +268,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 124,
-        "trama": "Captain Marvel segue il percorso di Carol Danvers, colei che diventerà uno degli eroi più potenti dell'universo. Quando una guerra galattica tra due razze aliene raggiunge la Terra, la Danvers si ritrova al centro del vortice insieme a un piccolo gruppo di alleati. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Vers è una potente guerriera impegnata in un conflitto che coinvolge civiltà provenienti da diverse parti della galassia. Sebbene possieda abilità straordinarie, è tormentata da ricordi frammentati che sembrano appartenere a una vita che non riesce a comprendere del tutto. Quando una missione la conduce sulla Terra degli anni Novanta, l'incontro con il giovane agente dello S.H.I.E.L.D. Nick Fury la spinge a mettere in discussione tutto ciò che crede di sapere su sé stessa, sul proprio passato e sulla guerra in cui è coinvolta. Alla ricerca della verità, dovrà affrontare un percorso che potrebbe cambiare per sempre il suo destino.",
         "poster": "assets/poster/021_captain_marvel.jpg",
         "content_id": "movie-captain-marvel-2019"
     },
@@ -281,7 +281,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 181,
-        "trama": "L'epica conclusione della Saga dell'Infinito, fenomeno acclamato dalla critica di tutto il mondo, in una drammatica resa dei conti che vede gli Avengers contro il cattivo più potente dell'universo, Thanos. Dopo che eventi devastanti hanno spazzato via metà della popolazione mondiale e hanno disperso i loro ranghi, gli eroi rimasti lottano per andare avanti, ma dovranno farlo insieme se vorranno ripristinare l'ordine e l'armonia nell'universo e salvare i propri cari. Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "L'epica conclusione della Saga dell'Infinito, fenomeno acclamato dalla critica di tutto il mondo, in una drammatica resa dei conti che vede gli Avengers contro il cattivo più potente dell'universo, Thanos. Dopo che eventi devastanti hanno spazzato via metà della popolazione mondiale e hanno disperso i loro ranghi, gli eroi rimasti lottano per andare avanti, ma dovranno farlo insieme se vorranno ripristinare l'ordine e l'armonia nell'universo e salvare i propri cari. Una possibilità inaspettata riaccende la speranza di poter cambiare il corso degli eventi. Riuniti da un obiettivo comune, Avengers e alleati dovranno prepararsi ad affrontare una sfida che richiederà coraggio, determinazione e sacrificio. Con il futuro in bilico e il tempo che scorre inesorabile, il destino dell'universo potrebbe dipendere dalle scelte che stanno per compiere.",
         "poster": "assets/poster/022_avengers_endgame.jpg",
         "content_id": "movie-avengers-endgame-2019"
     },
@@ -294,7 +294,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 129,
-        "trama": "A seguito degli eventi di Avengers: Endgame, Peter Parker (Tom Holland) ritorna in Spider-Man: Far From Home! Il nostro supereroe si unisce ai suoi amici Ned, MJ e il resto della banda per una vacanza in Europa. Ma il piano di Peter di lasciarsi dietro il supereroismo per qualche settimana crolla presto quando accetta malvolentieri di aiutare Nick Fury (Samuel L. Jackson) a scoprire il mistero di diversi attacchi di creature elementali. Spider-Man e Mysterio (Jake Gyllenhaal) uniscono le forze per combattere il caos scatenato per tutto il continente, ma non è tutto come sembra.",
+        "trama": "Dopo gli eventi che hanno cambiato per sempre il mondo, Peter Parker cerca di lasciarsi alle spalle per qualche tempo le responsabilità da supereroe per dedicarsi a una vacanza scolastica in Europa insieme ai suoi amici. I suoi piani, però, vengono interrotti quando Nick Fury lo coinvolge in una nuova missione legata a misteriosi fenomeni che stanno minacciando diverse città. Con l'aiuto di un potente alleato proveniente da un'altra realtà, Peter si ritrova ad affrontare sfide sempre più complesse mentre cerca di capire quale sia il suo posto in un mondo profondamente cambiato. La sua estate sta per prendere una svolta inaspettata.",
         "poster": "assets/poster/023_spider_man_far_from_home.jpg",
         "content_id": "movie-spider-man-far-from-home-2019"
     },
@@ -307,7 +307,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 134,
-        "trama": "Natasha Romanoff, alias Vedova Nera, si misura con i suoi lati più oscuri mentre si trova ad affrontare una pericolosa cospirazione legata al suo passato. Perseguitata da una forza che non si fermerà davanti a nulla pur di distruggerla, Natasha dovrà fare i conti con le sue esperienze passate nel ruolo di spia e con i rapporti irrisolti che si è lasciata alle spalle molto prima di diventare una Avenger. Scarlett Johansson veste di nuovo i panni di Natasha/Vedova Nera, Florence Pugh interpreta Yelena, David Harbour è Alexei/Guardiano Rosso e Rachel Weisz è Melina. “Black Widow”, il primo film in Fase Quattro del Marvel Cinematic Universe, è diretto da Cate Shortland e prodotto da Kevin Feige. <br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo essersi ritrovata al centro di eventi che hanno diviso gli Avengers, Natasha Romanoff è costretta a operare lontano dagli alleati su cui un tempo poteva contare. Mentre cerca di sfuggire a chi la sta inseguendo, una minaccia legata al suo passato riemerge improvvisamente, costringendola a confrontarsi con capitoli della propria vita che aveva cercato di lasciarsi alle spalle. Tra vecchi legami, segreti irrisolti e avversari determinati, Natasha intraprende un viaggio che la porterà a fare i conti con le conseguenze delle proprie scelte. Per affrontare ciò che l'attende dovrà riscoprire parti della sua storia mai davvero dimenticate.",
         "poster": "assets/poster/024_black_widow.jpg",
         "content_id": "movie-black-widow-2021"
     },
@@ -320,7 +320,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 132,
-        "trama": "\"Shang-Chi e la Leggenda dei Dieci Anelli\" dei Marvel Studios presenta Simu Liu nei panni di Shang-Chi il quale deve affrontare un passato che pensava di essersi lasciato alle spalle e confrontarsi con suo padre, capo della pericolosa organizzazione Dieci Anelli. Altri interpreti: Awkwafina, nei panni dell’amica di Shang-Chi, Katy; Meng’er Zhang, Fala Chen e Florian Munteanu, con Michelle Yeoh nel ruolo di Ying Nan e Tony Leung nel ruolo di Xu Wenwu.<br/>\"Shang-Chi e la Leggenda dei Dieci Anelli\" è diretto da Destin Daniel Cretton e prodotto da Kevin Feige e Jonathan Schwartz, con Louis D’Esposito, Victoria Alonso e Charles Newirth come produttori esecutivi. Sceneggiatura di Dave Callaham & Destin DanielCretton & Andrew Lanham. Soggetto per lo schermo di Dave Callaham & Destin Daniel Cretton.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Shang-Chi vive una vita apparentemente normale a San Francisco, cercando di lasciarsi alle spalle un passato che ha scelto di non affrontare. Quando un incontro improvviso lo costringe a confrontarsi con persone e segreti legati alla sua infanzia, il giovane si ritrova coinvolto in eventi che credeva ormai lontani. Mentre antiche organizzazioni, legami familiari e poteri straordinari tornano a influenzare il suo destino, Shang-Chi è costretto a intraprendere un viaggio che lo porterà a scoprire verità nascoste sulle proprie origini. Per affrontare ciò che lo attende dovrà accettare una parte di sé che ha sempre cercato di dimenticare.",
         "poster": "assets/poster/025_shang_chi.jpg",
         "content_id": "movie-shang-chi-and-the-legend-of-the-ten-rings-2021"
     },
@@ -333,7 +333,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 157,
-        "trama": "\"Eternals\" dei Marvel Studios segna l'ingresso di un nuovo ed entusiasmante team di supereroi nell'universo cinematografico Marvel. L’epica storia si snoda nel corso di migliaia di anni e segue un gruppo di eroi immortali provenienti dai confini dell'universo che hanno protetto l'umanità fin dall'alba dei tempi. Gli Eterni sono costretti a uscire dall'ombra per difendere ancora una volta gli abitanti della Terra dopo il misterioso ritorno dei Devianti, i più antichi nemici degli umani. <br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Da migliaia di anni, gli Eterni vivono sulla Terra in segreto, osservando l'evoluzione dell'umanità e intervenendo solo quando necessario per proteggerla da una minaccia conosciuta come Devianti. Dopo secoli di separazione e una lunga pace apparente, eventi inattesi convincono il gruppo a riunirsi nuovamente per affrontare un pericolo che sembra legato sia al loro passato sia al destino del pianeta. Mentre antichi legami vengono messi alla prova e nuove domande emergono sulle loro origini e sulla loro missione, gli Eterni dovranno decidere quale ruolo assumere in un mondo profondamente cambiato. Una nuova sfida sta per ridefinire tutto ciò che conoscono.",
         "poster": "assets/poster/026_eternals.jpg",
         "content_id": "movie-eternals-2021"
     },
@@ -346,7 +346,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 148,
-        "trama": "Per la prima volta nella storia cinematografica, viene rivelata l'identità dell'Uomo Ragno, portando le sue responsabilità di Super Eroe in conflitto con la sua vita normale e mettendo a rischio le persone a cui tiene di più. Quando chiede l'aiuto del Dottor Strange per ripristinare il suo segreto, l'incantesimo squarcia un buco nel loro mondo, liberando i cattivi più potenti che l'Uomo Ragno abbia mai dovuto combattere in qualsiasi universo. Ora Peter dovrà superare la sua più grande sfida, che non solo altererà per sempre il suo futuro, ma anche il futuro del Multiverso.",
+        "trama": "Dopo che la sua identità viene resa pubblica, Peter Parker si ritrova improvvisamente al centro dell'attenzione mediatica e costretto a gestire conseguenze che coinvolgono non solo la sua vita, ma anche quella delle persone a lui più vicine. Nel tentativo di trovare una soluzione, si rivolge a Doctor Strange, sperando di poter ristabilire una situazione ormai fuori controllo. Tuttavia, un evento inaspettato altera un equilibrio fragile e apre la strada a nuove minacce che superano tutto ciò che Peter ha affrontato fino a quel momento. Per proteggere chi ama, dovrà affrontare una sfida che metterà alla prova il suo coraggio e il suo senso di responsabilità.",
         "poster": "assets/poster/027_spider_man_no_way_home.jpg",
         "content_id": "movie-spider-man-no-way-home-2021"
     },
@@ -359,7 +359,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 126,
-        "trama": "Nel film dei Marvel Studios “Doctor Strange nel Multiverso della Follia”, il MCU apre le porte del Multiverso, spingendo lontano i suoi confini. Avventurati nell'ignoto con il Dottor Strange che, con l'aiuto di vecchi e nuovi alleati mistici, attraverserà realtà alternative incredibili e pericolose, affrontando un misterioso nuovo avversario.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo aver affrontato eventi che hanno messo in discussione la realtà stessa, Stephen Strange continua a proteggere il mondo dalle minacce legate alle arti mistiche. Quando una giovane ragazza dotata di un potere straordinario entra improvvisamente nella sua vita, Strange si ritrova coinvolto in una nuova avventura che attraversa realtà sconosciute e pericoli provenienti da dimensioni diverse. Mentre i confini del Multiverso diventano sempre più instabili, il potente stregone dovrà affrontare sfide che metteranno alla prova le sue convinzioni, le sue capacità e il suo ruolo come difensore di un equilibrio sempre più fragile.",
         "poster": "assets/poster/028_doctor_strange_multiverse_of_madness.jpg",
         "content_id": "movie-doctor-strange-in-the-multiverse-of-madness-2022"
     },
@@ -372,7 +372,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 119,
-        "trama": "\"Thor: Love and Thunder\", prodotto dai Marvel Studios, presenta il Dio del Tuono in un viaggio alla scoperta di sé stesso. Ma i suoi sforzi vengono ostacolati da un assassino galattico noto come Gorr il Macellatore di Dei, che persegue l'estinzione degli Dei. Per combattere la minaccia, Thor ottiene l'aiuto di Re Valchiria, di Korg e della sua ex fidanzata Jane Foster che, con grande sorpresa di Thor, impugna inspiegabilmente il suo martello magico, Mjolnir, come il Possente Thor. Insieme, intraprendono una tormentata avventura cosmica per risalire al mistero della vendetta del Macellatore di Dei e fermarlo prima che sia troppo tardi. Alcune scene con luci lampeggianti o motivi grafici potrebbero danneggiare gli spettatori fotosensibili.",
+        "trama": "Dopo aver attraversato battaglie che hanno cambiato il destino dell'universo, Thor cerca di ritrovare un equilibrio nella propria vita e di comprendere quale direzione seguire. Il suo percorso viene però interrotto dall'emergere di una nuova e temibile minaccia che prende di mira gli dèi di diversi mondi. Quando il pericolo si avvicina sempre di più, Thor è costretto a tornare in azione e a intraprendere un viaggio che lo porterà ad affrontare sfide inaspettate insieme a vecchi e nuovi alleati. Tra responsabilità, emozioni e pericoli sempre più grandi, il Dio del Tuono dovrà prepararsi a una prova che metterà in discussione molte delle sue certezze.",
         "poster": "assets/poster/029_thor_love_and_thunder.jpg",
         "content_id": "movie-thor-love-and-thunder-2022"
     },
@@ -385,7 +385,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 161,
-        "trama": "Nel film di Marvel Studios “Black Panther: Wakanda Forever” la regina Ramonda (Angela Bassett), Shuri (Letitia Wright), M’Baku (Winston Duke), Okoye (Danai Gurira) e le guardie Dora Milaje (tra cui Florence Kasumba) combattono per proteggere la loro nazione dalle ingerenze delle potenze mondiali dopo la morte del re T’Challa. Mentre gli abitanti del Wakanda lottano per passare alla fase successiva, gli eroi devono fare fronte comune con la War Dog Nakia (Lupita Nyong’o) ed Everett Ross (Martin Freeman) per dare un nuovo assetto al regno. Oltre all'esordio di Tenoch Huerta nel ruolo di Namor, re di una nazione sottomarina segreta, il film vede la partecipazione di Dominique Thorne, Michaela Coel, Mabel Cadena e Alex Livanalli.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo un periodo di profondi cambiamenti, il Wakanda si trova ad affrontare nuove sfide mentre cerca di proteggere la propria identità, le proprie risorse e il proprio ruolo nel mondo. Le pressioni internazionali aumentano e l'equilibrio del regno viene messo alla prova dall'emergere di una potente civiltà nascosta che custodisce segreti e interessi destinati a entrare in conflitto con quelli della nazione africana. Mentre leader, guerrieri e alleati cercano una strada per affrontare la situazione, il futuro del Wakanda appare sempre più incerto. Per superare questa crisi sarà necessario trovare la forza di guardare avanti senza dimenticare ciò che lo ha reso unico.",
         "poster": "assets/poster/030_black_panther_wakanda_forever.jpg",
         "content_id": "movie-black-panther-wakanda-forever-2022"
     },
@@ -398,7 +398,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 124,
-        "trama": "I partner supereroi Scott Lang e Hope Van Dyne tornano nei panni di Ant-Man e The Wasp. Con i genitori di Hope, Hank Pym e Janet Van Dyne e la figlia di Scott, Cassie Lang, la famiglia esplora il Regno di Quantum, interagendo con strane nuove creature e intraprendendo un'avventura oltre i limiti di ciò che ritengono possibile. Diretto da Peyton Reed, sceneggiato da Jeff Loveness e prodotto da Kevin Feige e Stephen Broussard, \"Ant-Man and The Wasp: Quantumania\" è interpretato anche da Jonathan Majors nel ruolo di Kang.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo aver contribuito a salvare il mondo insieme agli Avengers, Scott Lang cerca di godersi una vita più tranquilla accanto alla propria famiglia. Tuttavia, una nuova scoperta legata alle ricerche sul Regno Quantico porta lui, Hope van Dyne e i loro cari a confrontarsi con fenomeni che sfuggono alla comprensione della scienza convenzionale. Quando un esperimento prende una piega inaspettata, il gruppo viene trascinato in un luogo misterioso popolato da nuove civiltà, pericoli sconosciuti e segreti nascosti da tempo. Per trovare una via di ritorno, dovranno affrontare una sfida che potrebbe avere conseguenze ben oltre il loro mondo.",
         "poster": "assets/poster/031_ant_man_quantumania.jpg",
         "content_id": "movie-ant-man-and-the-wasp-quantumania-2023"
     },
@@ -411,7 +411,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 150,
-        "trama": "In \"Guardiani della Galassia: Volume 3\" dei Marvel Studios, i nostri amati disadattati sembrano un po' diversi. Dopo aver acquisito Ovunque dal Collezionista, troviamo i Guardiani intenti a riparare gli enormi danni provocati da Thanos, determinati a fare di Ovunque un rifugio sicuro, non solo per sé, ma per tutti i profughi sfollati dal severo universo. Ma poco dopo, le loro vite sono sconvolte dagli echi del passato turbolento di Rocket. Peter Quill, che si sta ancora riprendendo dalla perdita di Gamora, deve riunire la sua squadra intorno a sé in una pericolosa missione pre salvare la vita di Rocket. Una missione che, senon compiuta con successo, potrebbe portare alla fine dei Guardiani come li conosciamo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "I Guardiani della Galassia si sono stabiliti a Knowhere e cercano di costruire una nuova normalità dopo le difficoltà affrontate negli anni precedenti. Quando un evento improvviso mette in pericolo uno dei membri della squadra, Peter Quill e i suoi compagni sono costretti a intraprendere una missione urgente che li porterà a confrontarsi con segreti nascosti nel passato di Rocket. Mentre il gruppo attraversa mondi sconosciuti e affronta avversari sempre più pericolosi, emergono verità che potrebbero cambiare per sempre il loro futuro. Per riuscire nella loro impresa, i Guardiani dovranno contare ancora una volta sulla forza del legame che li unisce.",
         "poster": "assets/poster/032_guardians_of_the_galaxy_vol_3.jpg",
         "content_id": "movie-guardians-of-the-galaxy-vol-3-2023"
     },
@@ -424,7 +424,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 105,
-        "trama": "Carol Danvers (Captain Marvel) si reimpossessa della propria identità sottratta dai tirannici Kree e si vendica dell'Intelligenza Suprema. Ne nascono, però, conseguenze inaspettate: Carol si ritrova sulle sue spalle il peso di un universo destabilizzato. Quando viene incaricata di entrare in un buco nero anomalo collegato a un rivoluzionario Kree, i suoi poteri si intrecciano con quelli di una fan accanita di Jersey City, Kamala Khan, conosciuta come Ms. Marvel, e con una lontana nipote, ora astronauta della S.A.B.E.R., Monica Rambeau. Questo trio inedito, “The Marvels\", si allea e per salvare l’universo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Carol Danvers continua a proteggere l'universo affrontando le conseguenze di decisioni prese durante le sue missioni tra le stelle. Quando una nuova minaccia inizia a destabilizzare l'equilibrio di diversi mondi, un fenomeno inatteso collega i suoi poteri a quelli di Kamala Khan e Monica Rambeau. Costrette a collaborare nonostante le loro esperienze molto diverse, le tre eroine scoprono che ogni utilizzo delle loro abilità le coinvolge in modi imprevedibili. Mentre il pericolo continua a crescere e nuove sfide emergono su scala cosmica, dovranno imparare a lavorare come una squadra per affrontare una situazione che potrebbe avere conseguenze ben oltre la Terra.",
         "poster": "assets/poster/033_the_marvels.jpg",
         "content_id": "movie-the-marvels-2023"
     },
@@ -437,7 +437,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 127,
-        "trama": "In \"Deadpool & Wolverine\" dei Marvel Studios, Wade Wilson si è lasciato alle spalle il suo passato “moralmente discutibile” da Deadpool, finché, coinvolto in una lotta per la sopravvivenza del suo mondo, è costretto a indossare di nuovo la tuta e a convincere un riluttante Wolverine ad aiutarlo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Wade Wilson ha lasciato alle spalle le avventure da mercenario mascherato e cerca di costruirsi una vita più tranquilla lontano dall'azione. Quando un evento inatteso lo mette in contatto con forze che operano su scala ben più grande di quanto abbia mai affrontato, si ritrova trascinato in una missione che potrebbe avere conseguenze su più realtà. Per portarla a termine, Wade è costretto a collaborare con Wolverine, un individuo tanto abile quanto difficile da gestire. Tra pericoli imprevedibili, scontri spettacolari e continui contrasti caratteriali, i due dovranno trovare un modo per lavorare insieme davanti a una minaccia che non può essere ignorata.",
         "poster": "assets/poster/034_deadpool_wolverine.jpg",
         "content_id": "movie-deadpool-wolverine-2024"
     },
@@ -450,7 +450,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 118,
-        "trama": "Dopo aver incontrato il neoeletto Presidente degli Stati Uniti Thaddeus Ross, Sam Wilson si trova coinvolto in un caso internazionale. Deve scoprire chi c'è dietro un efferato complotto, prima che una forza superiore semini il caos nel mondo.<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Dopo aver raccolto l'eredità di Captain America, Sam Wilson continua a operare come simbolo di speranza e difensore della stabilità globale in un mondo sempre più complesso. Quando un incontro con il nuovo presidente degli Stati Uniti lo trascina al centro di una crisi internazionale, Sam si ritrova coinvolto in una rete di eventi che minaccia di alterare delicati equilibri politici e di sicurezza. Mentre emergono forze che agiscono nell'ombra e crescono le tensioni tra diverse fazioni, il nuovo Captain America dovrà fare affidamento sulle proprie capacità e sui propri valori per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
         "poster": "assets/poster/035_captain_america_brave_new_world.jpg",
         "content_id": "movie-captain-america-brave-new-world-2025"
     },
@@ -463,7 +463,7 @@
         "saga": "Saga del Multiverso",
         "tipo": "Film",
         "durata": 126,
-        "trama": "Marvel Studios mette insieme un'insolita squadra di antieroi con Yelena Belova, Bucky Barnes, Red Guardian, Spettro, Taskmaster e John Walker. Dopo essere finiti in una trappola mortale tesa da Valentina Allegra de Fontaine, questi emarginati disillusi devono intraprendere una missione pericolosa. Quando saranno costretti a confrontarsi con gli angoli più oscuri del loro passato, questo gruppo anomalo si sgretolerà oppure si riscatterà e si compatterà prima che sia troppo tardi?<br/><br/>Alcune sequenze di immagini ed effetti di luce lampeggiante potrebbero avere conseguenze sugli spettatori fotosensibili.",
+        "trama": "Quando una serie di circostanze li porta a trovarsi coinvolti nella stessa pericolosa missione, un gruppo di individui provenienti da percorsi molto diversi è costretto a collaborare nonostante diffidenze, rivalità e motivazioni contrastanti. Lontani dall'immagine tradizionale degli eroi, questi operativi devono affrontare una situazione che li pone davanti a minacce imprevedibili e decisioni difficili. Mentre il passato di ciascuno torna a influenzare il presente e gli equilibri del gruppo vengono continuamente messi alla prova, la squadra dovrà trovare un modo per lavorare insieme. Ciò che li attende potrebbe cambiare il loro destino e quello di molte altre persone.",
         "poster": "assets/poster/036_thunderbolts.jpg",
         "content_id": "movie-thunderbolts-2025"
     }

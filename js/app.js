@@ -454,7 +454,9 @@ async function caricaCatalogo() {
         if (!catalogoCache) {
 
             const risposta =
-                await fetch("data/catalogo.json");
+                await fetch("data/catalogo.json", {
+                    cache: "no-store"
+                });
 
             if (!risposta.ok) {
                 throw new Error(
