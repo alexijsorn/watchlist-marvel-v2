@@ -7,7 +7,7 @@
 
     <title>Watchlist Marvel V2</title>
 
-    <link rel="stylesheet" href="css/style.css?v=20261214-14">
+    <link rel="stylesheet" href="css/style.css?v=20261215-2">
 </head>
 
 <body>
@@ -139,7 +139,20 @@
             <div class="hero-logo">
 
                 <span class="titolo-watchlist">WATCHLIST</span>
-                <span class="titolo-marvel">MARVEL</span>
+                <div class="titolo-marvel-wrap">
+                    <span class="titolo-marvel">MARVEL</span>
+                    <button
+                        id="watchlist-info-btn"
+                        class="watchlist-info-btn"
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-controls="watchlist-info-dialog"
+                        aria-label="Come è ordinata questa Watchlist?"
+                        title="Come è ordinata questa Watchlist?"
+                    >
+                        i
+                    </button>
+                </div>
 
                 <p class="titolo-mcu">
                     MARVEL CINEMATIC UNIVERSE
@@ -383,6 +396,73 @@
         </dialog>
 
 <!-- ==================================================================
+   4bis. DIALOG INFORMAZIONI ORDINAMENTO
+   ================================================================== -->
+
+        <dialog
+            id="watchlist-info-dialog"
+            class="account-dialog watchlist-info-dialog"
+            aria-labelledby="watchlist-info-dialog-title"
+            aria-describedby="watchlist-info-dialog-description"
+        >
+
+            <h2 id="watchlist-info-dialog-title">
+                Come è ordinata questa Watchlist?
+            </h2>
+
+            <div
+                id="watchlist-info-dialog-description"
+                class="watchlist-info-text"
+            >
+                <p>
+                    L'ordine della Watchlist segue la timeline
+                    cronologica ufficiale del Marvel Cinematic Universe
+                    utilizzata da Marvel e Disney+, adattata
+                    esclusivamente per includere Film MCU e Serie TV MCU.
+                </p>
+
+                <p>
+                    Questo significa che i contenuti non sono ordinati
+                    in base alla data di uscita cinematografica o
+                    televisiva, ma secondo la sequenza degli eventi
+                    all'interno della storia del Marvel Cinematic
+                    Universe.
+                </p>
+
+                <p>
+                    Film e Serie TV condividono quindi un'unica timeline
+                    e vengono mostrati nell'ordine cronologico ufficiale
+                    stabilito da Marvel.
+                </p>
+
+                <p>
+                    Ogni stagione delle Serie TV viene trattata come un
+                    contenuto indipendente per garantire la corretta
+                    collocazione degli eventi all'interno della timeline.
+                </p>
+
+                <p>
+                    La Watchlist viene aggiornata seguendo esclusivamente
+                    le indicazioni ufficiali della timeline MCU pubblicata
+                    da Marvel e Disney+.
+                </p>
+            </div>
+
+            <div class="account-dialog-actions">
+
+                <button
+                    id="close-watchlist-info-btn"
+                    type="button"
+                    class="btn-dialog-secondary"
+                >
+                    Chiudi
+                </button>
+
+            </div>
+
+        </dialog>
+
+<!-- ==================================================================
    5. STATISTICHE
    ================================================================== -->
 
@@ -595,6 +675,7 @@
                 <option>Fase 3</option>
                 <option>Fase 4</option>
                 <option>Fase 5</option>
+                <option>Non specificata</option>
             </select>
 
             <div class="filtro-menu" data-filtro-menu="filtro-fase">
@@ -664,6 +745,14 @@
                     >
                         Fase 5
                     </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Non specificata"
+                        aria-selected="false"
+                    >
+                        Non specificata
+                    </button>
                 </div>
 
             </div>
@@ -676,6 +765,7 @@
                 <option>Tutte le saghe</option>
                 <option>Saga dell'Infinito</option>
                 <option>Saga del Multiverso</option>
+                <option>Non specificata</option>
             </select>
 
             <div class="filtro-menu" data-filtro-menu="filtro-saga">
@@ -720,6 +810,14 @@
                         aria-selected="false"
                     >
                         Saga del Multiverso
+                    </button>
+                    <button
+                        type="button"
+                        role="option"
+                        data-value="Non specificata"
+                        aria-selected="false"
+                    >
+                        Non specificata
                     </button>
                 </div>
 
@@ -774,8 +872,8 @@
         integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"
         crossorigin="anonymous"
     ></script>
-    <script src="js/supabase-config.js?v=20261214-14"></script>
-    <script src="js/app.js?v=20261214-14"></script>
+    <script src="js/supabase-config.js?v=20261215-2"></script>
+    <script src="js/app.js?v=20261215-3"></script>
 
 </body>
 

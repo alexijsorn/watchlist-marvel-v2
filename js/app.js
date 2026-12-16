@@ -364,6 +364,66 @@ function abilitaChiusuraConEscape(dialogo) {
     );
 }
 
+
+/* ==================================================================
+   3bis. LETTURA CAMPI FILM / SERIE TV
+   I 36 film esistenti restano invariati (campi: titolo, titolo_originale,
+   anno, fase, durata, trama, tipo:"Film"). Le serie TV usano il nuovo
+   standard (title, originalTitle, year, phase, duration, overview,
+   type:"series"). Queste funzioni leggono il campo corretto a seconda
+   del tipo, senza duplicare la logica nei punti di uso.
+   ================================================================== */
+
+/* Indica se il record è una stagione di serie TV. */
+function eSerieTV(record) {
+    return record && record.type === "series";
+}
+
+/* Titolo visualizzato (film: titolo; serie: Titolo - Stagione N). */
+function leggiTitoloVisualizzato(record) {
+    if (eSerieTV(record)) {
+        return `${record.title} - Stagione ${record.season}`;
+    }
+    return record.titolo;
+}
+
+/* Titolo principale per filtri/ricerca/card. */
+function leggiTitolo(record) {
+    return eSerieTV(record) ? record.title : record.titolo;
+}
+
+/* Titolo originale (serie: "Titolo originale - Season N"). */
+function leggiTitoloOriginale(record) {
+    return eSerieTV(record)
+        ? `${record.originalTitle} - Season ${record.season}`
+        : record.titolo_originale;
+}
+
+/* Anno. */
+function leggiAnno(record) {
+    return eSerieTV(record) ? record.year : record.anno;
+}
+
+/* Fase. */
+function leggiFase(record) {
+    return eSerieTV(record) ? record.phase : record.fase;
+}
+
+/* Durata in minuti (film: durata singola; serie: durata totale stagione). */
+function leggiDurataMinuti(record) {
+    return eSerieTV(record) ? record.duration : record.durata;
+}
+
+/* Trama / overview. */
+function leggiTrama(record) {
+    return eSerieTV(record) ? record.overview : record.trama;
+}
+
+/* Tipo: "Serie TV" per dati type series, altrimenti tipo film. */
+function leggiTipo(record) {
+    return eSerieTV(record) ? "Serie TV" : record.tipo;
+}
+
 /* ==================================================================
    4. STATISTICHE
    ================================================================== */
@@ -420,7 +480,7 @@ function aggiornaStatistiche(
             )
             .reduce(
                 (totale, film) =>
-                    totale + film.durata,
+                    totale + leggiDurataMinuti(film),
                 0
             );
 
@@ -516,19 +576,31 @@ async function caricaCatalogo() {
                 new Set();
 
             for (const film of catalogoCaricato) {
+                const tipoRecord = film.type || film.tipo;
+                const eSerie = tipoRecord === "series";
                 if (
                     !film ||
                     !Number.isSafeInteger(film.id) ||
                     typeof film.content_id !== "string" ||
                     !film.content_id.trim() ||
-                    typeof film.titolo !== "string" ||
-                    typeof film.titolo_originale !== "string" ||
-                    !Number.isSafeInteger(film.anno) ||
-                    !Number.isSafeInteger(film.fase) ||
-                    !Number.isFinite(film.durata) ||
+                    typeof leggiTitolo(film) !== "string" ||
+                    typeof leggiTitoloOriginale(film) !== "string" ||
+                    !Number.isSafeInteger(leggiAnno(film)) ||
+                    !Number.isSafeInteger(leggiFase(film)) ||
+                    !Number.isFinite(leggiDurataMinuti(film)) ||
                     typeof film.saga !== "string" ||
-                    typeof film.trama !== "string" ||
-                    typeof film.tipo !== "string"
+                    typeof leggiTrama(film) !== "string" ||
+                    typeof tipoRecord !== "string" ||
+                    (eSerie && (
+                        !Number.isSafeInteger(film.season) ||
+                        !Number.isSafeInteger(film.episodeCount) ||
+                        !Array.isArray(film.episodes) ||
+                        film.episodes.some(
+                            ep => !Number.isSafeInteger(ep.number) ||
+                                typeof ep.title !== "string" ||
+                                !Number.isFinite(ep.duration)
+                        )
+                    ))
                 ) {
                     throw new TypeError(
                         "Un record del catalogo non contiene i campi obbligatori."
@@ -677,19 +749,30 @@ async function caricaCatalogo() {
                 return;
             }
 
+            const sagaEtichetta =
+                film.saga === "Non specificata ufficialmente"
+                    ? "Non specificata"
+                    : film.saga;
+
             if (
                 sagaSelezionata !==
                 "Tutte le saghe" &&
-                film.saga !==
+                sagaEtichetta !==
                 sagaSelezionata
             ) {
                 return;
             }
 
+            const faseEtichetta =
+                leggiFase(film) === 0 ||
+                film.saga === "Non specificata ufficialmente"
+                    ? "Non specificata"
+                    : `Fase ${leggiFase(film)}`;
+
             if (
                 faseSelezionata !==
                 "Tutte le fasi" &&
-                `Fase ${film.fase}` !==
+                faseEtichetta !==
                 faseSelezionata
             ) {
                 return;
@@ -698,7 +781,7 @@ async function caricaCatalogo() {
             if (
                 tipoSelezionato !==
                 "Tutti" &&
-                film.tipo !==
+                leggiTipo(film) !==
                 tipoSelezionato
             ) {
                 return;
@@ -706,10 +789,10 @@ async function caricaCatalogo() {
 
             if (
                 testoRicerca &&
-                !film.titolo
+                !leggiTitolo(film)
                     .toLowerCase()
                     .includes(testoRicerca) &&
-                !film.titolo_originale
+                !leggiTitoloOriginale(film)
                     .toLowerCase()
                     .includes(testoRicerca)
             ) {
@@ -726,7 +809,7 @@ async function caricaCatalogo() {
             );
             card.setAttribute(
                 "aria-label",
-                `${film.titolo}. Premi Invio o Spazio per aprire i dettagli.`
+                `${leggiTitoloVisualizzato(film)}. Premi Invio o Spazio per aprire i dettagli.`
             );
 
             const rigaVisibile = Math.floor(
@@ -755,14 +838,14 @@ async function caricaCatalogo() {
 
             poster.src = film.poster;
             poster.alt =
-                `Locandina di ${film.titolo}`;
+                `Locandina di ${leggiTitolo(film)}`;
             poster.width = 150;
 
             const titoloCard =
                 creaElementoTestuale(
                     "h3",
                     "",
-                    film.titolo
+                    leggiTitoloVisualizzato(film)
                 );
 
             /* Anno e durata in un unico paragrafo: sempre
@@ -771,7 +854,9 @@ async function caricaCatalogo() {
                 creaElementoTestuale(
                     "p",
                     "",
-                    `${film.anno} • ${film.durata} min`
+                    eSerieTV(film)
+                        ? `${leggiAnno(film)} • ${film.episodeCount} episodi`
+                        : `${leggiAnno(film)} • ${leggiDurataMinuti(film)} min`
                 );
 
             const bottone =
@@ -986,7 +1071,7 @@ async function caricaCatalogo() {
                         document.createElement("img");
                     posterDettaglio.src = film.poster;
                     posterDettaglio.alt =
-                        `Locandina di ${film.titolo}`;
+                        `Locandina di ${leggiTitolo(film)}`;
                     posterDettaglio.width = 320;
 
                     const contenuto =
@@ -998,7 +1083,7 @@ async function caricaCatalogo() {
                         creaElementoTestuale(
                             "h2",
                             "",
-                            film.titolo
+                            leggiTitoloVisualizzato(film)
                         );
                     titoloDettaglio.id =
                         "titolo-dettaglio-film";
@@ -1018,7 +1103,7 @@ async function caricaCatalogo() {
                         creaElementoTestuale(
                             "span",
                             "valore-originale",
-                            film.titolo_originale
+                            leggiTitoloOriginale(film)
                         )
                     );
 
@@ -1028,10 +1113,15 @@ async function caricaCatalogo() {
                         "film-badge-container film-badge-dettaglio";
 
                     [
-                        film.anno,
-                        `${film.durata} min`,
-                        `Fase ${film.fase}`,
-                        film.saga
+                        leggiAnno(film),
+                        `${leggiDurataMinuti(film)} min`,
+                        leggiFase(film) === 0 ||
+                        film.saga === "Non specificata ufficialmente"
+                            ? "Fase non specificata"
+                            : `Fase ${leggiFase(film)}`,
+                        film.saga === "Non specificata ufficialmente"
+                            ? "Saga non specificata"
+                            : film.saga
                     ].forEach(valore =>
                         badges.appendChild(
                             creaElementoTestuale(
@@ -1053,7 +1143,7 @@ async function caricaCatalogo() {
                         creaElementoTestuale(
                             "p",
                             "",
-                            film.trama
+                            leggiTrama(film)
                         );
 
                     contenuto.appendChild(titoloDettaglio);
@@ -1061,6 +1151,56 @@ async function caricaCatalogo() {
                     contenuto.appendChild(badges);
                     contenuto.appendChild(titoloTrama);
                     contenuto.appendChild(trama);
+
+                    if (eSerieTV(film)) {
+                        const titoloEpisodi =
+                            creaElementoTestuale(
+                                "h3",
+                                "titolo-episodi",
+                                "Episodi"
+                            );
+                        const listaEpisodi =
+                            document.createElement("ol");
+                        listaEpisodi.className = "lista-episodi";
+                        film.episodes.forEach(ep => {
+                            const item =
+                                document.createElement("li");
+                            item.className = "episodio";
+                            item.appendChild(
+                                creaElementoTestuale(
+                                    "span",
+                                    "numero-episodio",
+                                    `${ep.number}.`
+                                )
+                            );
+                            item.appendChild(
+                                document.createTextNode(" ")
+                            );
+                            item.appendChild(
+                                creaElementoTestuale(
+                                    "span",
+                                    "titolo-episodio",
+                                    ep.title
+                                )
+                            );
+                            item.appendChild(
+                                document.createTextNode(" (")
+                            );
+                            item.appendChild(
+                                creaElementoTestuale(
+                                    "span",
+                                    "durata-episodio",
+                                    `${ep.duration} min`
+                                )
+                            );
+                            item.appendChild(
+                                document.createTextNode(")")
+                            );
+                            listaEpisodi.appendChild(item);
+                        });
+                        contenuto.appendChild(titoloEpisodi);
+                        contenuto.appendChild(listaEpisodi);
+                    }
 
                     layout.appendChild(posterDettaglio);
                     layout.appendChild(contenuto);
@@ -2357,6 +2497,31 @@ document
         }
     );
 
+/* Pulsante informativo accanto a MARVEL: apre solo la
+   dialog sull'ordinamento cronologico. Nessun effetto su
+   filtri, statistiche o catalogo. */
+document
+    .getElementById("watchlist-info-btn")
+    .addEventListener(
+        "click",
+        () => {
+            document
+                .getElementById("watchlist-info-dialog")
+                .showModal();
+        }
+    );
+
+document
+    .getElementById("close-watchlist-info-btn")
+    .addEventListener(
+        "click",
+        () => {
+            document
+                .getElementById("watchlist-info-dialog")
+                .close();
+        }
+    );
+
 document
     .getElementById(
         "change-display-name-btn"
@@ -2401,6 +2566,9 @@ abilitaChiusuraConEscape(
 );
 abilitaChiusuraConEscape(
     document.getElementById("account-info-dialog")
+);
+abilitaChiusuraConEscape(
+    document.getElementById("watchlist-info-dialog")
 );
 
 document

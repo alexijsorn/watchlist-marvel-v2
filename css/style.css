@@ -151,6 +151,86 @@ header::after {
     margin-bottom: -8px;
 }
 
+/* Contenitore di MARVEL + pulsante informazioni: il wrap si
+   restringe alla sola larghezza del titolo e resta centrato
+   in .hero-logo; il pulsante e' in position: absolute a
+   destra del testo, fuori dal flusso, cosi' MARVEL non si
+   sposta di un pixel dal centro per farci spazio. */
+.titolo-marvel-wrap {
+
+    position: relative;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin: 0 auto;
+}
+
+.watchlist-info-btn {
+
+    position: absolute;
+
+    /* Coincidenza bordo alto cerchio = sommita' lettere MARVEL:
+       con line-height: 1 la scatola del titolo e' alta quanto
+       il font-size, ma la sommita' delle maiuscole cade sotto
+       il bordo alto di ~13% del font-size (leading superiore
+       del font). Sopra i 900px il font-size e' 6.86vw, quindi
+       0.13 * 6.86vw ~= 0.9vw; il clamp tiene l'offset sensato
+       anche alle larghezze estreme. */
+    top: clamp(2px, 1.1vw, 16px);
+
+    left: calc(100% + 12px);
+
+    z-index: 5;
+
+    width: 30px;
+
+    height: 30px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.35);
+
+    background: rgba(255,255,255,0.08);
+
+    color: rgba(255,255,255,0.85);
+
+    font: italic 700 0.9rem/1 Georgia, "Times New Roman", serif;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.watchlist-info-btn:hover {
+
+    background: rgba(230,36,41,0.22);
+
+    border-color: rgba(255,255,255,0.55);
+
+    color: #ffffff;
+
+    transform: none;
+}
+
+.watchlist-info-btn:focus-visible {
+
+    outline: 2px solid #ffffff;
+
+    outline-offset: 3px;
+}
+
 .titolo-marvel {
 
     font-size: 6rem;
@@ -229,13 +309,64 @@ header p {
 
     margin-top: 6px;
 
-    margin-bottom: 28px;
+    margin-bottom: 10px;
 
     align-items: center;
 }
 
 .titolo-trama {
-    margin-top: 50px;
+    margin-top: 18px;
+}
+
+/* Sezione episodi (solo modale serie TV) */
+/* Solo modale serie TV: episodi affiancati, max 3 per riga.
+   Con stagioni lunghe la colonna destra non viene allungata
+   inutilmente da una lista tutta verticale. */
+.titolo-episodi {
+    margin-top: 28px;
+}
+
+.lista-episodi {
+    list-style: none;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px 16px;
+
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.lista-episodi .episodio {
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.95rem;
+}
+
+.numero-episodio {
+    color: rgba(255,255,255,0.55);
+    font-weight: 600;
+}
+
+.titolo-episodio {
+    color: rgba(255,255,255,0.92);
+}
+
+.durata-episodio {
+    color: rgba(255,255,255,0.55);
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .lista-episodi {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+    }
 }
 
 /* ==================================================================
@@ -1348,7 +1479,7 @@ box-shadow:
 
     margin-top: 30px;
 
-    margin-bottom: 35px;
+    margin-bottom: 14px;
 }
 
 .film-badge {
@@ -1650,10 +1781,35 @@ box-shadow:
 .contenuto-dettaglio {
     min-width: 0;
     flex: 1 1 auto;
+
+    /* Dentro la colonna destra della modale: deve occupare tutta
+       l'altezza del contenitore (align-self: stretch) altrimenti
+       i margini auto di centratura qui sotto non hanno spazio libero
+       e il blocco resta attaccato in alto. Il poster resta centrato
+       grazie al suo align-self: center. Se il contenuto supera
+       l'altezza, lo scroll resta interno a questa colonna. */
+    align-self: stretch;
+    overflow-y: auto;
+
+    /* Centratura verticale dell'intero blocco di testo (titolo,
+       badge, trama e, per le serie, episodi): i margini auto
+       sul primo e sull'ultimo figlio si dividono lo spazio
+       libero. Se il contenuto supera l'altezza, i margini
+       valgono 0 e lo scroll interno resta regolare. */
+    display: flex;
+    flex-direction: column;
+}
+
+#dettaglio-film .contenuto-dettaglio > *:first-child {
+    margin-top: auto;
+}
+
+#dettaglio-film .contenuto-dettaglio > *:last-child {
+    margin-bottom: auto;
 }
 
 .film-badge-dettaglio {
-    margin-top: 50px;
+    margin-top: 14px;
 }
 
 /* ==================================================================
@@ -1962,6 +2118,19 @@ box-shadow:
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 32px;
+
+    /* Il contenitore e' a tutta larghezza sopra l'header:
+       senza questo, la sua zona centrale (dove sta il
+       pulsante informazioni accanto a MARVEL) intercetterebbe
+       i click pur essendo invisibile. I figli qui sotto
+       restano cliccabili come prima. */
+    pointer-events: none;
+}
+
+#user-info #user-welcome,
+#user-info #user-actions {
+
+    pointer-events: auto;
 }
 
 #user-welcome {
@@ -2178,6 +2347,115 @@ box-shadow:
     display: block;
     margin-bottom: 8px;
     font-size: 0.9rem;
+}
+
+/* Dialog informazioni ordinamento: riusa il guscio
+   .account-dialog; qui restano solo posizione, X dedicata,
+   testo lungo e scroll interno su schermi bassi. */
+/* Lo scroll sta solo sul testo (.watchlist-info-text):
+   titolo e X restano fermi anche su schermi bassi. */
+/* ATTENZIONE: il flex deve valere SOLO da dialog aperta.
+   Un display dichiarato sulla classe varrebbe anche da chiusa
+   e la renderebbe visibile in fondo alla pagina. */
+.watchlist-info-dialog:not([open]) {
+
+    display: none;
+}
+
+.watchlist-info-dialog[open] {
+
+    display: flex;
+}
+
+.watchlist-info-dialog {
+
+    flex-direction: column;
+
+    max-height: calc(100vh - 32px);
+
+    max-height: calc(100svh - 32px);
+
+    overflow: hidden;
+}
+
+.watchlist-info-dialog h2 {
+
+    flex: 0 0 auto;
+}
+
+.watchlist-info-close {
+
+    position: absolute;
+
+    top: 14px;
+
+    right: 14px;
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.18);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(16,17,22,0.96),
+            rgba(3,4,7,0.92)
+        );
+
+    color: #ffffff;
+
+    font-size: 1.05rem;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,0.45),
+        0 0 12px rgba(230,36,41,0.18);
+}
+
+.watchlist-info-close:hover {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24,25,31,0.98),
+            rgba(6,7,10,0.96)
+        );
+}
+
+.watchlist-info-close:focus-visible {
+
+    outline: 2px solid #ffffff;
+
+    outline-offset: 3px;
+}
+
+.watchlist-info-text {
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding-right: 4px;
+
+    color: rgba(255,255,255,0.78);
+
+    font-size: 0.98rem;
+
+    font-weight: 300;
+
+    line-height: 1.55;
+}
+
+.watchlist-info-text p + p {
+
+    margin-top: 14px;
 }
 
 .account-dialog input {
@@ -2535,6 +2813,16 @@ box-shadow:
 @media (max-width: 480px) {
     #griglia-film {
         grid-template-columns: minmax(0, 1fr);
+
+    .watchlist-info-btn {
+
+        width: clamp(21px, 2.15vw, 30px);
+
+        height: clamp(21px, 2.15vw, 30px);
+
+        font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+    }
+
     }
 }
 
@@ -2770,6 +3058,22 @@ box-shadow:
         height: 36px;
     }
 
+    .titolo-marvel-wrap {
+        align-self: center;
+    }
+
+    .watchlist-info-btn {
+
+        left: calc(100% + 8px);
+
+        width: 32px;
+
+        height: 32px;
+
+        font-size: 0.95rem;
+    }
+
+
     .titolo-originale {
         text-align: center;
     }
@@ -2800,6 +3104,8 @@ box-shadow:
     .titolo-watchlist {
         display: block;
         width: 100%;
+        padding-left: 7.5px;
+
         /* Come sul desktop: riga piccola e centrata, larga
            solo quanto lo spazio tra A e V di MARVEL.
            Su iPhone (390px) 2.17vw = ~8.5px, staccata dal
@@ -2934,6 +3240,21 @@ box-shadow:
     }
 
     #film-modal-contenuto {
+
+    .watchlist-info-dialog h2 {
+
+        font-size: 1.22rem;
+
+        line-height: 1.25;
+    }
+
+    .watchlist-info-text {
+
+        font-size: 0.94rem;
+
+        line-height: 1.5;
+    }
+
         width: 100%;
         height: 100%;
         min-width: 0;
