@@ -1,0 +1,59 @@
+# ROADMAP.md
+## Evoluzione della Watchlist Marvel V2
+
+> La roadmap non autorizza da sola lo sviluppo. Le voci devono essere approvate e avviate dall'utente.
+
+**Ultimo aggiornamento:** 2026-12-17
+
+## 1. Stati
+- **PROPOSTO:** idea da valutare.
+- **APPROVATO:** decisione approvata per la roadmap.
+- **IN CORSO:** attività avviata su richiesta dell'utente.
+- **COMPLETATO:** realizzato e verificato.
+- **RINVIATO / ESCLUSO:** non da realizzare adesso.
+
+## 2. Attività note da conversazioni precedenti
+
+| ID | Attività / risultato | Stato | Note |
+|---|---|---|---|
+| WM-001 | Collegare il filtro Preferiti al filtraggio effettivo della griglia | PROPOSTO | Nel codice è esplicitamente predisposto ma non collegato. Avvio da autorizzare. |
+| WM-002 | Verificare e correggere le sequenze di codifica anomale nelle trame del catalogo | PROPOSTO | Problema visibile nel JSON; prima verificare origine, impatto e metodo di correzione. |
+| WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. |
+| WM-004 | Verificare audit tecnico dopo modifiche significative | PROPOSTO | Audit completo solo su richiesta o quando concordato. |
+
+## 3. Vincoli già concordati per il catalogo
+
+- Film e serie TV convivono in un unico catalogo principale.
+- Ogni stagione è un elemento autonomo.
+- Ordinamento principale: cronologia MCU concordata.
+- Le serie utilizzano i filtri già esistenti.
+- Il progresso delle serie è registrato a livello di stagione.
+- Gli episodi sono mostrati nella scheda di dettaglio della stagione.
+- Aggiungere un titolo alla volta, solo su indicazione dell'utente.
+- Poster e trama devono essere forniti o confermati secondo il processo concordato.
+
+## 4. Contenuti separati dal catalogo principale
+
+La sezione «Altro / Approfondimenti» resta distinta dal catalogo principale e comprende le categorie concordate:
+- Speciali.
+- Serie animate, secondo la classificazione scelta.
+- Fumetti.
+- Serie legacy e contenuti correlati.
+- Videogiochi.
+
+Non introdurre queste categorie nel catalogo principale senza una richiesta specifica.
+
+## 5. Regole editoriali delle trame
+
+- Lunghezza: minimo 500 caratteri, ideale circa 600, massimo 700.
+- Italiano chiaro e professionale; testo originale e informazioni verificate.
+- Nessuno spoiler, recensione o giudizio personale.
+- Struttura: contesto, evento scatenante, sfida e chiusura aperta.
+- Includere solo personaggi e riferimenti MCU necessari.
+- Controllo qualità prima dell'inserimento.
+
+## 6. Regole di gestione
+- Non trasformare una proposta in attività avviata.
+- Non aggiungere contenuti al catalogo senza indicazione dell'utente.
+- Rimuovere dalla roadmap le attività concluse dopo aver aggiornato lo stato effettivo.
+- Conservare soltanto attività future ancora pertinenti.
