@@ -367,11 +367,10 @@ function abilitaChiusuraConEscape(dialogo) {
 
 /* ==================================================================
    3bis. LETTURA CAMPI FILM / SERIE TV
-   I 36 film esistenti restano invariati (campi: titolo, titolo_originale,
-   anno, fase, durata, trama, tipo:"Film"). Le serie TV usano il nuovo
-   standard (title, originalTitle, year, phase, duration, overview,
-   type:"series"). Queste funzioni leggono il campo corretto a seconda
-   del tipo, senza duplicare la logica nei punti di uso.
+   Tutti i contenuti (film e serie TV) usano ora lo stesso schema:
+   - Film: titolo, titolo_originale, anno, fase, durata, trama, tipo:"Film"
+   - Serie TV: title, originalTitle, year, phase, duration, trama, type:"series", season, episodeCount, episodes
+   Le serie TV mantengono i campi inglesi per compatibilità, ma usano 'trama' come campo descrittivo unificato.
    ================================================================== */
 
 /* Indica se il record è una stagione di serie TV. */
@@ -414,9 +413,9 @@ function leggiDurataMinuti(record) {
     return eSerieTV(record) ? record.duration : record.durata;
 }
 
-/* Trama / overview. */
+/* Trama (unificato per film e serie TV). */
 function leggiTrama(record) {
-    return eSerieTV(record) ? record.overview : record.trama;
+    return record.trama;
 }
 
 /* Tipo: "Serie TV" per dati type series, altrimenti tipo film. */

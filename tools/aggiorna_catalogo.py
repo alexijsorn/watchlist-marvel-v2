@@ -354,7 +354,7 @@ DURATE_MASTER = {
 
 
 # Dati anagrafici delle stagioni di serie TV. Sono sincronizzabili
-# solo i campi strutturali; overview, poster e content_id restano
+# solo i campi strutturali; trama, poster e content_id restano
 # esclusivamente nel catalogo e non vengono mai sovrascritti.
 MASTER_DATA_SERIE = {
 

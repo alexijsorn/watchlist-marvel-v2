@@ -67,13 +67,11 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 | `content_id` duplicati | Nessuno rilevato |
 | Percorsi poster mancanti | Nessuno rilevato per i record del catalogo |
 
-Il catalogo contiene due schemi di campi:
-- Film: `titolo`, `titolo_originale`, `anno`, `fase`, `tipo`, `durata`, `trama`.
-- Serie: `title`, `originalTitle`, `year`, `phase`, `type`, `season`, `episodeCount`, `episodes`, `overview`.
+Il catalogo usa uno schema unificato per tutti i record: il campo descrittivo è `trama` sia per i film che per le serie TV.
+- Film (campi italiani): `titolo`, `titolo_originale`, `anno`, `fase`, `tipo`, `durata`, `trama`.
+- Serie TV (campi inglesi): `title`, `originalTitle`, `year`, `phase`, `type`, `season`, `episodeCount`, `episodes`, `trama`.
 
-`js/app.js` contiene funzioni di compatibilità per leggere entrambi gli schemi. Non uniformare o migrare i record senza un'attività specifica approvata.
-
-**Problema da verificare:** nel testo di `data/catalogo.json` sono presenti sequenze anomale di codifica (es. `├á`, `├¿`, `├╣`) in alcune trame. Verificare e correggere la codifica come attività separata, dopo aver controllato l'origine e l'effetto visibile nell'app.
+`js/app.js` usa leggiTrama(record) che legge il campo unificato trama per entrambi i tipi.
 
 Nello ZIP sono presenti 66 file poster, ma il catalogo attuale contiene 48 record: i poster non referenziati non dimostrano da soli che i relativi contenuti siano già inseriti o approvati.
 
