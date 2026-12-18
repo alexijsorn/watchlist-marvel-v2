@@ -6,6 +6,7 @@
 - L'IA analizza e propone; implementa solo quanto richiesto o autorizzato.
 - Individuare un problema non autorizza a correggerlo.
 - Non ampliare l'ambito, non anticipare attività future e non cambiare decisioni approvate.
+- L'efficienza operativa è vincolante: vedi `AGENTS.md` sezione "Efficienza operativa". Velocità e correttezza devono coesistere; nessun controllo necessario può essere omesso per risparmiare tempo.
 
 ## 2. Avvio di una sessione
 1. Leggere `AGENTS.md` e `project-docs/STATE.md`.

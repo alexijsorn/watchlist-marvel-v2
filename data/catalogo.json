@@ -1,1169 +1,1201 @@
-﻿[
-    {
-        "id": 5,
-        "titolo": "Captain America - Il primo Vendicatore",
-        "titolo_originale": "Captain America: The First Avenger",
-        "anno": 2011,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 124,
-        "trama": "Durante la Seconda guerra mondiale, Steve Rogers ├¿ un giovane determinato a servire il proprio Paese nonostante una costituzione fisica che gli impedisce di arruolarsi. La sua incrollabile forza di volont├á attira l'attenzione di chi sta lavorando a un progetto sperimentale destinato a cambiare il corso del conflitto. Trasformato in qualcosa di straordinario, Steve si trova ad affrontare nuove responsabilit├á mentre una pericolosa organizzazione legata alle forze dell'Asse sviluppa tecnologie in grado di minacciare il mondo intero. Per fermare questo pericolo dovr├á mettere alla prova il coraggio che lo ha sempre contraddistinto.",
-        "poster": "assets/poster/005_captain_america_first_avenger.jpg",
-        "content_id": "movie-captain-america-the-first-avenger-2011"
-    },
-    {
-        "id": 21,
-        "titolo": "Captain Marvel",
-        "titolo_originale": "Captain Marvel",
-        "anno": 2019,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 124,
-        "trama": "Vers ├¿ una potente guerriera impegnata in un conflitto che coinvolge civilt├á provenienti da diverse parti della galassia. Sebbene possieda abilit├á straordinarie, ├¿ tormentata da ricordi frammentati che sembrano appartenere a una vita che non riesce a comprendere del tutto. Quando una missione la conduce sulla Terra degli anni Novanta, l'incontro con il giovane agente dello S.H.I.E.L.D. Nick Fury la spinge a mettere in discussione tutto ci├▓ che crede di sapere su s├® stessa, sul proprio passato e sulla guerra in cui ├¿ coinvolta. Alla ricerca della verit├á, dovr├á affrontare un percorso che potrebbe cambiare per sempre il suo destino.",
-        "poster": "assets/poster/021_captain_marvel.jpg",
-        "content_id": "movie-captain-marvel-2019"
-    },
-    {
-        "id": 1,
-        "titolo": "Iron Man",
-        "titolo_originale": "Iron Man",
-        "anno": 2008,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 126,
-        "trama": "Tony Stark ├¿ un brillante imprenditore e geniale inventore alla guida di una delle pi├╣ importanti aziende tecnologiche del settore bellico. Durante una dimostrazione militare in territorio straniero, un evento inaspettato mette improvvisamente in discussione le sue certezze e il significato del suo lavoro. Costretto a confrontarsi con le conseguenze delle proprie invenzioni, Stark decide di intraprendere un percorso che potrebbe cambiare per sempre la sua vita. Tra tecnologia avanzata, nuove responsabilit├á e minacce sempre pi├╣ vicine, dovr├á mettere alla prova il suo ingegno per affrontare una sfida che va ben oltre il mondo degli affari.",
-        "poster": "assets/poster/001_iron_man.jpg",
-        "content_id": "movie-iron-man-2008"
-    },
-    {
-        "id": 3,
-        "titolo": "Iron Man 2",
-        "titolo_originale": "Iron Man 2",
-        "anno": 2010,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 124,
-        "trama": "Dopo aver rivelato al mondo la propria identit├á come Iron Man, Tony Stark si trova a gestire le conseguenze della crescente attenzione pubblica e delle pressioni legate alla sua tecnologia. Mentre governi e organizzazioni cercano di ottenere il controllo delle sue invenzioni, nuove minacce emergono dal passato della famiglia Stark, mettendo in discussione tutto ci├▓ che ha costruito. Affiancato da alleati fidati e costretto ad affrontare sfide sempre pi├╣ complesse, Tony dovr├á fare i conti con responsabilit├á, ambizioni e pericoli che rischiano di cambiare il suo futuro. Una nuova prova lo attende, dentro e fuori l'armatura.",
-        "poster": "assets/poster/003_iron_man_2.jpg",
-        "content_id": "movie-iron-man-2-2010"
-    },
-    {
-        "id": 2,
-        "titolo": "L'incredibile Hulk",
-        "titolo_originale": "The Incredible Hulk",
-        "anno": 2008,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 112,
-        "trama": "Bruce Banner ├¿ un brillante scienziato costretto a vivere nell'ombra dopo che un esperimento finito male ha trasformato la sua vita. Mentre cerca disperatamente una cura per liberarsi della creatura che emerge nei momenti di forte stress, ├¿ costretto a spostarsi continuamente per sfuggire alle autorit├á che lo stanno cercando. Quando nuove minacce e interessi militari si intrecciano al suo destino, Banner dovr├á affrontare i pericoli del proprio passato e il peso di un potere che fatica a controllare. La sua ricerca di una soluzione lo condurr├á verso sfide sempre pi├╣ imprevedibili.",
-        "poster": "assets/poster/002_the_incredible_hulk.jpg",
-        "content_id": "movie-the-incredible-hulk-2008"
-    },
-    {
-        "id": 4,
-        "titolo": "Thor",
-        "titolo_originale": "Thor",
-        "anno": 2011,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 115,
-        "trama": "Thor ├¿ un potente guerriero del regno di Asgard, cresciuto per diventare uno dei pi├╣ valorosi difensori del suo popolo. Quando le sue azioni impulsive mettono a rischio un fragile equilibrio tra mondi diversi, viene privato dei suoi poteri e mandato sulla Terra come punizione. Lontano dalla sua casa e costretto a confrontarsi con una realt├á completamente nuova, Thor intraprende un percorso che lo porter├á a mettere in discussione il significato della forza, dell'onore e della responsabilit├á. Mentre antiche tensioni continuano a crescere, il destino di pi├╣ di un mondo potrebbe dipendere dalle sue scelte.",
-        "poster": "assets/poster/004_thor.jpg",
-        "content_id": "movie-thor-2011"
-    },
-    {
-        "id": 6,
-        "titolo": "The Avengers",
-        "titolo_originale": "The Avengers",
-        "anno": 2012,
-        "fase": 1,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 143,
-        "trama": "Quando una minaccia senza precedenti mette a rischio la sicurezza globale, l'organizzazione S.H.I.E.L.D. avvia un'iniziativa ambiziosa che riunisce alcuni degli individui pi├╣ straordinari del pianeta. Iron Man, Captain America, Thor, Hulk, Vedova Nera e Occhio di Falco si trovano cos├¼ a collaborare nonostante differenze, rivalit├á e visioni contrastanti. Mentre il pericolo continua a crescere e il tempo a disposizione diminuisce, il gruppo dovr├á imparare a lavorare come una vera squadra per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
-        "poster": "assets/poster/006_the_avengers.jpg",
-        "content_id": "movie-the-avengers-2012"
-    },
-    {
-        "id": 8,
-        "titolo": "Thor: The Dark World",
-        "titolo_originale": "Thor: The Dark World",
-        "anno": 2013,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 112,
-        "trama": "Dopo aver contribuito a riportare la pace nei Nove Regni, Thor continua a proteggere Asgard e a mantenere l'equilibrio tra i mondi. Quando un'antica forza ritenuta perduta riemerge improvvisamente, una nuova minaccia inizia a mettere in pericolo non solo il suo regno, ma l'intero universo. Mentre eventi misteriosi coinvolgono anche la Terra e le persone a lui pi├╣ care, Thor si ritrova al centro di una crisi che affonda le proprie radici in un passato remoto. Per affrontare questo pericolo dovr├á intraprendere una missione che lo porter├á a confrontarsi con sfide sempre pi├╣ grandi e imprevedibili.",
-        "poster": "assets/poster/008_thor_the_dark_world.jpg",
-        "content_id": "movie-thor-the-dark-world-2013"
-    },
-    {
-        "id": 7,
-        "titolo": "Iron Man 3",
-        "titolo_originale": "Iron Man 3",
-        "anno": 2013,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 130,
-        "trama": "Dopo gli eventi che hanno coinvolto gli Avengers, Tony Stark continua a dedicarsi allo sviluppo delle sue tecnologie mentre cerca di adattarsi a una nuova realt├á segnata da minacce sempre pi├╣ grandi. Quando una serie di attacchi legati a un misterioso nemico conosciuto come Mandarino getta il mondo nel caos, la vita di Tony viene colpita in modo diretto e inaspettato. Privato di molte delle sue certezze e costretto ad affrontare situazioni fuori dal suo controllo, dovr├á affidarsi non solo alle sue invenzioni, ma anche alle proprie capacit├á per superare una sfida che metter├á alla prova ogni aspetto della sua identit├á.",
-        "poster": "assets/poster/007_iron_man_3.jpg",
-        "content_id": "movie-iron-man-3-2013"
-    },
-    {
-        "id": 9,
-        "titolo": "Captain America: The Winter Soldier",
-        "titolo_originale": "Captain America: The Winter Soldier",
-        "anno": 2014,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 136,
-        "trama": "Dopo gli eventi che hanno portato alla formazione degli Avengers, Steve Rogers cerca di adattarsi alla vita nel mondo moderno mentre collabora con la S.H.I.E.L.D. in missioni sempre pi├╣ delicate. Quando un attacco improvviso e una serie di eventi sospetti mettono in discussione ci├▓ che crede di sapere, Captain America si ritrova coinvolto in una complessa rete di segreti, alleanze incerte e minacce nascoste. Affiancato da fidati alleati, dovr├á affrontare un avversario tanto pericoloso quanto enigmatico, mentre il confine tra amici e nemici diventa sempre pi├╣ difficile da distinguere.",
-        "poster": "assets/poster/009_captain_america_winter_soldier.jpg",
-        "content_id": "movie-captain-america-the-winter-soldier-2014"
-    },
-    {
-        "id": 10,
-        "titolo": "Guardiani della Galassia",
-        "titolo_originale": "Guardians of the Galaxy",
-        "anno": 2014,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 121,
-        "trama": "Peter Quill ├¿ un avventuriero spaziale che si muove ai margini della legge, vivendo di espedienti tra pianeti lontani e civilt├á extraterrestri. Quando entra in possesso di un misterioso artefatto ricercato da forze estremamente pericolose, si ritrova al centro di una caccia che coinvolge criminali, cacciatori di taglie e potenti minacce provenienti da tutta la galassia. Costretto a collaborare con un gruppo di improbabili alleati, ciascuno con il proprio passato e le proprie motivazioni, Peter dovr├á affrontare una situazione molto pi├╣ grande di quanto immaginasse. Il destino di interi mondi potrebbe dipendere dalle scelte di questa insolita squadra.",
-        "poster": "assets/poster/010_guardians_of_the_galaxy.jpg",
-        "content_id": "movie-guardians-of-the-galaxy-2014"
-    },
-    {
-        "id": 15,
-        "titolo": "Guardiani della Galassia Vol. 2",
-        "titolo_originale": "Guardians of the Galaxy Vol. 2",
-        "anno": 2017,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 136,
-        "trama": "Dopo le avventure che li hanno trasformati in una squadra, i Guardiani della Galassia continuano a viaggiare nello spazio affrontando missioni sempre pi├╣ rischiose. Quando un incontro inatteso porta Peter Quill a scoprire nuove informazioni sulle proprie origini, il gruppo si ritrova coinvolto in eventi che potrebbero cambiare il suo futuro per sempre. Mentre vecchi conflitti riaffiorano e nuovi legami vengono messi alla prova, i Guardiani dovranno affrontare sfide che riguardano non solo la sopravvivenza della squadra, ma anche il significato della famiglia e dell'appartenenza. Per Peter e i suoi compagni inizia cos├¼ un viaggio pieno di sorprese e pericoli.",
-        "poster": "assets/poster/015_guardians_of_the_galaxy_vol_2.jpg",
-        "content_id": "movie-guardians-of-the-galaxy-vol-2-2017"
-    },
-    {
-        "id": 46,
+[
+  {
+    "id": 5,
+    "titolo": "Captain America - Il primo Vendicatore",
+    "titolo_originale": "Captain America: The First Avenger",
+    "anno": 2011,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 124,
+    "trama": "Durante la Seconda guerra mondiale, Steve Rogers è un giovane determinato a servire il proprio Paese nonostante una costituzione fisica che gli impedisce di arruolarsi. La sua incrollabile forza di volontà attira l'attenzione di chi sta lavorando a un progetto sperimentale destinato a cambiare il corso del conflitto. Trasformato in qualcosa di straordinario, Steve si trova ad affrontare nuove responsabilità mentre una pericolosa organizzazione legata alle forze dell'Asse sviluppa tecnologie in grado di minacciare il mondo intero. Per fermare questo pericolo dovrà mettere alla prova il coraggio che lo ha sempre contraddistinto.",
+    "poster": "assets/poster/005_captain_america_first_avenger.jpg",
+    "content_id": "movie-captain-america-the-first-avenger-2011"
+  },
+  {
+    "id": 21,
+    "titolo": "Captain Marvel",
+    "titolo_originale": "Captain Marvel",
+    "anno": 2019,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 124,
+    "trama": "Vers è una potente guerriera impegnata in un conflitto che coinvolge civiltà provenienti da diverse parti della galassia. Sebbene possieda abilità straordinarie, è tormentata da ricordi frammentati che sembrano appartenere a una vita che non riesce a comprendere del tutto. Quando una missione la conduce sulla Terra degli anni Novanta, l'incontro con il giovane agente dello S.H.I.E.L.D. Nick Fury la spinge a mettere in discussione tutto ciò che crede di sapere su se stessa, sul proprio passato e sulla guerra in cui è coinvolta. Alla ricerca della verità, dovrà affrontare un percorso che potrebbe cambiare per sempre il suo destino.",
+    "poster": "assets/poster/021_captain_marvel.jpg",
+    "content_id": "movie-captain-marvel-2019"
+  },
+  {
+    "id": 1,
+    "titolo": "Iron Man",
+    "titolo_originale": "Iron Man",
+    "anno": 2008,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 126,
+    "trama": "Tony Stark è un brillante imprenditore e geniale inventore alla guida di una delle più importanti aziende tecnologiche del settore bellico. Durante una dimostrazione militare in territorio straniero, un evento inaspettato mette improvvisamente in discussione le sue certezze e il significato del suo lavoro. Costretto a confrontarsi con le conseguenze delle proprie invenzioni, Stark decide di intraprendere un percorso che potrebbe cambiare per sempre la sua vita. Tra tecnologia avanzata, nuove responsabilità e minacce sempre più vicine, dovrà mettere alla prova il suo ingegno per affrontare una sfida che va ben oltre il mondo degli affari.",
+    "poster": "assets/poster/001_iron_man.jpg",
+    "content_id": "movie-iron-man-2008",
+    "overview": ""
+  },
+  {
+    "id": 3,
+    "titolo": "Iron Man 2",
+    "titolo_originale": "Iron Man 2",
+    "anno": 2010,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 124,
+    "trama": "Dopo aver rivelato al mondo la propria identità come Iron Man, Tony Stark si trova a gestire le conseguenze della crescente attenzione pubblica e delle pressioni legate alla sua tecnologia. Mentre governi e organizzazioni cercano di ottenere il controllo delle sue invenzioni, nuove minacce emergono dal passato della famiglia Stark, mettendo in discussione tutto ciò che ha costruito. Affiancato da alleati fidati e costretto ad affrontare sfide sempre più complesse, Tony dovrà fare i conti con responsabilità, ambizioni e pericoli che rischiano di cambiare il suo futuro. Una nuova prova lo attende, dentro e fuori l'armatura.",
+    "poster": "assets/poster/003_iron_man_2.jpg",
+    "content_id": "movie-iron-man-2-2010",
+    "overview": ""
+  },
+  {
+    "id": 2,
+    "titolo": "L'incredibile Hulk",
+    "titolo_originale": "The Incredible Hulk",
+    "anno": 2008,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 112,
+    "trama": "Bruce Banner è un brillante scienziato costretto a vivere nell'ombra dopo che un esperimento finito male ha trasformato la sua vita. Mentre cerca disperatamente una cura per liberarsi della creatura che emerge nei momenti di forte stress, è costretto a spostarsi continuamente per sfuggire alle autorità che lo stanno cercando. Quando nuove minacce e interessi militari si intrecciano al suo destino, Banner dovrà affrontare i pericoli del proprio passato e il peso di un potere che fatica a controllare. La sua ricerca di una soluzione lo condurrà verso sfide sempre più imprevedibili.",
+    "poster": "assets/poster/002_the_incredible_hulk.jpg",
+    "content_id": "movie-the-incredible-hulk-2008",
+    "overview": ""
+  },
+  {
+    "id": 4,
+    "titolo": "Thor",
+    "titolo_originale": "Thor",
+    "anno": 2011,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 115,
+    "trama": "Thor è un potente guerriero del regno di Asgard, cresciuto per diventare uno dei più valorosi difensori del suo popolo. Quando le sue azioni impulsive mettono a rischio un fragile equilibrio tra mondi diversi, viene privato dei suoi poteri e mandato sulla Terra come punizione. Lontano dalla sua casa e costretto a confrontarsi con una realtà completamente nuova, Thor intraprende un percorso che lo porterà a mettere in discussione il significato della forza, dell'onore e della responsabilità. Mentre antiche tensioni continuano a crescere, il destino di più di un mondo potrebbe dipendere dalle sue scelte.",
+    "poster": "assets/poster/004_thor.jpg",
+    "content_id": "movie-thor-2011",
+    "overview": ""
+  },
+  {
+    "id": 6,
+    "titolo": "The Avengers",
+    "titolo_originale": "The Avengers",
+    "anno": 2012,
+    "fase": 1,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 143,
+    "trama": "Quando una minaccia senza precedenti mette a rischio la sicurezza globale, l'organizzazione S.H.I.E.L.D. avvia un'iniziativa ambiziosa che riunisce alcuni degli individui più straordinari del pianeta. Iron Man, Captain America, Thor, Hulk, Vedova Nera e Occhio di Falco si trovano così a collaborare nonostante differenze, rivalità e visioni contrastanti. Mentre il pericolo continua a crescere e il tempo a disposizione diminuisce, il gruppo dovrà imparare a lavorare come una vera squadra per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
+    "poster": "assets/poster/006_the_avengers.jpg",
+    "content_id": "movie-the-avengers-2012",
+    "overview": ""
+  },
+  {
+    "id": 8,
+    "titolo": "Thor: The Dark World",
+    "titolo_originale": "Thor: The Dark World",
+    "anno": 2013,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 112,
+    "trama": "Dopo aver contribuito a riportare la pace nei Nove Regni, Thor continua a proteggere Asgard e a mantenere l'equilibrio tra i mondi. Quando un'antica forza ritenuta perduta riemerge improvvisamente, una nuova minaccia inizia a mettere in pericolo non solo il suo regno, ma l'intero universo. Mentre eventi misteriosi coinvolgono anche la Terra e le persone a lui più care, Thor si ritrova al centro di una crisi che affonda le proprie radici in un passato remoto. Per affrontare questo pericolo dovrà intraprendere una missione che lo porterà a confrontarsi con sfide sempre più grandi e imprevedibili.",
+    "poster": "assets/poster/008_thor_the_dark_world.jpg",
+    "content_id": "movie-thor-the-dark-world-2013",
+    "overview": ""
+  },
+  {
+    "id": 7,
+    "titolo": "Iron Man 3",
+    "titolo_originale": "Iron Man 3",
+    "anno": 2013,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 130,
+    "trama": "Dopo gli eventi che hanno coinvolto gli Avengers, Tony Stark continua a dedicarsi allo sviluppo delle sue tecnologie mentre cerca di adattarsi a una nuova realtà segnata da minacce sempre più grandi. Quando una serie di attacchi legati a un misterioso nemico conosciuto come Mandarino getta il mondo nel caos, la vita di Tony viene colpita in modo diretto e inaspettato. Privato di molte delle sue certezze e costretto ad affrontare situazioni fuori dal suo controllo, dovrà affidarsi non solo alle sue invenzioni, ma anche alle proprie capacità per superare una sfida che metterà alla prova ogni aspetto della sua identità.",
+    "poster": "assets/poster/007_iron_man_3.jpg",
+    "content_id": "movie-iron-man-3-2013",
+    "overview": ""
+  },
+  {
+    "id": 9,
+    "titolo": "Captain America: The Winter Soldier",
+    "titolo_originale": "Captain America: The Winter Soldier",
+    "anno": 2014,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 136,
+    "trama": "Dopo gli eventi che hanno portato alla formazione degli Avengers, Steve Rogers cerca di adattarsi alla vita nel mondo moderno mentre collabora con la S.H.I.E.L.D. in missioni sempre più delicate. Quando un attacco improvviso e una serie di eventi sospetti mettono in discussione ciò che crede di sapere, Captain America si ritrova coinvolto in una complessa rete di segreti, alleanze incerte e minacce nascoste. Affiancato da fidati alleati, dovrà affrontare un avversario tanto pericoloso quanto enigmatico, mentre il confine tra amici e nemici diventa sempre più difficile da distinguere.",
+    "poster": "assets/poster/009_captain_america_winter_soldier.jpg",
+    "content_id": "movie-captain-america-the-winter-soldier-2014",
+    "overview": ""
+  },
+  {
+    "id": 10,
+    "titolo": "Guardiani della Galassia",
+    "titolo_originale": "Guardians of the Galaxy",
+    "anno": 2014,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 121,
+    "trama": "Peter Quill è un avventuriero spaziale che si muove ai margini della legge, vivendo di espedienti tra pianeti lontani e civiltà extraterrestri. Quando entra in possesso di un misterioso artefatto ricercato da forze estremamente pericolose, si ritrova al centro di una caccia che coinvolge criminali, cacciatori di taglie e potenti minacce provenienti da tutta la galassia. Costretto a collaborare con un gruppo di improbabili alleati, ciascuno con il proprio passato e le proprie motivazioni, Peter dovrà affrontare una situazione molto più grande di quanto immaginasse. Il destino di interi mondi potrebbe dipendere dalle scelte di questa insolita squadra.",
+    "poster": "assets/poster/010_guardians_of_the_galaxy.jpg",
+    "content_id": "movie-guardians-of-the-galaxy-2014",
+    "overview": ""
+  },
+  {
+    "id": 15,
+    "titolo": "Guardiani della Galassia Vol. 2",
+    "titolo_originale": "Guardians of the Galaxy Vol. 2",
+    "anno": 2017,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 136,
+    "trama": "Dopo le avventure che li hanno trasformati in una squadra, i Guardiani della Galassia continuano a viaggiare nello spazio affrontando missioni sempre più rischiose. Quando un incontro inatteso porta Peter Quill a scoprire nuove informazioni sulle proprie origini, il gruppo si ritrova coinvolto in eventi che potrebbero cambiare il suo futuro per sempre. Mentre vecchi conflitti riaffiorano e nuovi legami vengono messi alla prova, i Guardiani dovranno affrontare sfide che riguardano non solo la sopravvivenza della squadra, ma anche il significato della famiglia e dell'appartenenza. Per Peter e i suoi compagni inizia così un viaggio pieno di sorprese e pericoli.",
+    "poster": "assets/poster/015_guardians_of_the_galaxy_vol_2.jpg",
+    "content_id": "movie-guardians-of-the-galaxy-vol-2-2017",
+    "overview": ""
+  },
+  {
+    "id": 46,
+    "title": "Daredevil",
+    "originalTitle": "Daredevil",
+    "year": 2015,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 13,
+    "duration": 702,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "overview": "Di giorno, Matt Murdock è un avvocato che dedica la propria vita a difendere chi non può far valere i propri diritti. Di notte, però, combatte il crimine nelle strade di Hell's Kitchen, un quartiere di New York segnato da corruzione, violenza e criminalità organizzata. Reso unico da sensi straordinariamente sviluppati dopo un incidente avvenuto durante l'infanzia, Matt conduce una doppia vita sempre più difficile da conciliare. Mentre insieme al suo socio cerca di portare giustizia attraverso la legge, si trova ad affrontare una minaccia che sta estendendo la propria influenza sulla città. Tra sacrifici personali, alleanze e sfide morali, nasce la leggenda di Daredevil.",
+    "poster": "assets/poster/046_daredevil_s1.jpg",
+    "content_id": "series-daredevil-2015-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Into the Ring",
+        "duration": 58
+      },
+      {
+        "number": 2,
+        "title": "Cut Man",
+        "duration": 55
+      },
+      {
+        "number": 3,
+        "title": "Rabbit in a Snowstorm",
+        "duration": 58
+      },
+      {
+        "number": 4,
+        "title": "In the Blood",
+        "duration": 54
+      },
+      {
+        "number": 5,
+        "title": "World on Fire",
+        "duration": 52
+      },
+      {
+        "number": 6,
+        "title": "Condemned",
+        "duration": 52
+      },
+      {
+        "number": 7,
+        "title": "Stick",
+        "duration": 51
+      },
+      {
+        "number": 8,
+        "title": "Shadows in the Glass",
+        "duration": 55
+      },
+      {
+        "number": 9,
+        "title": "Speak of the Devil",
+        "duration": 56
+      },
+      {
+        "number": 10,
+        "title": "Nelson v. Murdock",
+        "duration": 54
+      },
+      {
+        "number": 11,
+        "title": "The Path of the Righteous",
+        "duration": 58
+      },
+      {
+        "number": 12,
+        "title": "The Ones We Leave Behind",
+        "duration": 57
+      },
+      {
+        "number": 13,
         "title": "Daredevil",
-        "originalTitle": "Daredevil",
-        "year": 2015,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 13,
-        "duration": 702,
-        "phase": 0,
-        "saga": "Non specificata ufficialmente",
-        "overview": "Di giorno, Matt Murdock ├¿ un avvocato che dedica la propria vita a difendere chi non pu├▓ far valere i propri diritti. Di notte, per├▓, combatte il crimine nelle strade di Hell's Kitchen, un quartiere di New York segnato da corruzione, violenza e criminalit├á organizzata. Reso unico da sensi straordinariamente sviluppati dopo un incidente avvenuto durante l'infanzia, Matt conduce una doppia vita sempre pi├╣ difficile da conciliare. Mentre insieme al suo socio cerca di portare giustizia attraverso la legge, si trova ad affrontare una minaccia che sta estendendo la propria influenza sulla citt├á. Tra sacrifici personali, alleanze e sfide morali, nasce la leggenda di Daredevil.",
-        "poster": "assets/poster/046_daredevil_s1.jpg",
-        "content_id": "series-daredevil-2015-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Into the Ring",
-                "duration": 58
-            },
-            {
-                "number": 2,
-                "title": "Cut Man",
-                "duration": 55
-            },
-            {
-                "number": 3,
-                "title": "Rabbit in a Snowstorm",
-                "duration": 58
-            },
-            {
-                "number": 4,
-                "title": "In the Blood",
-                "duration": 54
-            },
-            {
-                "number": 5,
-                "title": "World on Fire",
-                "duration": 52
-            },
-            {
-                "number": 6,
-                "title": "Condemned",
-                "duration": 52
-            },
-            {
-                "number": 7,
-                "title": "Stick",
-                "duration": 51
-            },
-            {
-                "number": 8,
-                "title": "Shadows in the Glass",
-                "duration": 55
-            },
-            {
-                "number": 9,
-                "title": "Speak of the Devil",
-                "duration": 56
-            },
-            {
-                "number": 10,
-                "title": "Nelson v. Murdock",
-                "duration": 54
-            },
-            {
-                "number": 11,
-                "title": "The Path of the Righteous",
-                "duration": 58
-            },
-            {
-                "number": 12,
-                "title": "The Ones We Leave Behind",
-                "duration": 57
-            },
-            {
-                "number": 13,
-                "title": "Daredevil",
-                "duration": 42
-            }
-        ]
-    },
-    {
-        "id": 47,
-        "title": "Jessica Jones",
-        "originalTitle": "Jessica Jones",
-        "year": 2015,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 13,
-        "duration": 690,
-        "phase": 0,
-        "saga": "Non specificata ufficialmente",
-        "overview": "Dopo aver lasciato alle spalle un passato segnato da esperienze traumatiche, Jessica Jones cerca di ricostruire la propria vita lavorando come investigatrice privata a New York. Dotata di capacit├á straordinarie ma poco incline a essere considerata un'eroina, Jessica preferisce mantenere un basso profilo e concentrarsi sui casi dei suoi clienti. Quando una nuova indagine riporta alla luce ombre che credeva di aver superato, si ritrova costretta ad affrontare paure, ricordi e minacce che rischiano di travolgere non solo lei, ma anche le persone a cui tiene. In una storia che unisce mistero, tensione e dramma personale, Jessica dovr├á trovare la forza di confrontarsi con il proprio passato per proteggere il proprio futuro.",
-        "poster": "assets/poster/047_jessica_jones_s1.jpg",
-        "content_id": "series-jessica-jones-2015-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "AKA Ladies Night",
-                "duration": 51
-            },
-            {
-                "number": 2,
-                "title": "AKA Crush Syndrome",
-                "duration": 54
-            },
-            {
-                "number": 3,
-                "title": "AKA It's Called Whiskey",
-                "duration": 53
-            },
-            {
-                "number": 4,
-                "title": "AKA 99 Friends",
-                "duration": 51
-            },
-            {
-                "number": 5,
-                "title": "AKA The Sandwich Saved Me",
-                "duration": 52
-            },
-            {
-                "number": 6,
-                "title": "AKA You're a Winner!",
-                "duration": 52
-            },
-            {
-                "number": 7,
-                "title": "AKA Top Shelf Perverts",
-                "duration": 50
-            },
-            {
-                "number": 8,
-                "title": "AKA WWJD?",
-                "duration": 53
-            },
-            {
-                "number": 9,
-                "title": "AKA Sin Bin",
-                "duration": 52
-            },
-            {
-                "number": 10,
-                "title": "AKA 1,000 Cuts",
-                "duration": 54
-            },
-            {
-                "number": 11,
-                "title": "AKA I've Got the Blues",
-                "duration": 51
-            },
-            {
-                "number": 12,
-                "title": "AKA Take a Bloody Number",
-                "duration": 54
-            },
-            {
-                "number": 13,
-                "title": "AKA Smile",
-                "duration": 63
-            }
-        ]
-    },
-    {
-        "id": 11,
-        "titolo": "Avengers: Age of Ultron",
-        "titolo_originale": "Avengers: Age of Ultron",
-        "anno": 2015,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 141,
-        "trama": "Dopo numerose missioni combattute insieme, gli Avengers continuano a proteggere il pianeta dalle minacce che mettono in pericolo la stabilit├á globale. Nel tentativo di trovare una soluzione capace di garantire maggiore sicurezza al mondo, Tony Stark avvia un ambizioso progetto che nasce dalle tecnologie e dalle conoscenze ottenute negli anni precedenti. Tuttavia, eventi imprevisti trasformano rapidamente quella che sembrava un'opportunit├á in un nuovo e pericoloso problema. Con il futuro dell'umanit├á in gioco, gli Avengers dovranno affrontare una sfida senza precedenti che metter├á alla prova la loro unit├á e la loro determinazione.",
-        "poster": "assets/poster/011_avengers_age_of_ultron.jpg",
-        "content_id": "movie-avengers-age-of-ultron-2015"
-    },
-    {
-        "id": 12,
-        "titolo": "Ant-Man",
-        "titolo_originale": "Ant-Man",
-        "anno": 2015,
-        "fase": 2,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 117,
-        "trama": "Scott Lang ├¿ un uomo determinato a ricostruire la propria vita e a riconquistare un posto accanto alla sua famiglia dopo aver commesso errori che hanno segnato il suo passato. Quando un'occasione inaspettata lo mette in contatto con una tecnologia straordinaria capace di alterare le dimensioni del suo corpo, Scott si ritrova coinvolto in una missione molto pi├╣ grande di quanto avesse immaginato. Guidato da un brillante scienziato e costretto ad apprendere abilit├á del tutto nuove, dovr├á affrontare una minaccia che potrebbe avere conseguenze ben oltre il mondo della scienza. Per riuscirci, sar├á necessario scoprire cosa significa davvero diventare un eroe.",
-        "poster": "assets/poster/012_ant_man.jpg",
-        "content_id": "movie-ant-man-2015"
-    },
-    {
-        "id": 48,
-        "title": "Daredevil",
-        "originalTitle": "Daredevil",
-        "year": 2016,
-        "type": "series",
-        "season": 2,
-        "episodeCount": 13,
-        "duration": 718,
-        "phase": 0,
-        "saga": "Non specificata ufficialmente",
-        "overview": "Mentre continua a proteggere Hell's Kitchen sia come avvocato sia come vigilante mascherato, Matt Murdock si trova ad affrontare nuove sfide che mettono alla prova le sue convinzioni e il suo senso della giustizia. L'arrivo di figure estremamente pericolose e dai metodi radicalmente diversi dai suoi costringe Daredevil a interrogarsi sul confine tra legge, vendetta e responsabilit├á personale. Allo stesso tempo, la sua doppia vita inizia ad avere ripercussioni sempre pi├╣ profonde sui rapporti con amici, alleati e colleghi. In una citt├á attraversata da tensioni crescenti, Matt dovr├á prendere decisioni difficili che influenzeranno il suo futuro e il modo in cui combatte per difendere chi non pu├▓ proteggersi da solo.",
-        "poster": "assets/poster/048_daredevil_s2.jpg",
-        "content_id": "series-daredevil-2016-s2",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Bang",
-                "duration": 53
-            },
-            {
-                "number": 2,
-                "title": "Dogs to a Gunfight",
-                "duration": 55
-            },
-            {
-                "number": 3,
-                "title": "New York's Finest",
-                "duration": 58
-            },
-            {
-                "number": 4,
-                "title": "Penny and Dime",
-                "duration": 58
-            },
-            {
-                "number": 5,
-                "title": "Kinbaku",
-                "duration": 55
-            },
-            {
-                "number": 6,
-                "title": "Regrets Only",
-                "duration": 54
-            },
-            {
-                "number": 7,
-                "title": "Semper Fidelis",
-                "duration": 58
-            },
-            {
-                "number": 8,
-                "title": "Guilty as Sin",
-                "duration": 56
-            },
-            {
-                "number": 9,
-                "title": "Seven Minutes in Heaven",
-                "duration": 56
-            },
-            {
-                "number": 10,
-                "title": "The Man in the Box",
-                "duration": 57
-            },
-            {
-                "number": 11,
-                "title": ".380",
-                "duration": 55
-            },
-            {
-                "number": 12,
-                "title": "The Dark at the End of the Tunnel",
-                "duration": 58
-            },
-            {
-                "number": 13,
-                "title": "A Cold Day in Hell's Kitchen",
-                "duration": 45
-            }
-        ]
-    },
-    {
-        "id": 13,
-        "titolo": "Captain America: Civil War",
-        "titolo_originale": "Captain America: Civil War",
-        "anno": 2016,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 147,
-        "trama": "A seguito di una serie di eventi che hanno coinvolto gli Avengers in diverse parti del mondo, cresce il dibattito sul ruolo e sulle responsabilit├á dei supereroi. Mentre governi e istituzioni propongono nuove misure per regolamentarne le attivit├á, Steve Rogers e Tony Stark si ritrovano su posizioni sempre pi├╣ distanti riguardo al futuro del gruppo. Le tensioni aumentano quando una nuova minaccia inizia a intrecciarsi con questioni personali e politiche, mettendo alla prova fiducia, alleanze e convinzioni. Con il destino degli Avengers in bilico, ogni scelta potrebbe avere conseguenze difficili da prevedere.",
-        "poster": "assets/poster/013_captain_america_civil_war.jpg",
-        "content_id": "movie-captain-america-civil-war-2016"
-    },
-    {
-        "id": 24,
-        "titolo": "Black Widow",
-        "titolo_originale": "Black Widow",
-        "anno": 2021,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 134,
-        "trama": "Dopo essersi ritrovata al centro di eventi che hanno diviso gli Avengers, Natasha Romanoff ├¿ costretta a operare lontano dagli alleati su cui un tempo poteva contare. Mentre cerca di sfuggire a chi la sta inseguendo, una minaccia legata al suo passato riemerge improvvisamente, costringendola a confrontarsi con capitoli della propria vita che aveva cercato di lasciarsi alle spalle. Tra vecchi legami, segreti irrisolti e avversari determinati, Natasha intraprende un viaggio che la porter├á a fare i conti con le conseguenze delle proprie scelte. Per affrontare ci├▓ che l'attende dovr├á riscoprire parti della sua storia mai davvero dimenticate.",
-        "poster": "assets/poster/024_black_widow.jpg",
-        "content_id": "movie-black-widow-2021"
-    },
-    {
-        "id": 18,
-        "titolo": "Black Panther",
-        "titolo_originale": "Black Panther",
-        "anno": 2018,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 134,
-        "trama": "Dopo gli eventi che hanno cambiato il destino della sua famiglia, T'Challa torna in Wakanda per assumere un ruolo fondamentale all'interno della nazione pi├╣ avanzata del pianeta. Mentre cerca di guidare il proprio popolo e di onorare l'eredit├á ricevuta, nuove minacce iniziano a emergere sia all'interno che all'esterno dei confini del regno. Quando vecchi segreti e interessi contrapposti mettono in discussione l'equilibrio del Wakanda, T'Challa si trova ad affrontare sfide che coinvolgono non solo il suo futuro, ma anche quello della sua nazione. Per proteggere ci├▓ che ama, dovr├á dimostrare di essere all'altezza delle proprie responsabilit├á.",
-        "poster": "assets/poster/018_black_panther.jpg",
-        "content_id": "movie-black-panther-2018"
-    },
-    {
-        "id": 16,
-        "titolo": "Spider-Man: Homecoming",
-        "titolo_originale": "Spider-Man: Homecoming",
-        "anno": 2017,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 133,
-        "trama": "Dopo aver vissuto un'esperienza straordinaria al fianco degli Avengers, Peter Parker cerca di conciliare la vita quotidiana di uno studente con le responsabilit├á del suo alter ego mascherato. Desideroso di dimostrare il proprio valore come supereroe, continua a pattugliare le strade di New York in attesa dell'occasione giusta per fare la differenza. Quando una nuova minaccia inizia a emergere nel mondo criminale della citt├á, Peter si ritrova coinvolto in una situazione pi├╣ pericolosa di quanto avesse previsto. Tra scuola, amicizie e sfide sempre pi├╣ grandi, dovr├á capire cosa significhi davvero essere un eroe.",
-        "poster": "assets/poster/016_spider_man_homecoming.jpg",
-        "content_id": "movie-spider-man-homecoming-2017"
-    },
-    {
-        "id": 14,
-        "titolo": "Doctor Strange",
-        "titolo_originale": "Doctor Strange",
-        "anno": 2016,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 115,
-        "trama": "Stephen Strange ├¿ un brillante e celebre neurochirurgo la cui vita cambia radicalmente dopo un grave incidente che compromette la sua carriera e mette in crisi tutte le sue certezze. Determinato a trovare una soluzione che la medicina tradizionale non sembra potergli offrire, intraprende un viaggio che lo conduce verso conoscenze e realt├á completamente inaspettate. Entrando in contatto con antiche discipline e forze che sfuggono alla comprensione comune, Strange scopre un universo molto pi├╣ vasto di quanto avesse mai immaginato. Di fronte a nuove responsabilit├á e pericoli sconosciuti, dovr├á decidere quale strada seguire per il proprio futuro.",
-        "poster": "assets/poster/014_doctor_strange.jpg",
-        "content_id": "movie-doctor-strange-2016"
-    },
-    {
-        "id": 17,
-        "titolo": "Thor: Ragnarok",
-        "titolo_originale": "Thor: Ragnarok",
-        "anno": 2017,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 130,
-        "trama": "Dopo anni trascorsi a proteggere i Nove Regni e ad affrontare minacce provenienti da mondi diversi, Thor torna ad Asgard per fare luce su eventi che potrebbero mettere in pericolo il futuro del suo popolo. Ben presto si trova coinvolto in una serie di circostanze impreviste che lo allontanano dalla sua casa e lo costringono a confrontarsi con nuove realt├á, alleati inattesi e avversari estremamente potenti. Mentre una minaccia senza precedenti incombe su Asgard, il Dio del Tuono dovr├á intraprendere una corsa contro il tempo per impedire che il destino del suo regno venga compromesso definitivamente.",
-        "poster": "assets/poster/017_thor_ragnarok.jpg",
-        "content_id": "movie-thor-ragnarok-2017"
-    },
-    {
-        "id": 20,
-        "titolo": "Ant-Man and the Wasp",
-        "titolo_originale": "Ant-Man and the Wasp",
-        "anno": 2018,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 118,
-        "trama": "Mentre cerca di mantenere un equilibrio tra la vita privata e le conseguenze delle proprie scelte recenti, Scott Lang continua a fare i conti con le responsabilit├á legate al ruolo di Ant-Man. Quando Hope van Dyne e Hank Pym tornano a chiedere il suo aiuto per una missione di fondamentale importanza, Scott si ritrova coinvolto in una nuova avventura che esplora aspetti ancora sconosciuti della tecnologia delle particelle Pym. Tra alleanze, ostacoli inattesi e una minaccia che agisce nell'ombra, Ant-Man e Wasp dovranno collaborare per affrontare una sfida che potrebbe cambiare molte cose per il loro futuro.",
-        "poster": "assets/poster/020_ant_man_and_the_wasp.jpg",
-        "content_id": "movie-ant-man-and-the-wasp-2018"
-    },
-    {
-        "id": 19,
-        "titolo": "Avengers: Infinity War",
-        "titolo_originale": "Avengers: Infinity War",
-        "anno": 2018,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 149,
-        "trama": "Da anni, eroi provenienti dalla Terra e da angoli lontani della galassia affrontano minacce sempre pi├╣ grandi, spesso senza conoscere il legame che le unisce. Quando il potente Thanos avvia la propria ricerca delle Gemme dell'Infinito, il pericolo assume una portata senza precedenti e coinvolge direttamente Avengers, Guardiani della Galassia e altri alleati. Mentre il tempo scorre rapidamente e i fronti di battaglia si moltiplicano, i protagonisti sono costretti a prendere decisioni difficili per impedire che un singolo individuo ottenga un potere in grado di alterare il destino dell'universo. La sfida che li attende cambier├á ogni cosa.",
-        "poster": "assets/poster/019_avengers_infinity_war.jpg",
-        "content_id": "movie-avengers-infinity-war-2018"
-    },
-    {
-        "id": 22,
-        "titolo": "Avengers: Endgame",
-        "titolo_originale": "Avengers: Endgame",
-        "anno": 2019,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 181,
-        "trama": "L'epica conclusione della Saga dell'Infinito, fenomeno acclamato dalla critica di tutto il mondo, in una drammatica resa dei conti che vede gli Avengers contro il cattivo pi├╣ potente dell'universo, Thanos. Dopo che eventi devastanti hanno spazzato via met├á della popolazione mondiale e hanno disperso i loro ranghi, gli eroi rimasti lottano per andare avanti, ma dovranno farlo insieme se vorranno ripristinare l'ordine e l'armonia nell'universo e salvare i propri cari. Una possibilit├á inaspettata riaccende la speranza di poter cambiare il corso degli eventi. Riuniti da un obiettivo comune, Avengers e alleati dovranno prepararsi ad affrontare una sfida che richieder├á coraggio, determinazione e sacrificio. Con il futuro in bilico e il tempo che scorre inesorabile, il destino dell'universo potrebbe dipendere dalle scelte che stanno per compiere.",
-        "poster": "assets/poster/022_avengers_endgame.jpg",
-        "content_id": "movie-avengers-endgame-2019"
-    },
-    {
-        "id": 37,
-        "title": "Loki",
-        "originalTitle": "Loki",
-        "year": 2021,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 308,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo gli eventi che hanno alterato il corso della sua storia, Loki si ritrova improvvisamente in una realt├á al di fuori del tempo e dello spazio conosciuti. Arrestato da una misteriosa organizzazione incaricata di preservare l'ordine della linea temporale, il Dio dell'Inganno ├¿ costretto a confrontarsi con conseguenze che vanno ben oltre le sue abituali ambizioni. Mentre scopre segreti legati al funzionamento del tempo e dell'universo, Loki viene coinvolto in una missione che potrebbe minacciare l'equilibrio stesso della realt├á. Per affrontare ci├▓ che lo attende dovr├á mettere in discussione molte delle convinzioni che hanno guidato le sue scelte fino a quel momento.",
-        "poster": "assets/poster/037_loki_s1.jpg",
-        "content_id": "series-loki-2021-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Glorious Purpose",
-                "duration": 52
-            },
-            {
-                "number": 2,
-                "title": "The Variant",
-                "duration": 54
-            },
-            {
-                "number": 3,
-                "title": "Lamentis",
-                "duration": 42
-            },
-            {
-                "number": 4,
-                "title": "The Nexus Event",
-                "duration": 48
-            },
-            {
-                "number": 5,
-                "title": "Journey Into Mystery",
-                "duration": 46
-            },
-            {
-                "number": 6,
-                "title": "For All Time. Always.",
-                "duration": 66
-            }
-        ]
-    },
-    {
-        "id": 38,
-        "title": "WandaVision",
-        "originalTitle": "WandaVision",
-        "year": 2021,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 9,
-        "duration": 352,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo gli eventi che hanno segnato la conclusione della battaglia contro Thanos, Wanda Maximoff cerca di costruire una nuova normalit├á in una tranquilla cittadina americana insieme a Visione. La loro vita sembra perfetta, scandita da situazioni familiari e atmosfere che richiamano le classiche sitcom televisive di diverse epoche. Con il passare del tempo, per├▓, dettagli insoliti e fenomeni inspiegabili iniziano a incrinare l'apparente serenit├á della comunit├á. Mentre i dubbi aumentano e nuove presenze entrano in scena, Wanda si ritrova al centro di un mistero che potrebbe nascondere una realt├á molto diversa da quella che appare.",
-        "poster": "assets/poster/038_wandavision_s1.jpg",
-        "content_id": "series-wandavision-2021-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Filmed Before a Live Studio Audience",
-                "duration": 30
-            },
-            {
-                "number": 2,
-                "title": "Don't Touch That Dial",
-                "duration": 37
-            },
-            {
-                "number": 3,
-                "title": "Now in Color",
-                "duration": 34
-            },
-            {
-                "number": 4,
-                "title": "We Interrupt This Program",
-                "duration": 36
-            },
-            {
-                "number": 5,
-                "title": "On a Very Special Episode...",
-                "duration": 41
-            },
-            {
-                "number": 6,
-                "title": "All-New Halloween Spooktacular!",
-                "duration": 39
-            },
-            {
-                "number": 7,
-                "title": "Breaking the Fourth Wall",
-                "duration": 38
-            },
-            {
-                "number": 8,
-                "title": "Previously On",
-                "duration": 47
-            },
-            {
-                "number": 9,
-                "title": "The Series Finale",
-                "duration": 50
-            }
-        ]
-    },
-    {
-        "id": 25,
-        "titolo": "Shang-Chi e la leggenda dei Dieci Anelli",
-        "titolo_originale": "Shang-Chi and the Legend of the Ten Rings",
-        "anno": 2021,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 132,
-        "trama": "Shang-Chi vive una vita apparentemente normale a San Francisco, cercando di lasciarsi alle spalle un passato che ha scelto di non affrontare. Quando un incontro improvviso lo costringe a confrontarsi con persone e segreti legati alla sua infanzia, il giovane si ritrova coinvolto in eventi che credeva ormai lontani. Mentre antiche organizzazioni, legami familiari e poteri straordinari tornano a influenzare il suo destino, Shang-Chi ├¿ costretto a intraprendere un viaggio che lo porter├á a scoprire verit├á nascoste sulle proprie origini. Per affrontare ci├▓ che lo attende dovr├á accettare una parte di s├® che ha sempre cercato di dimenticare.",
-        "poster": "assets/poster/025_shang_chi.jpg",
-        "content_id": "movie-shang-chi-and-the-legend-of-the-ten-rings-2021"
-    },
-    {
-        "id": 39,
-        "title": "The Falcon and the Winter Soldier",
-        "originalTitle": "The Falcon and the Winter Soldier",
-        "year": 2021,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 325,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo gli eventi che hanno cambiato il mondo, Sam Wilson cerca di comprendere quale sar├á il suo futuro e il significato dell'eredit├á lasciata da Captain America. Nel frattempo, Bucky Barnes prova a costruire una nuova vita confrontandosi con il proprio passato e con le conseguenze delle sue azioni. Quando una minaccia emergente mette in discussione l'equilibrio internazionale, i due sono costretti a collaborare nonostante caratteri e visioni molto diverse. Tra missioni pericolose, tensioni politiche e nuove sfide, Sam e Bucky intraprendono un percorso che li porter├á a ridefinire il loro ruolo in un mondo in continua evoluzione, mentre il simbolo di Captain America assume un significato sempre pi├╣ importante per il futuro.",
-        "poster": "assets/poster/039_the_falcon_and_the_winter_soldier_s1.jpg",
-        "content_id": "series-the-falcon-and-the-winter-soldier-2021-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "New World Order",
-                "duration": 50
-            },
-            {
-                "number": 2,
-                "title": "The Star-Spangled Man",
-                "duration": 52
-            },
-            {
-                "number": 3,
-                "title": "Power Broker",
-                "duration": 54
-            },
-            {
-                "number": 4,
-                "title": "The Whole World Is Watching",
-                "duration": 55
-            },
-            {
-                "number": 5,
-                "title": "Truth",
-                "duration": 61
-            },
-            {
-                "number": 6,
-                "title": "One World, One People",
-                "duration": 53
-            }
-        ]
-    },
-    {
-        "id": 23,
-        "titolo": "Spider-Man: Far From Home",
-        "titolo_originale": "Spider-Man: Far From Home",
-        "anno": 2019,
-        "fase": 3,
-        "saga": "Saga dell'Infinito",
-        "tipo": "Film",
-        "durata": 129,
-        "trama": "Dopo gli eventi che hanno cambiato per sempre il mondo, Peter Parker cerca di lasciarsi alle spalle per qualche tempo le responsabilit├á da supereroe per dedicarsi a una vacanza scolastica in Europa insieme ai suoi amici. I suoi piani, per├▓, vengono interrotti quando Nick Fury lo coinvolge in una nuova missione legata a misteriosi fenomeni che stanno minacciando diverse citt├á. Con l'aiuto di un potente alleato proveniente da un'altra realt├á, Peter si ritrova ad affrontare sfide sempre pi├╣ complesse mentre cerca di capire quale sia il suo posto in un mondo profondamente cambiato. La sua estate sta per prendere una svolta inaspettata.",
-        "poster": "assets/poster/023_spider_man_far_from_home.jpg",
-        "content_id": "movie-spider-man-far-from-home-2019"
-    },
-    {
-        "id": 26,
-        "titolo": "Eternals",
-        "titolo_originale": "Eternals",
-        "anno": 2021,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 157,
-        "trama": "Da migliaia di anni, gli Eterni vivono sulla Terra in segreto, osservando l'evoluzione dell'umanit├á e intervenendo solo quando necessario per proteggerla da una minaccia conosciuta come Devianti. Dopo secoli di separazione e una lunga pace apparente, eventi inattesi convincono il gruppo a riunirsi nuovamente per affrontare un pericolo che sembra legato sia al loro passato sia al destino del pianeta. Mentre antichi legami vengono messi alla prova e nuove domande emergono sulle loro origini e sulla loro missione, gli Eterni dovranno decidere quale ruolo assumere in un mondo profondamente cambiato. Una nuova sfida sta per ridefinire tutto ci├▓ che conoscono.",
-        "poster": "assets/poster/026_eternals.jpg",
-        "content_id": "movie-eternals-2021"
-    },
-    {
-        "id": 27,
-        "titolo": "Spider-Man: No Way Home",
-        "titolo_originale": "Spider-Man: No Way Home",
-        "anno": 2021,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 148,
-        "trama": "Dopo che la sua identit├á viene resa pubblica, Peter Parker si ritrova improvvisamente al centro dell'attenzione mediatica e costretto a gestire conseguenze che coinvolgono non solo la sua vita, ma anche quella delle persone a lui pi├╣ vicine. Nel tentativo di trovare una soluzione, si rivolge a Doctor Strange, sperando di poter ristabilire una situazione ormai fuori controllo. Tuttavia, un evento inaspettato altera un equilibrio fragile e apre la strada a nuove minacce che superano tutto ci├▓ che Peter ha affrontato fino a quel momento. Per proteggere chi ama, dovr├á affrontare una sfida che metter├á alla prova il suo coraggio e il suo senso di responsabilit├á.",
-        "poster": "assets/poster/027_spider_man_no_way_home.jpg",
-        "content_id": "movie-spider-man-no-way-home-2021"
-    },
-    {
-        "id": 28,
-        "titolo": "Doctor Strange nel Multiverso della Follia",
-        "titolo_originale": "Doctor Strange in the Multiverse of Madness",
-        "anno": 2022,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 126,
-        "trama": "Dopo aver affrontato eventi che hanno messo in discussione la realt├á stessa, Stephen Strange continua a proteggere il mondo dalle minacce legate alle arti mistiche. Quando una giovane ragazza dotata di un potere straordinario entra improvvisamente nella sua vita, Strange si ritrova coinvolto in una nuova avventura che attraversa realt├á sconosciute e pericoli provenienti da dimensioni diverse. Mentre i confini del Multiverso diventano sempre pi├╣ instabili, il potente stregone dovr├á affrontare sfide che metteranno alla prova le sue convinzioni, le sue capacit├á e il suo ruolo come difensore di un equilibrio sempre pi├╣ fragile.",
-        "poster": "assets/poster/028_doctor_strange_multiverse_of_madness.jpg",
-        "content_id": "movie-doctor-strange-in-the-multiverse-of-madness-2022"
-    },
-    {
-        "id": 40,
-        "title": "Hawkeye",
-        "originalTitle": "Hawkeye",
-        "year": 2021,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 297,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo gli eventi che hanno cambiato il mondo, Clint Barton cerca di lasciarsi alle spalle il passato e trascorrere un tranquillo periodo natalizio con la propria famiglia a New York. I suoi piani vengono per├▓ sconvolti quando riemergono conseguenze legate a vecchie vicende che sembravano ormai concluse. Nel frattempo, la giovane Kate Bishop, arciera dal talento straordinario e grande ammiratrice degli Avengers, si ritrova coinvolta in una serie di eventi imprevedibili che la portano sulla strada di Clint. Costretti a collaborare, i due dovranno affrontare minacce inaspettate, misteri e pericolosi avversari, mentre scoprono cosa significhi davvero essere un eroe. In un'avventura ricca di azione, umorismo e spirito natalizio, il passato e il futuro di Hawkeye finiscono per intrecciarsi.",
-        "poster": "assets/poster/040_hawkeye_s1.jpg",
-        "content_id": "series-hawkeye-2021-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Never Meet Your Heroes",
-                "duration": 47
-            },
-            {
-                "number": 2,
-                "title": "Hide and Seek",
-                "duration": 51
-            },
-            {
-                "number": 3,
-                "title": "Echoes",
-                "duration": 43
-            },
-            {
-                "number": 4,
-                "title": "Partners, Am I Right?",
-                "duration": 48
-            },
-            {
-                "number": 5,
-                "title": "Ronin",
-                "duration": 46
-            },
-            {
-                "number": 6,
-                "title": "So This Is Christmas?",
-                "duration": 62
-            }
-        ]
-    },
-    {
-        "id": 41,
-        "title": "Moon Knight",
-        "originalTitle": "Moon Knight",
-        "year": 2022,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 286,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Steven Grant conduce una vita apparentemente ordinaria, scandita da abitudini tranquille e da continui episodi di smarrimento che fatica a spiegare. Quando strani eventi iniziano a susseguirsi con sempre maggiore frequenza, Steven scopre di essere coinvolto in una realt├á molto pi├╣ complessa di quanto abbia mai immaginato. Mentre cerca risposte sulla propria identit├á, si ritrova trascinato in un conflitto che affonda le radici nell'antico Egitto e che coinvolge forze misteriose, figure enigmatiche e poteri al di l├á della comprensione comune. Tra azione, suspense e mistero, il suo viaggio lo porter├á a mettere in discussione tutto ci├▓ che crede di sapere su s├® stesso e sul proprio destino.",
-        "poster": "assets/poster/041_moon_knight_s1.jpg",
-        "content_id": "series-moon-knight-2022-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "The Goldfish Problem",
-                "duration": 47
-            },
-            {
-                "number": 2,
-                "title": "Summon the Suit",
-                "duration": 51
-            },
-            {
-                "number": 3,
-                "title": "The Friendly Type",
-                "duration": 53
-            },
-            {
-                "number": 4,
-                "title": "The Tomb",
-                "duration": 51
-            },
-            {
-                "number": 5,
-                "title": "Asylum",
-                "duration": 47
-            },
-            {
-                "number": 6,
-                "title": "Gods and Monsters",
-                "duration": 37
-            }
-        ]
-    },
-    {
-        "id": 30,
-        "titolo": "Black Panther: Wakanda Forever",
-        "titolo_originale": "Black Panther: Wakanda Forever",
-        "anno": 2022,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 161,
-        "trama": "Dopo un periodo di profondi cambiamenti, il Wakanda si trova ad affrontare nuove sfide mentre cerca di proteggere la propria identit├á, le proprie risorse e il proprio ruolo nel mondo. Le pressioni internazionali aumentano e l'equilibrio del regno viene messo alla prova dall'emergere di una potente civilt├á nascosta che custodisce segreti e interessi destinati a entrare in conflitto con quelli della nazione africana. Mentre leader, guerrieri e alleati cercano una strada per affrontare la situazione, il futuro del Wakanda appare sempre pi├╣ incerto. Per superare questa crisi sar├á necessario trovare la forza di guardare avanti senza dimenticare ci├▓ che lo ha reso unico.",
-        "poster": "assets/poster/030_black_panther_wakanda_forever.jpg",
-        "content_id": "movie-black-panther-wakanda-forever-2022"
-    },
-    {
-        "id": 43,
-        "title": "She-Hulk: Attorney at Law",
-        "originalTitle": "She-Hulk: Attorney at Law",
-        "year": 2022,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 9,
-        "duration": 310,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Jennifer Walters ├¿ una brillante avvocatessa specializzata in casi complessi che cerca di costruire la propria carriera mantenendo un equilibrio tra lavoro, vita privata e responsabilit├á quotidiane. La sua routine cambia radicalmente quando un imprevisto la porta ad acquisire straordinarie capacit├á che la rendono diversa da chiunque altro. Costretta ad adattarsi a una nuova realt├á, Jennifer si ritrova a gestire contemporaneamente le sfide della professione legale e quelle legate alla sua inaspettata condizione. Mentre affronta clienti insoliti, situazioni imprevedibili e nuove opportunit├á, dovr├á trovare il proprio posto in un mondo dove supereroi e persone comuni convivono ogni giorno.",
-        "poster": "assets/poster/043_she_hulk_attorney_at_law_s1.jpg",
-        "content_id": "series-she-hulk-attorney-at-law-2022-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "A Normal Amount of Rage",
-                "duration": 38
-            },
-            {
-                "number": 2,
-                "title": "Superhuman Law",
-                "duration": 31
-            },
-            {
-                "number": 3,
-                "title": "The People vs. Emil Blonsky",
-                "duration": 35
-            },
-            {
-                "number": 4,
-                "title": "Is This Not Real Magic?",
-                "duration": 35
-            },
-            {
-                "number": 5,
-                "title": "Mean, Green, and Straight Poured into These Jeans",
-                "duration": 33
-            },
-            {
-                "number": 6,
-                "title": "Just Jen",
-                "duration": 32
-            },
-            {
-                "number": 7,
-                "title": "The Retreat",
-                "duration": 35
-            },
-            {
-                "number": 8,
-                "title": "Ribbit and Rip It",
-                "duration": 37
-            },
-            {
-                "number": 9,
-                "title": "Whose Show Is This?",
-                "duration": 34
-            }
-        ]
-    },
-    {
-        "id": 42,
-        "title": "Ms. Marvel",
-        "originalTitle": "Ms. Marvel",
-        "year": 2022,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 282,
-        "phase": 4,
-        "saga": "Saga del Multiverso",
-        "overview": "Kamala Khan ├¿ una brillante adolescente di Jersey City che cerca il proprio posto nel mondo tra scuola, amicizie, famiglia e una sconfinata passione per i supereroi, in particolare per Captain Marvel. La sua vita cambia improvvisamente quando uno straordinario evento le permette di accedere a capacit├á che vanno oltre ogni immaginazione. Mentre cerca di comprendere l'origine di questi nuovi poteri e le responsabilit├á che ne derivano, Kamala dovr├á affrontare sfide personali, scoprire aspetti inediti delle proprie radici e imparare cosa significhi davvero diventare un'eroina. Tra crescita personale, avventura e scoperta, il suo percorso segna l'inizio di una nuova figura destinata a lasciare il segno nell'Universo Marvel.",
-        "poster": "assets/poster/042_ms._marvel_s1.jpg",
-        "content_id": "series-ms-marvel-2022-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Generation Why",
-                "duration": 51
-            },
-            {
-                "number": 2,
-                "title": "Crushed",
-                "duration": 49
-            },
-            {
-                "number": 3,
-                "title": "Destined",
-                "duration": 48
-            },
-            {
-                "number": 4,
-                "title": "Seeing Red",
-                "duration": 48
-            },
-            {
-                "number": 5,
-                "title": "Time and Again",
-                "duration": 47
-            },
-            {
-                "number": 6,
-                "title": "No Normal",
-                "duration": 39
-            }
-        ]
-    },
-    {
-        "id": 29,
-        "titolo": "Thor: Love and Thunder",
-        "titolo_originale": "Thor: Love and Thunder",
-        "anno": 2022,
-        "fase": 4,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 119,
-        "trama": "Dopo aver attraversato battaglie che hanno cambiato il destino dell'universo, Thor cerca di ritrovare un equilibrio nella propria vita e di comprendere quale direzione seguire. Il suo percorso viene per├▓ interrotto dall'emergere di una nuova e temibile minaccia che prende di mira gli d├¿i di diversi mondi. Quando il pericolo si avvicina sempre di pi├╣, Thor ├¿ costretto a tornare in azione e a intraprendere un viaggio che lo porter├á ad affrontare sfide inaspettate insieme a vecchi e nuovi alleati. Tra responsabilit├á, emozioni e pericoli sempre pi├╣ grandi, il Dio del Tuono dovr├á prepararsi a una prova che metter├á in discussione molte delle sue certezze.",
-        "poster": "assets/poster/029_thor_love_and_thunder.jpg",
-        "content_id": "movie-thor-love-and-thunder-2022"
-    },
-    {
-        "id": 31,
-        "titolo": "Ant-Man and the Wasp: Quantumania",
-        "titolo_originale": "Ant-Man and the Wasp: Quantumania",
-        "anno": 2023,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 124,
-        "trama": "Dopo aver contribuito a salvare il mondo insieme agli Avengers, Scott Lang cerca di godersi una vita pi├╣ tranquilla accanto alla propria famiglia. Tuttavia, una nuova scoperta legata alle ricerche sul Regno Quantico porta lui, Hope van Dyne e i loro cari a confrontarsi con fenomeni che sfuggono alla comprensione della scienza convenzionale. Quando un esperimento prende una piega inaspettata, il gruppo viene trascinato in un luogo misterioso popolato da nuove civilt├á, pericoli sconosciuti e segreti nascosti da tempo. Per trovare una via di ritorno, dovranno affrontare una sfida che potrebbe avere conseguenze ben oltre il loro mondo.",
-        "poster": "assets/poster/031_ant_man_quantumania.jpg",
-        "content_id": "movie-ant-man-and-the-wasp-quantumania-2023"
-    },
-    {
-        "id": 32,
-        "titolo": "Guardiani della Galassia Vol. 3",
-        "titolo_originale": "Guardians of the Galaxy Vol. 3",
-        "anno": 2023,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 150,
-        "trama": "I Guardiani della Galassia si sono stabiliti a Knowhere e cercano di costruire una nuova normalit├á dopo le difficolt├á affrontate negli anni precedenti. Quando un evento improvviso mette in pericolo uno dei membri della squadra, Peter Quill e i suoi compagni sono costretti a intraprendere una missione urgente che li porter├á a confrontarsi con segreti nascosti nel passato di Rocket. Mentre il gruppo attraversa mondi sconosciuti e affronta avversari sempre pi├╣ pericolosi, emergono verit├á che potrebbero cambiare per sempre il loro futuro. Per riuscire nella loro impresa, i Guardiani dovranno contare ancora una volta sulla forza del legame che li unisce.",
-        "poster": "assets/poster/032_guardians_of_the_galaxy_vol_3.jpg",
-        "content_id": "movie-guardians-of-the-galaxy-vol-3-2023"
-    },
-    {
-        "id": 44,
-        "title": "Secret Invasion",
-        "originalTitle": "Secret Invasion",
-        "year": 2023,
-        "type": "series",
-        "season": 1,
-        "episodeCount": 6,
-        "duration": 267,
-        "phase": 5,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo anni trascorsi a proteggere il pianeta da minacce provenienti da ogni angolo dell'universo, Nick Fury torna sulla Terra per affrontare una crisi che mette in discussione la fiducia nelle istituzioni e nelle persone che lo circondano. Quando emergono indizi di una pericolosa infiltrazione segreta, Fury si ritrova coinvolto in una complessa operazione che potrebbe avere conseguenze globali. Con alleati vecchi e nuovi al suo fianco, dovr├á muoversi in un clima di sospetto crescente, dove distinguere amici e nemici diventa sempre pi├╣ difficile. Tra spionaggio, tensione e colpi di scena, la serie esplora una minaccia nascosta che rischia di cambiare gli equilibri del mondo.",
-        "poster": "assets/poster/044_secret_invasion_s1.jpg",
-        "content_id": "series-secret-invasion-2023-s1",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Resurrection",
-                "duration": 55
-            },
-            {
-                "number": 2,
-                "title": "Promises",
-                "duration": 58
-            },
-            {
-                "number": 3,
-                "title": "Betrayed",
-                "duration": 42
-            },
-            {
-                "number": 4,
-                "title": "Beloved",
-                "duration": 38
-            },
-            {
-                "number": 5,
-                "title": "Harvest",
-                "duration": 36
-            },
-            {
-                "number": 6,
-                "title": "Home",
-                "duration": 38
-            }
-        ]
-    },
-    {
-        "id": 33,
-        "titolo": "The Marvels",
-        "titolo_originale": "The Marvels",
-        "anno": 2023,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 105,
-        "trama": "Carol Danvers continua a proteggere l'universo affrontando le conseguenze di decisioni prese durante le sue missioni tra le stelle. Quando una nuova minaccia inizia a destabilizzare l'equilibrio di diversi mondi, un fenomeno inatteso collega i suoi poteri a quelli di Kamala Khan e Monica Rambeau. Costrette a collaborare nonostante le loro esperienze molto diverse, le tre eroine scoprono che ogni utilizzo delle loro abilit├á le coinvolge in modi imprevedibili. Mentre il pericolo continua a crescere e nuove sfide emergono su scala cosmica, dovranno imparare a lavorare come una squadra per affrontare una situazione che potrebbe avere conseguenze ben oltre la Terra.",
-        "poster": "assets/poster/033_the_marvels.jpg",
-        "content_id": "movie-the-marvels-2023"
-    },
-    {
-        "id": 45,
-        "title": "Loki",
-        "originalTitle": "Loki",
-        "year": 2023,
-        "type": "series",
-        "season": 2,
-        "episodeCount": 6,
-        "duration": 310,
-        "phase": 5,
-        "saga": "Saga del Multiverso",
-        "overview": "Dopo gli eventi che hanno messo in discussione gli equilibri dell'esistenza stessa, Loki si ritrova nuovamente coinvolto nelle attivit├á della TVA, un'organizzazione alle prese con conseguenze sempre pi├╣ difficili da controllare. Insieme a vecchi alleati e nuove figure chiave, il Dio dell'Inganno intraprende una corsa contro il tempo per comprendere ci├▓ che sta accadendo attraverso le linee temporali e per evitare che il caos si diffonda su scala imprevedibile. Tra misteri, scoperte e decisioni cruciali, Loki dovr├á affrontare sfide che metteranno alla prova la sua identit├á, le sue convinzioni e il ruolo che intende avere nel destino del multiverso.",
-        "poster": "assets/poster/045_loki_s2.jpg",
-        "content_id": "series-loki-2023-s2",
-        "episodes": [
-            {
-                "number": 1,
-                "title": "Ouroboros",
-                "duration": 49
-            },
-            {
-                "number": 2,
-                "title": "Breaking Brad",
-                "duration": 51
-            },
-            {
-                "number": 3,
-                "title": "1893",
-                "duration": 56
-            },
-            {
-                "number": 4,
-                "title": "Heart of the TVA",
-                "duration": 49
-            },
-            {
-                "number": 5,
-                "title": "Science/Fiction",
-                "duration": 47
-            },
-            {
-                "number": 6,
-                "title": "Glorious Purpose",
-                "duration": 58
-            }
-        ]
-    },
-    {
-        "id": 34,
-        "titolo": "Deadpool & Wolverine",
-        "titolo_originale": "Deadpool & Wolverine",
-        "anno": 2024,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 127,
-        "trama": "Wade Wilson ha lasciato alle spalle le avventure da mercenario mascherato e cerca di costruirsi una vita pi├╣ tranquilla lontano dall'azione. Quando un evento inatteso lo mette in contatto con forze che operano su scala ben pi├╣ grande di quanto abbia mai affrontato, si ritrova trascinato in una missione che potrebbe avere conseguenze su pi├╣ realt├á. Per portarla a termine, Wade ├¿ costretto a collaborare con Wolverine, un individuo tanto abile quanto difficile da gestire. Tra pericoli imprevedibili, scontri spettacolari e continui contrasti caratteriali, i due dovranno trovare un modo per lavorare insieme davanti a una minaccia che non pu├▓ essere ignorata.",
-        "poster": "assets/poster/034_deadpool_wolverine.jpg",
-        "content_id": "movie-deadpool-wolverine-2024"
-    },
-    {
-        "id": 35,
-        "titolo": "Captain America: Brave New World",
-        "titolo_originale": "Captain America: Brave New World",
-        "anno": 2025,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 118,
-        "trama": "Dopo aver raccolto l'eredit├á di Captain America, Sam Wilson continua a operare come simbolo di speranza e difensore della stabilit├á globale in un mondo sempre pi├╣ complesso. Quando un incontro con il nuovo presidente degli Stati Uniti lo trascina al centro di una crisi internazionale, Sam si ritrova coinvolto in una rete di eventi che minaccia di alterare delicati equilibri politici e di sicurezza. Mentre emergono forze che agiscono nell'ombra e crescono le tensioni tra diverse fazioni, il nuovo Captain America dovr├á fare affidamento sulle proprie capacit├á e sui propri valori per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
-        "poster": "assets/poster/035_captain_america_brave_new_world.jpg",
-        "content_id": "movie-captain-america-brave-new-world-2025"
-    },
-    {
-        "id": 36,
-        "titolo": "Thunderbolts*",
-        "titolo_originale": "Thunderbolts*",
-        "anno": 2025,
-        "fase": 5,
-        "saga": "Saga del Multiverso",
-        "tipo": "Film",
-        "durata": 126,
-        "trama": "Quando una serie di circostanze li porta a trovarsi coinvolti nella stessa pericolosa missione, un gruppo di individui provenienti da percorsi molto diversi ├¿ costretto a collaborare nonostante diffidenze, rivalit├á e motivazioni contrastanti. Lontani dall'immagine tradizionale degli eroi, questi operativi devono affrontare una situazione che li pone davanti a minacce imprevedibili e decisioni difficili. Mentre il passato di ciascuno torna a influenzare il presente e gli equilibri del gruppo vengono continuamente messi alla prova, la squadra dovr├á trovare un modo per lavorare insieme. Ci├▓ che li attende potrebbe cambiare il loro destino e quello di molte altre persone.",
-        "poster": "assets/poster/036_thunderbolts.jpg",
-        "content_id": "movie-thunderbolts-2025"
-    }
+        "duration": 42
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 47,
+    "title": "Jessica Jones",
+    "originalTitle": "Jessica Jones",
+    "year": 2015,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 13,
+    "duration": 690,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "overview": "Dopo aver lasciato alle spalle un passato segnato da esperienze traumatiche, Jessica Jones cerca di ricostruire la propria vita lavorando come investigatrice privata a New York. Dotata di capacità straordinarie ma poco incline a essere considerata un'eroina, Jessica preferisce mantenere un basso profilo e concentrarsi sui casi dei suoi clienti. Quando una nuova indagine riporta alla luce ombre che credeva di aver superato, si ritrova costretta ad affrontare paure, ricordi e minacce che rischiano di travolgere non solo lei, ma anche le persone a cui tiene. In una storia che unisce mistero, tensione e dramma personale, Jessica dovrà trovare la forza di confrontarsi con il proprio passato per proteggere il proprio futuro.",
+    "poster": "assets/poster/047_jessica_jones_s1.jpg",
+    "content_id": "series-jessica-jones-2015-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "AKA Ladies Night",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "AKA Crush Syndrome",
+        "duration": 54
+      },
+      {
+        "number": 3,
+        "title": "AKA It's Called Whiskey",
+        "duration": 53
+      },
+      {
+        "number": 4,
+        "title": "AKA 99 Friends",
+        "duration": 51
+      },
+      {
+        "number": 5,
+        "title": "AKA The Sandwich Saved Me",
+        "duration": 52
+      },
+      {
+        "number": 6,
+        "title": "AKA You're a Winner!",
+        "duration": 52
+      },
+      {
+        "number": 7,
+        "title": "AKA Top Shelf Perverts",
+        "duration": 50
+      },
+      {
+        "number": 8,
+        "title": "AKA WWJD?",
+        "duration": 53
+      },
+      {
+        "number": 9,
+        "title": "AKA Sin Bin",
+        "duration": 52
+      },
+      {
+        "number": 10,
+        "title": "AKA 1,000 Cuts",
+        "duration": 54
+      },
+      {
+        "number": 11,
+        "title": "AKA I've Got the Blues",
+        "duration": 51
+      },
+      {
+        "number": 12,
+        "title": "AKA Take a Bloody Number",
+        "duration": 54
+      },
+      {
+        "number": 13,
+        "title": "AKA Smile",
+        "duration": 63
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "titolo": "Avengers: Age of Ultron",
+    "titolo_originale": "Avengers: Age of Ultron",
+    "anno": 2015,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 141,
+    "trama": "Dopo numerose missioni combattute insieme, gli Avengers continuano a proteggere il pianeta dalle minacce che mettono in pericolo la stabilità globale. Nel tentativo di trovare una soluzione capace di garantire maggiore sicurezza al mondo, Tony Stark avvia un ambizioso progetto che nasce dalle tecnologie e dalle conoscenze ottenute negli anni precedenti. Tuttavia, eventi imprevisti trasformano rapidamente quella che sembrava un'opportunità in un nuovo e pericoloso problema. Con il futuro dell'umanità in gioco, gli Avengers dovranno affrontare una sfida senza precedenti che metterà alla prova la loro unità e la loro determinazione.",
+    "poster": "assets/poster/011_avengers_age_of_ultron.jpg",
+    "content_id": "movie-avengers-age-of-ultron-2015"
+  },
+  {
+    "id": 12,
+    "titolo": "Ant-Man",
+    "titolo_originale": "Ant-Man",
+    "anno": 2015,
+    "fase": 2,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 117,
+    "trama": "Scott Lang è un uomo determinato a ricostruire la propria vita e a riconquistare un posto accanto alla sua famiglia dopo aver commesso errori che hanno segnato il suo passato. Quando un'occasione inaspettata lo mette in contatto con una tecnologia straordinaria capace di alterare le dimensioni del suo corpo, Scott si ritrova coinvolto in una missione molto più grande di quanto avesse immaginato. Guidato da un brillante scienziato e costretto ad apprendere abilità del tutto nuove, dovrà affrontare una minaccia che potrebbe avere conseguenze ben oltre il mondo della scienza. Per riuscirci, sarà necessario scoprire cosa significa davvero diventare un eroe.",
+    "poster": "assets/poster/012_ant_man.jpg",
+    "content_id": "movie-ant-man-2015",
+    "overview": ""
+  },
+  {
+    "id": 48,
+    "title": "Daredevil",
+    "originalTitle": "Daredevil",
+    "year": 2016,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 13,
+    "duration": 718,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "overview": "Mentre continua a proteggere Hell's Kitchen sia come avvocato sia come vigilante mascherato, Matt Murdock si trova ad affrontare nuove sfide che mettono alla prova le sue convinzioni e il suo senso della giustizia. L'arrivo di figure estremamente pericolose e dai metodi radicalmente diversi dai suoi costringe Daredevil a interrogarsi sul confine tra legge, vendetta e responsabilità personale. Allo stesso tempo, la sua doppia vita inizia ad avere ripercussioni sempre più profonde sui rapporti con amici, alleati e colleghi. In una città attraversata da tensioni crescenti, Matt dovrà prendere decisioni difficili che influenzeranno il suo futuro e il modo in cui combatte per difendere chi non può proteggersi da solo.",
+    "poster": "assets/poster/048_daredevil_s2.jpg",
+    "content_id": "series-daredevil-2016-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Bang",
+        "duration": 53
+      },
+      {
+        "number": 2,
+        "title": "Dogs to a Gunfight",
+        "duration": 55
+      },
+      {
+        "number": 3,
+        "title": "New York's Finest",
+        "duration": 58
+      },
+      {
+        "number": 4,
+        "title": "Penny and Dime",
+        "duration": 58
+      },
+      {
+        "number": 5,
+        "title": "Kinbaku",
+        "duration": 55
+      },
+      {
+        "number": 6,
+        "title": "Regrets Only",
+        "duration": 54
+      },
+      {
+        "number": 7,
+        "title": "Semper Fidelis",
+        "duration": 58
+      },
+      {
+        "number": 8,
+        "title": "Guilty as Sin",
+        "duration": 56
+      },
+      {
+        "number": 9,
+        "title": "Seven Minutes in Heaven",
+        "duration": 56
+      },
+      {
+        "number": 10,
+        "title": "The Man in the Box",
+        "duration": 57
+      },
+      {
+        "number": 11,
+        "title": ".380",
+        "duration": 55
+      },
+      {
+        "number": 12,
+        "title": "The Dark at the End of the Tunnel",
+        "duration": 58
+      },
+      {
+        "number": 13,
+        "title": "A Cold Day in Hell's Kitchen",
+        "duration": 45
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 13,
+    "titolo": "Captain America: Civil War",
+    "titolo_originale": "Captain America: Civil War",
+    "anno": 2016,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 147,
+    "trama": "A seguito di una serie di eventi che hanno coinvolto gli Avengers in diverse parti del mondo, cresce il dibattito sul ruolo e sulle responsabilità dei supereroi. Mentre governi e istituzioni propongono nuove misure per regolamentarne le attività, Steve Rogers e Tony Stark si ritrovano su posizioni sempre più distanti riguardo al futuro del gruppo. Le tensioni aumentano quando una nuova minaccia inizia a intrecciarsi con questioni personali e politiche, mettendo alla prova fiducia, alleanze e convinzioni. Con il destino degli Avengers in bilico, ogni scelta potrebbe avere conseguenze difficili da prevedere.",
+    "poster": "assets/poster/013_captain_america_civil_war.jpg",
+    "content_id": "movie-captain-america-civil-war-2016",
+    "overview": ""
+  },
+  {
+    "id": 24,
+    "titolo": "Black Widow",
+    "titolo_originale": "Black Widow",
+    "anno": 2021,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 134,
+    "trama": "Dopo essersi ritrovata al centro di eventi che hanno diviso gli Avengers, Natasha Romanoff è costretta a operare lontano dagli alleati su cui un tempo poteva contare. Mentre cerca di sfuggire a chi la sta inseguendo, una minaccia legata al suo passato riemerge improvvisamente, costringendola a confrontarsi con capitoli della propria vita che aveva cercato di lasciarsi alle spalle. Tra vecchi legami, segreti irrisolti e avversari determinati, Natasha intraprende un viaggio che la porterà a fare i conti con le conseguenze delle proprie scelte. Per affrontare ciò che l'attende dovrà riscoprire parti della sua storia mai davvero dimenticate.",
+    "poster": "assets/poster/024_black_widow.jpg",
+    "content_id": "movie-black-widow-2021"
+  },
+  {
+    "id": 18,
+    "titolo": "Black Panther",
+    "titolo_originale": "Black Panther",
+    "anno": 2018,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 134,
+    "trama": "Dopo gli eventi che hanno cambiato il destino della sua famiglia, T'Challa torna in Wakanda per assumere un ruolo fondamentale all'interno della nazione più avanzata del pianeta. Mentre cerca di guidare il proprio popolo e di onorare l'eredità ricevuta, nuove minacce iniziano a emergere sia all'interno che all'esterno dei confini del regno. Quando vecchi segreti e interessi contrapposti mettono in discussione l'equilibrio del Wakanda, T'Challa si trova ad affrontare sfide che coinvolgono non solo il suo futuro, ma anche quello della sua nazione. Per proteggere ciò che ama, dovrà dimostrare di essere all'altezza delle proprie responsabilità.",
+    "poster": "assets/poster/018_black_panther.jpg",
+    "content_id": "movie-black-panther-2018",
+    "overview": ""
+  },
+  {
+    "id": 16,
+    "titolo": "Spider-Man: Homecoming",
+    "titolo_originale": "Spider-Man: Homecoming",
+    "anno": 2017,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 133,
+    "trama": "Dopo aver vissuto un'esperienza straordinaria al fianco degli Avengers, Peter Parker cerca di conciliare la vita quotidiana di uno studente con le responsabilità del suo alter ego mascherato. Desideroso di dimostrare il proprio valore come supereroe, continua a pattugliare le strade di New York in attesa dell'occasione giusta per fare la differenza. Quando una nuova minaccia inizia a emergere nel mondo criminale della città, Peter si ritrova coinvolto in una situazione più pericolosa di quanto avesse previsto. Tra scuola, amicizie e sfide sempre più grandi, dovrà capire cosa significhi davvero essere un eroe.",
+    "poster": "assets/poster/016_spider_man_homecoming.jpg",
+    "content_id": "movie-spider-man-homecoming-2017",
+    "overview": ""
+  },
+  {
+    "id": 14,
+    "titolo": "Doctor Strange",
+    "titolo_originale": "Doctor Strange",
+    "anno": 2016,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 115,
+    "trama": "Stephen Strange è un brillante e celebre neurochirurgo la cui vita cambia radicalmente dopo un grave incidente che compromette la sua carriera e mette in crisi tutte le sue certezze. Determinato a trovare una soluzione che la medicina tradizionale non sembra potergli offrire, intraprende un viaggio che lo conduce verso conoscenze e realtà completamente inaspettate. Entrando in contatto con antiche discipline e forze che sfuggono alla comprensione comune, Strange scopre un universo molto più vasto di quanto avesse mai immaginato. Di fronte a nuove responsabilità e pericoli sconosciuti, dovrà decidere quale strada seguire per il proprio futuro.",
+    "poster": "assets/poster/014_doctor_strange.jpg",
+    "content_id": "movie-doctor-strange-2016",
+    "overview": ""
+  },
+  {
+    "id": 17,
+    "titolo": "Thor: Ragnarok",
+    "titolo_originale": "Thor: Ragnarok",
+    "anno": 2017,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 130,
+    "trama": "Dopo anni trascorsi a proteggere i Nove Regni e ad affrontare minacce provenienti da mondi diversi, Thor torna ad Asgard per fare luce su eventi che potrebbero mettere in pericolo il futuro del suo popolo. Ben presto si trova coinvolto in una serie di circostanze impreviste che lo allontanano dalla sua casa e lo costringono a confrontarsi con nuove realtà, alleati inattesi e avversari estremamente potenti. Mentre una minaccia senza precedenti incombe su Asgard, il Dio del Tuono dovrà intraprendere una corsa contro il tempo per impedire che il destino del suo regno venga compromesso definitivamente.",
+    "poster": "assets/poster/017_thor_ragnarok.jpg",
+    "content_id": "movie-thor-ragnarok-2017"
+  },
+  {
+    "id": 20,
+    "titolo": "Ant-Man and the Wasp",
+    "titolo_originale": "Ant-Man and the Wasp",
+    "anno": 2018,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 118,
+    "trama": "Mentre cerca di mantenere un equilibrio tra la vita privata e le conseguenze delle proprie scelte recenti, Scott Lang continua a fare i conti con le responsabilità legate al ruolo di Ant-Man. Quando Hope van Dyne e Hank Pym tornano a chiedere il suo aiuto per una missione di fondamentale importanza, Scott si ritrova coinvolto in una nuova avventura che esplora aspetti ancora sconosciuti della tecnologia delle particelle Pym. Tra alleanze, ostacoli inattesi e una minaccia che agisce nell'ombra, Ant-Man e Wasp dovranno collaborare per affrontare una sfida che potrebbe cambiare molte cose per il loro futuro.",
+    "poster": "assets/poster/020_ant_man_and_the_wasp.jpg",
+    "content_id": "movie-ant-man-and-the-wasp-2018"
+  },
+  {
+    "id": 19,
+    "titolo": "Avengers: Infinity War",
+    "titolo_originale": "Avengers: Infinity War",
+    "anno": 2018,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 149,
+    "trama": "Da anni, eroi provenienti dalla Terra e da angoli lontani della galassia affrontano minacce sempre più grandi, spesso senza conoscere il legame che le unisce. Quando il potente Thanos avvia la propria ricerca delle Gemme dell'Infinito, il pericolo assume una portata senza precedenti e coinvolge direttamente Avengers, Guardiani della Galassia e altri alleati. Mentre il tempo scorre rapidamente e i fronti di battaglia si moltiplicano, i protagonisti sono costretti a prendere decisioni difficili per impedire che un singolo individuo ottenga un potere in grado di alterare il destino dell'universo. La sfida che li attende cambierà ogni cosa.",
+    "poster": "assets/poster/019_avengers_infinity_war.jpg",
+    "content_id": "movie-avengers-infinity-war-2018",
+    "overview": ""
+  },
+  {
+    "id": 22,
+    "titolo": "Avengers: Endgame",
+    "titolo_originale": "Avengers: Endgame",
+    "anno": 2019,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 181,
+    "trama": "L'epica conclusione della Saga dell'Infinito, fenomeno acclamato dalla critica di tutto il mondo, in una drammatica resa dei conti che vede gli Avengers contro il cattivo più potente dell'universo, Thanos. Dopo che eventi devastanti hanno spazzato via metà della popolazione mondiale e hanno disperso i loro ranghi, gli eroi rimasti lottano per andare avanti, ma dovranno farlo insieme se vorranno ripristinare l'ordine e l'armonia nell'universo e salvare i propri cari. Una possibilità inaspettata riaccende la speranza di poter cambiare il corso degli eventi. Riuniti da un obiettivo comune, Avengers e alleati dovranno prepararsi ad affrontare una sfida che richiederà coraggio, determinazione e sacrificio. Con il futuro in bilico e il tempo che scorre inesorabile, il destino dell'universo potrebbe dipendere dalle scelte che stanno per compiere.",
+    "poster": "assets/poster/022_avengers_endgame.jpg",
+    "content_id": "movie-avengers-endgame-2019",
+    "overview": ""
+  },
+  {
+    "id": 37,
+    "title": "Loki",
+    "originalTitle": "Loki",
+    "year": 2021,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 308,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo gli eventi che hanno alterato il corso della sua storia, Loki si ritrova improvvisamente in una realtà al di fuori del tempo e dello spazio conosciuti. Arrestato da una misteriosa organizzazione incaricata di preservare l'ordine della linea temporale, il Dio dell'Inganno è costretto a confrontarsi con conseguenze che vanno ben oltre le sue abituali ambizioni. Mentre scopre segreti legati al funzionamento del tempo e dell'universo, Loki viene coinvolto in una missione che potrebbe minacciare l'equilibrio stesso della realtà. Per affrontare ciò che lo attende dovrà mettere in discussione molte delle convinzioni che hanno guidato le sue scelte fino a quel momento.",
+    "poster": "assets/poster/037_loki_s1.jpg",
+    "content_id": "series-loki-2021-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Glorious Purpose",
+        "duration": 52
+      },
+      {
+        "number": 2,
+        "title": "The Variant",
+        "duration": 54
+      },
+      {
+        "number": 3,
+        "title": "Lamentis",
+        "duration": 42
+      },
+      {
+        "number": 4,
+        "title": "The Nexus Event",
+        "duration": 48
+      },
+      {
+        "number": 5,
+        "title": "Journey Into Mystery",
+        "duration": 46
+      },
+      {
+        "number": 6,
+        "title": "For All Time. Always.",
+        "duration": 66
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "title": "WandaVision",
+    "originalTitle": "WandaVision",
+    "year": 2021,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 9,
+    "duration": 352,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo gli eventi che hanno segnato la conclusione della battaglia contro Thanos, Wanda Maximoff cerca di costruire una nuova normalità in una tranquilla cittadina americana insieme a Visione. La loro vita sembra perfetta, scandita da situazioni familiari e atmosfere che richiamano le classiche sitcom televisive di diverse epoche. Con il passare del tempo, però, dettagli insoliti e fenomeni inspiegabili iniziano a incrinare l'apparente serenità della comunità. Mentre i dubbi aumentano e nuove presenze entrano in scena, Wanda si ritrova al centro di un mistero che potrebbe nascondere una realtà molto diversa da quella che appare.",
+    "poster": "assets/poster/038_wandavision_s1.jpg",
+    "content_id": "series-wandavision-2021-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Filmed Before a Live Studio Audience",
+        "duration": 30
+      },
+      {
+        "number": 2,
+        "title": "Don't Touch That Dial",
+        "duration": 37
+      },
+      {
+        "number": 3,
+        "title": "Now in Color",
+        "duration": 34
+      },
+      {
+        "number": 4,
+        "title": "We Interrupt This Program",
+        "duration": 36
+      },
+      {
+        "number": 5,
+        "title": "On a Very Special Episode...",
+        "duration": 41
+      },
+      {
+        "number": 6,
+        "title": "All-New Halloween Spooktacular!",
+        "duration": 39
+      },
+      {
+        "number": 7,
+        "title": "Breaking the Fourth Wall",
+        "duration": 38
+      },
+      {
+        "number": 8,
+        "title": "Previously On",
+        "duration": 47
+      },
+      {
+        "number": 9,
+        "title": "The Series Finale",
+        "duration": 50
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "titolo": "Shang-Chi e la leggenda dei Dieci Anelli",
+    "titolo_originale": "Shang-Chi and the Legend of the Ten Rings",
+    "anno": 2021,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 132,
+    "trama": "Shang-Chi vive una vita apparentemente normale a San Francisco, cercando di lasciarsi alle spalle un passato che ha scelto di non affrontare. Quando un incontro improvviso lo costringe a confrontarsi con persone e segreti legati alla sua infanzia, il giovane si ritrova coinvolto in eventi che credeva ormai lontani. Mentre antiche organizzazioni, legami familiari e poteri straordinari tornano a influenzare il suo destino, Shang-Chi è costretto a intraprendere un viaggio che lo porterà a scoprire verità nascoste sulle proprie origini. Per affrontare ciò che lo attende dovrà accettare una parte di sé che ha sempre cercato di dimenticare.",
+    "poster": "assets/poster/025_shang_chi.jpg",
+    "content_id": "movie-shang-chi-and-the-legend-of-the-ten-rings-2021"
+  },
+  {
+    "id": 39,
+    "title": "The Falcon and the Winter Soldier",
+    "originalTitle": "The Falcon and the Winter Soldier",
+    "year": 2021,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 325,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo gli eventi che hanno cambiato il mondo, Sam Wilson cerca di comprendere quale sarà il suo futuro e il significato dell'eredità lasciata da Captain America. Nel frattempo, Bucky Barnes prova a costruire una nuova vita confrontandosi con il proprio passato e con le conseguenze delle sue azioni. Quando una minaccia emergente mette in discussione l'equilibrio internazionale, i due sono costretti a collaborare nonostante caratteri e visioni molto diversi. Tra missioni pericolose, tensioni politiche e nuove sfide, Sam e Bucky intraprendono un percorso che li porterà a ridefinire il loro ruolo in un mondo in continua evoluzione, mentre il simbolo di Captain America assume un significato sempre più importante per il futuro.",
+    "poster": "assets/poster/039_the_falcon_and_the_winter_soldier_s1.jpg",
+    "content_id": "series-the-falcon-and-the-winter-soldier-2021-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "New World Order",
+        "duration": 50
+      },
+      {
+        "number": 2,
+        "title": "The Star-Spangled Man",
+        "duration": 52
+      },
+      {
+        "number": 3,
+        "title": "Power Broker",
+        "duration": 54
+      },
+      {
+        "number": 4,
+        "title": "The Whole World Is Watching",
+        "duration": 55
+      },
+      {
+        "number": 5,
+        "title": "Truth",
+        "duration": 61
+      },
+      {
+        "number": 6,
+        "title": "One World, One People",
+        "duration": 53
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 23,
+    "titolo": "Spider-Man: Far From Home",
+    "titolo_originale": "Spider-Man: Far From Home",
+    "anno": 2019,
+    "fase": 3,
+    "saga": "Saga dell'Infinito",
+    "tipo": "Film",
+    "durata": 129,
+    "trama": "Dopo gli eventi che hanno cambiato per sempre il mondo, Peter Parker cerca di lasciarsi alle spalle per qualche tempo le responsabilità da supereroe per dedicarsi a una vacanza scolastica in Europa insieme ai suoi amici. I suoi piani, però, vengono interrotti quando Nick Fury lo coinvolge in una nuova missione legata a misteriosi fenomeni che stanno minacciando diverse città. Con l'aiuto di un potente alleato proveniente da un'altra realtà, Peter si ritrova ad affrontare sfide sempre più complesse mentre cerca di capire quale sia il suo posto in un mondo profondamente cambiato. La sua estate sta per prendere una svolta inaspettata.",
+    "poster": "assets/poster/023_spider_man_far_from_home.jpg",
+    "content_id": "movie-spider-man-far-from-home-2019",
+    "overview": ""
+  },
+  {
+    "id": 26,
+    "titolo": "Eternals",
+    "titolo_originale": "Eternals",
+    "anno": 2021,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 157,
+    "trama": "Da migliaia di anni, gli Eterni vivono sulla Terra in segreto, osservando l'evoluzione dell'umanità e intervenendo solo quando necessario per proteggerla da una minaccia conosciuta come Devianti. Dopo secoli di separazione e una lunga pace apparente, eventi inattesi convincono il gruppo a riunirsi nuovamente per affrontare un pericolo che sembra legato sia al loro passato sia al destino del pianeta. Mentre antichi legami vengono messi alla prova e nuove domande emergono sulle loro origini e sulla loro missione, gli Eterni dovranno decidere quale ruolo assumere in un mondo profondamente cambiato. Una nuova sfida sta per ridefinire tutto ciò che conoscono.",
+    "poster": "assets/poster/026_eternals.jpg",
+    "content_id": "movie-eternals-2021"
+  },
+  {
+    "id": 27,
+    "titolo": "Spider-Man: No Way Home",
+    "titolo_originale": "Spider-Man: No Way Home",
+    "anno": 2021,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 148,
+    "trama": "Dopo che la sua identità viene resa pubblica, Peter Parker si ritrova improvvisamente al centro dell'attenzione mediatica e costretto a gestire conseguenze che coinvolgono non solo la sua vita, ma anche quella delle persone a lui più vicine. Nel tentativo di trovare una soluzione, si rivolge a Doctor Strange, sperando di poter ristabilire una situazione ormai fuori controllo. Tuttavia, un evento inaspettato altera un equilibrio fragile e apre la strada a nuove minacce che superano tutto ciò che Peter ha affrontato fino a quel momento. Per proteggere chi ama, dovrà affrontare una sfida che metterà alla prova il suo coraggio e il suo senso di responsabilità.",
+    "poster": "assets/poster/027_spider_man_no_way_home.jpg",
+    "content_id": "movie-spider-man-no-way-home-2021",
+    "overview": ""
+  },
+  {
+    "id": 28,
+    "titolo": "Doctor Strange nel Multiverso della Follia",
+    "titolo_originale": "Doctor Strange in the Multiverse of Madness",
+    "anno": 2022,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 126,
+    "trama": "Dopo aver affrontato eventi che hanno messo in discussione la realtà stessa, Stephen Strange continua a proteggere il mondo dalle minacce legate alle arti mistiche. Quando una giovane ragazza dotata di un potere straordinario entra improvvisamente nella sua vita, Strange si ritrova coinvolto in una nuova avventura che attraversa realtà sconosciute e pericoli provenienti da dimensioni diverse. Mentre i confini del Multiverso diventano sempre più instabili, il potente stregone dovrà affrontare sfide che metteranno alla prova le sue convinzioni, le sue capacità e il suo ruolo come difensore di un equilibrio sempre più fragile.",
+    "poster": "assets/poster/028_doctor_strange_multiverse_of_madness.jpg",
+    "content_id": "movie-doctor-strange-in-the-multiverse-of-madness-2022",
+    "overview": ""
+  },
+  {
+    "id": 40,
+    "title": "Hawkeye",
+    "originalTitle": "Hawkeye",
+    "year": 2021,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 297,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo gli eventi che hanno cambiato il mondo, Clint Barton cerca di lasciarsi alle spalle il passato e trascorrere un tranquillo periodo natalizio con la propria famiglia a New York. I suoi piani vengono però sconvolti quando riemergono conseguenze legate a vecchie vicende che sembravano ormai concluse. Nel frattempo, la giovane Kate Bishop, arciera dal talento straordinario e grande ammiratrice degli Avengers, si ritrova coinvolta in una serie di eventi imprevedibili che la portano sulla strada di Clint. Costretti a collaborare, i due dovranno affrontare minacce inaspettate, misteri e pericolosi avversari, mentre scoprono cosa significhi davvero essere un eroe. In un'avventura ricca di azione, umorismo e spirito natalizio, il passato e il futuro di Hawkeye finiscono per intrecciarsi.",
+    "poster": "assets/poster/040_hawkeye_s1.jpg",
+    "content_id": "series-hawkeye-2021-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Never Meet Your Heroes",
+        "duration": 47
+      },
+      {
+        "number": 2,
+        "title": "Hide and Seek",
+        "duration": 51
+      },
+      {
+        "number": 3,
+        "title": "Echoes",
+        "duration": 43
+      },
+      {
+        "number": 4,
+        "title": "Partners, Am I Right?",
+        "duration": 48
+      },
+      {
+        "number": 5,
+        "title": "Ronin",
+        "duration": 46
+      },
+      {
+        "number": 6,
+        "title": "So This Is Christmas?",
+        "duration": 62
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "title": "Moon Knight",
+    "originalTitle": "Moon Knight",
+    "year": 2022,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 286,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Steven Grant conduce una vita apparentemente ordinaria, scandita da abitudini tranquille e da continui episodi di smarrimento che fatica a spiegare. Quando strani eventi iniziano a susseguirsi con sempre maggiore frequenza, Steven scopre di essere coinvolto in una realtà molto più complessa di quanto abbia mai immaginato. Mentre cerca risposte sulla propria identità, si ritrova trascinato in un conflitto che affonda le radici nell'antico Egitto e che coinvolge forze misteriose, figure enigmatiche e poteri al di là della comprensione comune. Tra azione, suspense e mistero, il suo viaggio lo porterà a mettere in discussione tutto ciò che crede di sapere su se stesso e sul proprio destino.",
+    "poster": "assets/poster/041_moon_knight_s1.jpg",
+    "content_id": "series-moon-knight-2022-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "The Goldfish Problem",
+        "duration": 47
+      },
+      {
+        "number": 2,
+        "title": "Summon the Suit",
+        "duration": 51
+      },
+      {
+        "number": 3,
+        "title": "The Friendly Type",
+        "duration": 53
+      },
+      {
+        "number": 4,
+        "title": "The Tomb",
+        "duration": 51
+      },
+      {
+        "number": 5,
+        "title": "Asylum",
+        "duration": 47
+      },
+      {
+        "number": 6,
+        "title": "Gods and Monsters",
+        "duration": 37
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 30,
+    "titolo": "Black Panther: Wakanda Forever",
+    "titolo_originale": "Black Panther: Wakanda Forever",
+    "anno": 2022,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 161,
+    "trama": "Dopo un periodo di profondi cambiamenti, il Wakanda si trova ad affrontare nuove sfide mentre cerca di proteggere la propria identità, le proprie risorse e il proprio ruolo nel mondo. Le pressioni internazionali aumentano e l'equilibrio del regno viene messo alla prova dall'emergere di una potente civiltà nascosta che custodisce segreti e interessi destinati a entrare in conflitto con quelli della nazione africana. Mentre leader, guerrieri e alleati cercano una strada per affrontare la situazione, il futuro del Wakanda appare sempre più incerto. Per superare questa crisi sarà necessario trovare la forza di guardare avanti senza dimenticare ciò che lo ha reso unico.",
+    "poster": "assets/poster/030_black_panther_wakanda_forever.jpg",
+    "content_id": "movie-black-panther-wakanda-forever-2022",
+    "overview": ""
+  },
+  {
+    "id": 43,
+    "title": "She-Hulk: Attorney at Law",
+    "originalTitle": "She-Hulk: Attorney at Law",
+    "year": 2022,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 9,
+    "duration": 310,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Jennifer Walters è una brillante avvocatessa specializzata in casi complessi che cerca di costruire la propria carriera mantenendo un equilibrio tra lavoro, vita privata e responsabilità quotidiane. La sua routine cambia radicalmente quando un imprevisto la porta ad acquisire straordinarie capacità che la rendono diversa da chiunque altro. Costretta ad adattarsi a una nuova realtà, Jennifer si ritrova a gestire contemporaneamente le sfide della professione legale e quelle legate alla sua inaspettata condizione. Mentre affronta clienti insoliti, situazioni imprevedibili e nuove opportunità, dovrà trovare il proprio posto in un mondo dove supereroi e persone comuni convivono ogni giorno.",
+    "poster": "assets/poster/043_she_hulk_attorney_at_law_s1.jpg",
+    "content_id": "series-she-hulk-attorney-at-law-2022-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "A Normal Amount of Rage",
+        "duration": 38
+      },
+      {
+        "number": 2,
+        "title": "Superhuman Law",
+        "duration": 31
+      },
+      {
+        "number": 3,
+        "title": "The People vs. Emil Blonsky",
+        "duration": 35
+      },
+      {
+        "number": 4,
+        "title": "Is This Not Real Magic?",
+        "duration": 35
+      },
+      {
+        "number": 5,
+        "title": "Mean, Green, and Straight Poured into These Jeans",
+        "duration": 33
+      },
+      {
+        "number": 6,
+        "title": "Just Jen",
+        "duration": 32
+      },
+      {
+        "number": 7,
+        "title": "The Retreat",
+        "duration": 35
+      },
+      {
+        "number": 8,
+        "title": "Ribbit and Rip It",
+        "duration": 37
+      },
+      {
+        "number": 9,
+        "title": "Whose Show Is This?",
+        "duration": 34
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "title": "Ms. Marvel",
+    "originalTitle": "Ms. Marvel",
+    "year": 2022,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 282,
+    "phase": 4,
+    "saga": "Saga del Multiverso",
+    "overview": "Kamala Khan è una brillante adolescente di Jersey City che cerca il proprio posto nel mondo tra scuola, amicizie, famiglia e una sconfinata passione per i supereroi, in particolare per Captain Marvel. La sua vita cambia improvvisamente quando uno straordinario evento le permette di accedere a capacità che vanno oltre ogni immaginazione. Mentre cerca di comprendere l'origine di questi nuovi poteri e le responsabilità che ne derivano, Kamala dovrà affrontare sfide personali, scoprire aspetti inediti delle proprie radici e imparare cosa significhi davvero diventare un'eroina. Tra crescita personale, avventura e scoperta, il suo percorso segna l'inizio di una nuova figura destinata a lasciare il segno nell'Universo Marvel.",
+    "poster": "assets/poster/042_ms._marvel_s1.jpg",
+    "content_id": "series-ms-marvel-2022-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Generation Why",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "Crushed",
+        "duration": 49
+      },
+      {
+        "number": 3,
+        "title": "Destined",
+        "duration": 48
+      },
+      {
+        "number": 4,
+        "title": "Seeing Red",
+        "duration": 48
+      },
+      {
+        "number": 5,
+        "title": "Time and Again",
+        "duration": 47
+      },
+      {
+        "number": 6,
+        "title": "No Normal",
+        "duration": 39
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "titolo": "Thor: Love and Thunder",
+    "titolo_originale": "Thor: Love and Thunder",
+    "anno": 2022,
+    "fase": 4,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 119,
+    "trama": "Dopo aver attraversato battaglie che hanno cambiato il destino dell'universo, Thor cerca di ritrovare un equilibrio nella propria vita e di comprendere quale direzione seguire. Il suo percorso viene però interrotto dall'emergere di una nuova e temibile minaccia che prende di mira gli dèi di diversi mondi. Quando il pericolo si avvicina sempre di più, Thor è costretto a tornare in azione e a intraprendere un viaggio che lo porterà ad affrontare sfide inaspettate insieme a vecchi e nuovi alleati. Tra responsabilità, emozioni e pericoli sempre più grandi, il Dio del Tuono dovrà prepararsi a una prova che metterà in discussione molte delle sue certezze.",
+    "poster": "assets/poster/029_thor_love_and_thunder.jpg",
+    "content_id": "movie-thor-love-and-thunder-2022",
+    "overview": ""
+  },
+  {
+    "id": 31,
+    "titolo": "Ant-Man and the Wasp: Quantumania",
+    "titolo_originale": "Ant-Man and the Wasp: Quantumania",
+    "anno": 2023,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 124,
+    "trama": "Dopo aver contribuito a salvare il mondo insieme agli Avengers, Scott Lang cerca di godersi una vita più tranquilla accanto alla propria famiglia. Tuttavia, una nuova scoperta legata alle ricerche sul Regno Quantico porta lui, Hope van Dyne e i loro cari a confrontarsi con fenomeni che sfuggono alla comprensione della scienza convenzionale. Quando un esperimento prende una piega inaspettata, il gruppo viene trascinato in un luogo misterioso popolato da nuove civiltà, pericoli sconosciuti e segreti nascosti da tempo. Per trovare una via di ritorno, dovranno affrontare una sfida che potrebbe avere conseguenze ben oltre il loro mondo.",
+    "poster": "assets/poster/031_ant_man_quantumania.jpg",
+    "content_id": "movie-ant-man-and-the-wasp-quantumania-2023",
+    "overview": ""
+  },
+  {
+    "id": 32,
+    "titolo": "Guardiani della Galassia Vol. 3",
+    "titolo_originale": "Guardians of the Galaxy Vol. 3",
+    "anno": 2023,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 150,
+    "trama": "I Guardiani della Galassia si sono stabiliti a Knowhere e cercano di costruire una nuova normalità dopo le difficoltà affrontate negli anni precedenti. Quando un evento improvviso mette in pericolo uno dei membri della squadra, Peter Quill e i suoi compagni sono costretti a intraprendere una missione urgente che li porterà a confrontarsi con segreti nascosti nel passato di Rocket. Mentre il gruppo attraversa mondi sconosciuti e affronta avversari sempre più pericolosi, emergono verità che potrebbero cambiare per sempre il loro futuro. Per riuscire nella loro impresa, i Guardiani dovranno contare ancora una volta sulla forza del legame che li unisce.",
+    "poster": "assets/poster/032_guardians_of_the_galaxy_vol_3.jpg",
+    "content_id": "movie-guardians-of-the-galaxy-vol-3-2023",
+    "overview": ""
+  },
+  {
+    "id": 44,
+    "title": "Secret Invasion",
+    "originalTitle": "Secret Invasion",
+    "year": 2023,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 267,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo anni trascorsi a proteggere il pianeta da minacce provenienti da ogni angolo dell'universo, Nick Fury torna sulla Terra per affrontare una crisi che mette in discussione la fiducia nelle istituzioni e nelle persone che lo circondano. Quando emergono indizi di una pericolosa infiltrazione segreta, Fury si ritrova coinvolto in una complessa operazione che potrebbe avere conseguenze globali. Con alleati vecchi e nuovi al suo fianco, dovrà muoversi in un clima di sospetto crescente, dove distinguere amici e nemici diventa sempre più difficile. Tra spionaggio, tensione e colpi di scena, la serie esplora una minaccia nascosta che rischia di cambiare gli equilibri del mondo.",
+    "poster": "assets/poster/044_secret_invasion_s1.jpg",
+    "content_id": "series-secret-invasion-2023-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Resurrection",
+        "duration": 55
+      },
+      {
+        "number": 2,
+        "title": "Promises",
+        "duration": 58
+      },
+      {
+        "number": 3,
+        "title": "Betrayed",
+        "duration": 42
+      },
+      {
+        "number": 4,
+        "title": "Beloved",
+        "duration": 38
+      },
+      {
+        "number": 5,
+        "title": "Harvest",
+        "duration": 36
+      },
+      {
+        "number": 6,
+        "title": "Home",
+        "duration": 38
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 33,
+    "titolo": "The Marvels",
+    "titolo_originale": "The Marvels",
+    "anno": 2023,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 105,
+    "trama": "Carol Danvers continua a proteggere l'universo affrontando le conseguenze di decisioni prese durante le sue missioni tra le stelle. Quando una nuova minaccia inizia a destabilizzare l'equilibrio di diversi mondi, un fenomeno inatteso collega i suoi poteri a quelli di Kamala Khan e Monica Rambeau. Costrette a collaborare nonostante le loro esperienze molto diverse, le tre eroine scoprono che ogni utilizzo delle loro abilità le coinvolge in modi imprevedibili. Mentre il pericolo continua a crescere e nuove sfide emergono su scala cosmica, dovranno imparare a lavorare come una squadra per affrontare una situazione che potrebbe avere conseguenze ben oltre la Terra.",
+    "poster": "assets/poster/033_the_marvels.jpg",
+    "content_id": "movie-the-marvels-2023"
+  },
+  {
+    "id": 45,
+    "title": "Loki",
+    "originalTitle": "Loki",
+    "year": 2023,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 6,
+    "duration": 310,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "overview": "Dopo gli eventi che hanno messo in discussione gli equilibri dell'esistenza stessa, Loki si ritrova nuovamente coinvolto nelle attività della TVA, un'organizzazione alle prese con conseguenze sempre più difficili da controllare. Insieme a vecchi alleati e nuove figure chiave, il Dio dell'Inganno intraprende una corsa contro il tempo per comprendere ciò che sta accadendo attraverso le linee temporali e per evitare che il caos si diffonda su scala imprevedibile. Tra misteri, scoperte e decisioni cruciali, Loki dovrà affrontare sfide che metteranno alla prova la sua identità, le sue convinzioni e il ruolo che intende avere nel destino del multiverso.",
+    "poster": "assets/poster/045_loki_s2.jpg",
+    "content_id": "series-loki-2023-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Ouroboros",
+        "duration": 49
+      },
+      {
+        "number": 2,
+        "title": "Breaking Brad",
+        "duration": 51
+      },
+      {
+        "number": 3,
+        "title": "1893",
+        "duration": 56
+      },
+      {
+        "number": 4,
+        "title": "Heart of the TVA",
+        "duration": 49
+      },
+      {
+        "number": 5,
+        "title": "Science/Fiction",
+        "duration": 47
+      },
+      {
+        "number": 6,
+        "title": "Glorious Purpose",
+        "duration": 58
+      }
+    ],
+    "trama": ""
+  },
+  {
+    "id": 34,
+    "titolo": "Deadpool & Wolverine",
+    "titolo_originale": "Deadpool & Wolverine",
+    "anno": 2024,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 127,
+    "trama": "Wade Wilson ha lasciato alle spalle le avventure da mercenario mascherato e cerca di costruirsi una vita più tranquilla lontano dall'azione. Quando un evento inatteso lo mette in contatto con forze che operano su scala ben più grande di quanto abbia mai affrontato, si ritrova trascinato in una missione che potrebbe avere conseguenze su più realtà. Per portarla a termine, Wade è costretto a collaborare con Wolverine, un individuo tanto abile quanto difficile da gestire. Tra pericoli imprevedibili, scontri spettacolari e continui contrasti caratteriali, i due dovranno trovare un modo per lavorare insieme davanti a una minaccia che non può essere ignorata.",
+    "poster": "assets/poster/034_deadpool_wolverine.jpg",
+    "content_id": "movie-deadpool-wolverine-2024",
+    "overview": ""
+  },
+  {
+    "id": 35,
+    "titolo": "Captain America: Brave New World",
+    "titolo_originale": "Captain America: Brave New World",
+    "anno": 2025,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 118,
+    "trama": "Dopo aver raccolto l'eredità di Captain America, Sam Wilson continua a operare come simbolo di speranza e difensore della stabilità globale in un mondo sempre più complesso. Quando un incontro con il nuovo presidente degli Stati Uniti lo trascina al centro di una crisi internazionale, Sam si ritrova coinvolto in una rete di eventi che minaccia di alterare delicati equilibri politici e di sicurezza. Mentre emergono forze che agiscono nell'ombra e crescono le tensioni tra diverse fazioni, il nuovo Captain America dovrà fare affidamento sulle proprie capacità e sui propri valori per affrontare una sfida che potrebbe avere conseguenze su scala mondiale.",
+    "poster": "assets/poster/035_captain_america_brave_new_world.jpg",
+    "content_id": "movie-captain-america-brave-new-world-2025",
+    "overview": ""
+  },
+  {
+    "id": 36,
+    "titolo": "Thunderbolts*",
+    "titolo_originale": "Thunderbolts*",
+    "anno": 2025,
+    "fase": 5,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 126,
+    "trama": "Quando una serie di circostanze li porta a trovarsi coinvolti nella stessa pericolosa missione, un gruppo di individui provenienti da percorsi molto diversi è costretto a collaborare nonostante diffidenze, rivalità e motivazioni contrastanti. Lontani dall'immagine tradizionale degli eroi, questi operativi devono affrontare una situazione che li pone davanti a minacce imprevedibili e decisioni difficili. Mentre il passato di ciascuno torna a influenzare il presente e gli equilibri del gruppo vengono continuamente messi alla prova, la squadra dovrà trovare un modo per lavorare insieme. Ciò che li attende potrebbe cambiare il loro destino e quello di molte altre persone.",
+    "poster": "assets/poster/036_thunderbolts.jpg",
+    "content_id": "movie-thunderbolts-2025"
+  }
 ]

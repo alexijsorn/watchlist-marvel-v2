@@ -14,6 +14,30 @@
 - Non inventare percorsi, righe, funzioni, dipendenze o risultati.
 - La versione più recente del progetto prevale su screenshot, estratti e copie precedenti.
 
+### Efficienza operativa
+Ogni attività deve essere svolta nel modo più rapido ed efficiente possibile, senza compromettere accuratezza, qualità del codice, integrità dei dati e stabilità dell'applicazione.
+
+**Regole operative**
+1. Evitare analisi preliminari ripetitive, passaggi superflui e verifiche già completate.
+2. Consultare prioritariamente i file e le informazioni realmente necessari per l'attività richiesta.
+3. Riutilizzare le analisi, le verifiche e i risultati già disponibili, quando ancora validi.
+4. Preferire script, controlli automatizzati e operazioni batch quando consentono di ottenere risultati più rapidi e affidabili.
+5. Evitare operazioni manuali ripetitive quando possono essere automatizzate.
+6. Limitare le ricerche esterne ai casi in cui siano effettivamente necessarie.
+7. Evitare la creazione di file temporanei, documenti o script aggiuntivi non indispensabili.
+8. Evitare di rileggere, analizzare o verificare interamente il progetto quando l'attività riguarda soltanto componenti specifici.
+9. Non produrre aggiornamenti intermedi eccessivamente dettagliati: privilegiare comunicazioni sintetiche e risultati concreti.
+10. Al termine di ogni attività, fornire un report sintetico ma completo, indicando interventi effettuati, verifiche eseguite, eventuali anomalie e risultati.
+
+**Principio fondamentale**
+La velocità non deve mai prevalere sulla correttezza.
+Non saltare controlli necessari, non formulare conclusioni senza verifiche e non sacrificare la qualità del risultato per ridurre i tempi di esecuzione.
+
+**Autorizzazioni e integrità del progetto**
+Le regole di autorizzazione già definite in AGENTS.md e nella documentazione del progetto rimangono prioritarie.
+Non effettuare modifiche non autorizzate, non alterare componenti estranei all'attività richiesta e non introdurre cambiamenti strutturali non necessari.
+L'obiettivo è ottenere il miglior risultato possibile con il minor numero di operazioni realmente necessarie.
+
 ### Metodo
 1. Consulta `project-docs/STATE.md` e i documenti pertinenti.
 2. Analizza solo i file e le dipendenze necessari.
