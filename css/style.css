@@ -341,9 +341,9 @@ header p {
 }
 
 .lista-episodi .episodio {
-    padding: 6px 0;
+    padding: 2px 0;
     border-bottom: 1px solid rgba(255,255,255,0.08);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
 }
 
 .numero-episodio {

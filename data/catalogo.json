@@ -428,6 +428,227 @@
     "trama": "Mentre continua a proteggere Hell's Kitchen sia come avvocato sia come vigilante mascherato, Matt Murdock si trova ad affrontare nuove sfide che mettono alla prova le sue convinzioni e il suo senso della giustizia. L'arrivo di figure estremamente pericolose e dai metodi radicalmente diversi dai suoi costringe Daredevil a interrogarsi sul confine tra legge, vendetta e responsabilità personale. Allo stesso tempo, la sua doppia vita inizia ad avere ripercussioni sempre più profonde sui rapporti con amici, alleati e colleghi. In una città attraversata da tensioni crescenti, Matt dovrà prendere decisioni difficili che influenzeranno il suo futuro e il modo in cui combatte per difendere chi non può proteggersi da solo."
   },
   {
+    "id": 49,
+    "title": "Luke Cage",
+    "originalTitle": "Luke Cage",
+    "year": 2016,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 13,
+    "duration": 716,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/049_luke_cage_s1.jpg",
+    "content_id": "series-luke-cage-2016-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Moment of Truth",
+        "duration": 55
+      },
+      {
+        "number": 2,
+        "title": "Code of the Streets",
+        "duration": 58
+      },
+      {
+        "number": 3,
+        "title": "Who's Gonna Take the Weight?",
+        "duration": 60
+      },
+      {
+        "number": 4,
+        "title": "Step in the Arena",
+        "duration": 57
+      },
+      {
+        "number": 5,
+        "title": "Just to Get a Rep",
+        "duration": 52
+      },
+      {
+        "number": 6,
+        "title": "Suckas Need Bodyguards",
+        "duration": 58
+      },
+      {
+        "number": 7,
+        "title": "Manifest",
+        "duration": 55
+      },
+      {
+        "number": 8,
+        "title": "Blowin' Up the Spot",
+        "duration": 58
+      },
+      {
+        "number": 9,
+        "title": "DWYCK",
+        "duration": 57
+      },
+      {
+        "number": 10,
+        "title": "Take It Personal",
+        "duration": 54
+      },
+      {
+        "number": 11,
+        "title": "Now You're Mine",
+        "duration": 55
+      },
+      {
+        "number": 12,
+        "title": "Soliloquy of Chaos",
+        "duration": 58
+      },
+      {
+        "number": 13,
+        "title": "You Know My Steez",
+        "duration": 39
+      }
+    ],
+    "trama": "Dopo aver cercato di lasciarsi alle spalle il proprio passato, Luke Cage conduce una vita tranquilla nel quartiere di Harlem, a New York, evitando il più possibile di attirare l'attenzione. Dotato di forza straordinaria e di una pelle praticamente impenetrabile, Luke preferisce rimanere nell'ombra e aiutare gli altri lontano dai riflettori. Tuttavia, quando la criminalità e la corruzione iniziano a minacciare la comunità che considera casa, si ritrova costretto a prendere posizione. Mentre il conflitto si intensifica, Luke dovrà decidere se continuare a nascondersi o accettare il ruolo che gli eventi sembrano riservargli. In una storia che unisce azione, responsabilità e senso di appartenenza, emerge un eroe determinato a proteggere la propria gente."
+  },
+  {
+    "id": 50,
+    "title": "Iron Fist",
+    "originalTitle": "Iron Fist",
+    "year": 2017,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 13,
+    "duration": 712,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/50_iron_fist_s1.jpg",
+    "content_id": "series-iron-fist-2017-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Snow Gives Way",
+        "duration": 56
+      },
+      {
+        "number": 2,
+        "title": "Shadow Hawk Takes Flight",
+        "duration": 60
+      },
+      {
+        "number": 3,
+        "title": "Rolling Thunder Cannon Punch",
+        "duration": 59
+      },
+      {
+        "number": 4,
+        "title": "Eight Diagram Dragon Palm",
+        "duration": 53
+      },
+      {
+        "number": 5,
+        "title": "Under Leaf Pluck Lotus",
+        "duration": 56
+      },
+      {
+        "number": 6,
+        "title": "Immortal Emerges from Cave",
+        "duration": 52
+      },
+      {
+        "number": 7,
+        "title": "Felling Tree with Roots",
+        "duration": 58
+      },
+      {
+        "number": 8,
+        "title": "The Blessing of Many Fractures",
+        "duration": 54
+      },
+      {
+        "number": 9,
+        "title": "The Mistress of All Agonies",
+        "duration": 54
+      },
+      {
+        "number": 10,
+        "title": "Black Tiger Steals Heart",
+        "duration": 56
+      },
+      {
+        "number": 11,
+        "title": "Lead Horse Back to Stable",
+        "duration": 52
+      },
+      {
+        "number": 12,
+        "title": "Bar the Big Boss",
+        "duration": 49
+      },
+      {
+        "number": 13,
+        "title": "Dragon Plays with Fire",
+        "duration": 53
+      }
+    ],
+    "trama": "Dopo essere stato dato per morto per molti anni, Danny Rand fa ritorno a New York con l'obiettivo di recuperare la propria identità e riconnettersi con il mondo che ha lasciato alle spalle. Il suo improvviso ritorno sconvolge la vita delle persone che un tempo lo conoscevano e lo pone al centro di tensioni personali, aziendali e criminali. Forte di un addestramento straordinario e di un potere raro che gli conferisce abilità eccezionali, Danny cerca di trovare un equilibrio tra il passato che rivendica e il futuro che desidera costruire. Mentre affronta avversari sempre più pericolosi e segreti nascosti, dovrà decidere quale ruolo intende avere nella città che considera la propria casa."
+  },
+  {
+    "id": 51,
+    "title": "The Defenders",
+    "originalTitle": "The Defenders",
+    "year": 2017,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 8,
+    "duration": 393,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/065_the_defenders_s1.jpg",
+    "content_id": "series-the-defenders-2017-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "The H Word",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "Mean Right Hook",
+        "duration": 44
+      },
+      {
+        "number": 3,
+        "title": "Worst Behavior",
+        "duration": 54
+      },
+      {
+        "number": 4,
+        "title": "Royal Dragon",
+        "duration": 44
+      },
+      {
+        "number": 5,
+        "title": "Take Shelter",
+        "duration": 50
+      },
+      {
+        "number": 6,
+        "title": "Ashes, Ashes",
+        "duration": 50
+      },
+      {
+        "number": 7,
+        "title": "Fish in the Jailhouse",
+        "duration": 45
+      },
+      {
+        "number": 8,
+        "title": "The Defenders",
+        "duration": 55
+      }
+    ],
+    "trama": "A New York, Matt Murdock, Jessica Jones, Luke Cage e Danny Rand affrontano ciascuno le proprie difficoltà, cercando di proteggere la città con metodi e motivazioni molto diversi. Quando una misteriosa cospirazione comincia a minacciare i quartieri in cui vivono, le loro indagini finiscono per incrociarsi. Abituati ad agire da soli e poco inclini a fidarsi degli altri, i quattro dovranno mettere da parte diffidenze e contrasti per fronteggiare un pericolo più grande di quanto immaginassero. Tra tensioni, segreti e scontri, un'alleanza inattesa li porterà a scoprire quanto possa essere decisivo unire le proprie forze."
+  },
+  {
     "id": 13,
     "titolo": "Captain America: Civil War",
     "titolo_originale": "Captain America: Civil War",
@@ -480,6 +701,88 @@
     "content_id": "movie-spider-man-homecoming-2017"
   },
   {
+    "id": 52,
+    "title": "The Punisher",
+    "originalTitle": "The Punisher",
+    "year": 2017,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 13,
+    "duration": 676,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/51_the_punisher_s1.jpg",
+    "content_id": "series-the-punisher-2017-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "3AM",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "Two Dead Men",
+        "duration": 56
+      },
+      {
+        "number": 3,
+        "title": "Kandahar",
+        "duration": 57
+      },
+      {
+        "number": 4,
+        "title": "Resupply",
+        "duration": 48
+      },
+      {
+        "number": 5,
+        "title": "Gunner",
+        "duration": 54
+      },
+      {
+        "number": 6,
+        "title": "The Judas Goat",
+        "duration": 54
+      },
+      {
+        "number": 7,
+        "title": "Crosshairs",
+        "duration": 48
+      },
+      {
+        "number": 8,
+        "title": "Cold Steel",
+        "duration": 52
+      },
+      {
+        "number": 9,
+        "title": "Front Toward Enemy",
+        "duration": 53
+      },
+      {
+        "number": 10,
+        "title": "Virtue of the Vicious",
+        "duration": 48
+      },
+      {
+        "number": 11,
+        "title": "Danger Close",
+        "duration": 51
+      },
+      {
+        "number": 12,
+        "title": "Home",
+        "duration": 50
+      },
+      {
+        "number": 13,
+        "title": "Memento Mori",
+        "duration": 54
+      }
+    ],
+    "trama": "Dopo aver perso tragicamente la propria famiglia, Frank Castle cerca di convivere con un passato segnato dal dolore e da un profondo desiderio di giustizia. Ex marine conosciuto negli ambienti criminali come Punisher, Frank conduce un'esistenza solitaria, lontana da qualsiasi possibilità di una vita normale. Quando emergono nuovi indizi su una misteriosa cospirazione legata al suo passato militare, si ritrova coinvolto in una pericolosa ricerca della verità. Tra segreti, tradimenti e persone disposte a tutto pur di nascondere le proprie responsabilità, dovrà affrontare nuove minacce e confrontarsi con il significato della vendetta, della giustizia e delle proprie scelte."
+  },
+  {
     "id": 14,
     "titolo": "Doctor Strange",
     "titolo_originale": "Doctor Strange",
@@ -493,6 +796,319 @@
     "content_id": "movie-doctor-strange-2016"
   },
   {
+    "id": 53,
+    "title": "Jessica Jones",
+    "originalTitle": "Jessica Jones",
+    "year": 2018,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 13,
+    "duration": 662,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/52_jessica_jones_s2.jpg",
+    "content_id": "series-jessica-jones-2018-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "AKA Start at the Beginning",
+        "duration": 53
+      },
+      {
+        "number": 2,
+        "title": "AKA Freak Accident",
+        "duration": 55
+      },
+      {
+        "number": 3,
+        "title": "AKA Sole Survivor",
+        "duration": 54
+      },
+      {
+        "number": 4,
+        "title": "AKA God Help the Hobo",
+        "duration": 49
+      },
+      {
+        "number": 5,
+        "title": "AKA The Octopus",
+        "duration": 52
+      },
+      {
+        "number": 6,
+        "title": "AKA Facetime",
+        "duration": 48
+      },
+      {
+        "number": 7,
+        "title": "AKA I Want Your Cray Cray",
+        "duration": 53
+      },
+      {
+        "number": 8,
+        "title": "AKA Ain't We Got Fun",
+        "duration": 49
+      },
+      {
+        "number": 9,
+        "title": "AKA Shark in the Bathtub, Monster in the Bed",
+        "duration": 49
+      },
+      {
+        "number": 10,
+        "title": "AKA Pork Chop",
+        "duration": 54
+      },
+      {
+        "number": 11,
+        "title": "AKA Three Lives and Counting",
+        "duration": 48
+      },
+      {
+        "number": 12,
+        "title": "AKA Pray for My Patsy",
+        "duration": 46
+      },
+      {
+        "number": 13,
+        "title": "AKA Playland",
+        "duration": 52
+      }
+    ],
+    "trama": "Jessica Jones continua a lavorare come investigatrice privata a New York, cercando di ricostruire una quotidianità dopo le difficili esperienze vissute. Quando nuove circostanze riaccendono le domande sulle origini delle sue capacità straordinarie, decide di indagare su un passato che ha sempre faticato ad affrontare. La ricerca la conduce tra indizi inquietanti, segreti e rapporti personali sempre più complicati, mettendo alla prova la sua fiducia negli altri e in sé stessa. Tra mistero e tensione psicologica, Jessica dovrà confrontarsi con ciò che l'ha resa la persona che è, senza sapere quali verità la attendano."
+  },
+  {
+    "id": 54,
+    "title": "Luke Cage",
+    "originalTitle": "Luke Cage",
+    "year": 2018,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 13,
+    "duration": 761,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/053_luke_cage_s2.jpg",
+    "content_id": "series-luke-cage-2018-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Soul Brother #1",
+        "duration": 56
+      },
+      {
+        "number": 2,
+        "title": "Straighten It Out",
+        "duration": 55
+      },
+      {
+        "number": 3,
+        "title": "Wig Out",
+        "duration": 60
+      },
+      {
+        "number": 4,
+        "title": "I Get Physical",
+        "duration": 54
+      },
+      {
+        "number": 5,
+        "title": "All Souled Out",
+        "duration": 57
+      },
+      {
+        "number": 6,
+        "title": "The Basement",
+        "duration": 64
+      },
+      {
+        "number": 7,
+        "title": "On and On",
+        "duration": 55
+      },
+      {
+        "number": 8,
+        "title": "If It Ain't Rough, It Ain't Right",
+        "duration": 55
+      },
+      {
+        "number": 9,
+        "title": "For Pete's Sake",
+        "duration": 59
+      },
+      {
+        "number": 10,
+        "title": "The Main Ingredient",
+        "duration": 59
+      },
+      {
+        "number": 11,
+        "title": "The Creator",
+        "duration": 56
+      },
+      {
+        "number": 12,
+        "title": "Can't Front On Me",
+        "duration": 62
+      },
+      {
+        "number": 13,
+        "title": "They Reminisce Over You",
+        "duration": 69
+      }
+    ],
+    "trama": "Dopo essere diventato un punto di riferimento per la comunità di Harlem, Luke Cage cerca di proteggere il quartiere dalle minacce che continuano a metterne in pericolo la stabilità. La crescente notorietà e le aspettative delle persone rendono però sempre più difficile conciliare la sua vita privata con le responsabilità di eroe. Quando nuovi avversari emergono sulla scena criminale, Luke si trova ad affrontare una situazione che mette alla prova persino la sua straordinaria forza e la sua pelle impenetrabile. Tra rivalità, tensioni e difficili scelte personali, dovrà confrontarsi con il peso della propria reputazione e comprendere cosa significhi davvero difendere una comunità che ripone in lui le proprie speranze."
+  },
+  {
+    "id": 55,
+    "title": "Iron Fist",
+    "originalTitle": "Iron Fist",
+    "year": 2018,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 10,
+    "duration": 516,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/54_iron_fist_s2.jpg",
+    "content_id": "series-iron-fist-2018-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "The Fury of Iron Fist",
+        "duration": 56
+      },
+      {
+        "number": 2,
+        "title": "The City's Not for Burning",
+        "duration": 52
+      },
+      {
+        "number": 3,
+        "title": "This Deadly Secret…",
+        "duration": 51
+      },
+      {
+        "number": 4,
+        "title": "Target: Iron Fist",
+        "duration": 52
+      },
+      {
+        "number": 5,
+        "title": "Heart of the Dragon",
+        "duration": 54
+      },
+      {
+        "number": 6,
+        "title": "The Dragon Dies at Dawn",
+        "duration": 50
+      },
+      {
+        "number": 7,
+        "title": "Morning of the Mindstorm",
+        "duration": 53
+      },
+      {
+        "number": 8,
+        "title": "Citadel on the Edge of Vengeance",
+        "duration": 48
+      },
+      {
+        "number": 9,
+        "title": "War Without End",
+        "duration": 49
+      },
+      {
+        "number": 10,
+        "title": "A Duel of Iron",
+        "duration": 51
+      }
+    ],
+    "trama": "Danny Rand continua a proteggere le strade di New York, cercando di conciliare le responsabilità legate al potere dell'Iron Fist con il desiderio di costruire una vita più stabile. Insieme a Colleen Wing, si impegna a mantenere la pace a Chinatown, dove le tensioni tra organizzazioni criminali minacciano la sicurezza dei residenti. Quando vecchie rivalità riemergono e nuovi conflitti mettono in pericolo il quartiere, Danny si ritrova ad affrontare sfide che vanno oltre le sue straordinarie abilità nelle arti marziali. Tra alleanze, segreti e difficili decisioni, dovrà confrontarsi con il peso del proprio passato e comprendere cosa significhi davvero essere degno del potere che custodisce."
+  },
+  {
+    "id": 56,
+    "title": "Daredevil",
+    "originalTitle": "Daredevil",
+    "year": 2018,
+    "type": "series",
+    "season": 3,
+    "episodeCount": 13,
+    "duration": 655,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/066_daredevil_s3.jpg",
+    "content_id": "series-daredevil-2018-s3",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Resurrection",
+        "duration": 52
+      },
+      {
+        "number": 2,
+        "title": "Please",
+        "duration": 49
+      },
+      {
+        "number": 3,
+        "title": "No Good Deed",
+        "duration": 48
+      },
+      {
+        "number": 4,
+        "title": "Blindsided",
+        "duration": 53
+      },
+      {
+        "number": 5,
+        "title": "The Perfect Game",
+        "duration": 48
+      },
+      {
+        "number": 6,
+        "title": "The Devil You Know",
+        "duration": 53
+      },
+      {
+        "number": 7,
+        "title": "Aftermath",
+        "duration": 49
+      },
+      {
+        "number": 8,
+        "title": "Upstairs/Downstairs",
+        "duration": 49
+      },
+      {
+        "number": 9,
+        "title": "Revelations",
+        "duration": 53
+      },
+      {
+        "number": 10,
+        "title": "Karen",
+        "duration": 45
+      },
+      {
+        "number": 11,
+        "title": "Reunion",
+        "duration": 49
+      },
+      {
+        "number": 12,
+        "title": "One Last Shot",
+        "duration": 54
+      },
+      {
+        "number": 13,
+        "title": "A New Napkin",
+        "duration": 53
+      }
+    ],
+    "trama": "Dopo un lungo periodo di assenza, Matt Murdock torna a Hell's Kitchen profondamente segnato dalle esperienze vissute e incerto sul proprio futuro. Mentre cerca di ritrovare un equilibrio tra la sua identità di avvocato e quella di Daredevil, il ritorno di Wilson Fisk sulla scena mette nuovamente in pericolo la città e le persone a cui tiene. Di fronte a una minaccia che sembra estendere la propria influenza ben oltre il mondo criminale, Matt dovrà confrontarsi con una crescente crisi personale e con i limiti del proprio senso di giustizia. Tra inganni, tensioni e difficili scelte morali, sarà costretto a decidere quale strada seguire per difendere ciò in cui crede senza perdere sé stesso."
+  },
+  {
     "id": 17,
     "titolo": "Thor: Ragnarok",
     "titolo_originale": "Thor: Ragnarok",
@@ -504,6 +1120,170 @@
     "trama": "Dopo anni trascorsi a proteggere i Nove Regni e ad affrontare minacce provenienti da mondi diversi, Thor torna ad Asgard per fare luce su eventi che potrebbero mettere in pericolo il futuro del suo popolo. Ben presto si trova coinvolto in una serie di circostanze impreviste che lo allontanano dalla sua casa e lo costringono a confrontarsi con nuove realtà, alleati inattesi e avversari estremamente potenti. Mentre una minaccia senza precedenti incombe su Asgard, il Dio del Tuono dovrà intraprendere una corsa contro il tempo per impedire che il destino del suo regno venga compromesso definitivamente.",
     "poster": "assets/poster/017_thor_ragnarok.jpg",
     "content_id": "movie-thor-ragnarok-2017"
+  },
+  {
+    "id": 57,
+    "title": "The Punisher",
+    "originalTitle": "The Punisher",
+    "year": 2019,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 13,
+    "duration": 681,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/55_the_punisher_s2.jpg",
+    "content_id": "series-the-punisher-2019-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Roadhouse Blues",
+        "duration": 52
+      },
+      {
+        "number": 2,
+        "title": "Fight or Flight",
+        "duration": 54
+      },
+      {
+        "number": 3,
+        "title": "Trouble the Water",
+        "duration": 50
+      },
+      {
+        "number": 4,
+        "title": "Scar Tissue",
+        "duration": 57
+      },
+      {
+        "number": 5,
+        "title": "One-Eyed Jacks",
+        "duration": 50
+      },
+      {
+        "number": 6,
+        "title": "Nakazat",
+        "duration": 56
+      },
+      {
+        "number": 7,
+        "title": "One Bad Day",
+        "duration": 51
+      },
+      {
+        "number": 8,
+        "title": "My Brother's Keeper",
+        "duration": 48
+      },
+      {
+        "number": 9,
+        "title": "Flustercluck",
+        "duration": 57
+      },
+      {
+        "number": 10,
+        "title": "The Dark Hearts of Men",
+        "duration": 46
+      },
+      {
+        "number": 11,
+        "title": "The Abyss",
+        "duration": 54
+      },
+      {
+        "number": 12,
+        "title": "Collision Course",
+        "duration": 49
+      },
+      {
+        "number": 13,
+        "title": "The Whirlwind",
+        "duration": 57
+      }
+    ],
+    "trama": "Frank Castle cerca di lasciarsi alle spalle la propria vita da vigilante, viaggiando lontano da New York nella speranza di trovare un po' di tranquillità. Quando si imbatte in una giovane donna inseguita da individui pericolosi, si ritrova coinvolto in una nuova vicenda che nasconde segreti e interessi difficili da decifrare. Mentre cerca di proteggerla e comprendere le ragioni della minaccia, Frank deve affrontare nemici vecchi e nuovi che riportano alla luce il suo passato. Tra tensioni, misteri e difficili scelte personali, sarà costretto a interrogarsi sul proprio futuro e sul significato dell'identità di Punisher, dalla quale sembra impossibile separarsi."
+  },
+  {
+    "id": 58,
+    "title": "Jessica Jones",
+    "originalTitle": "Jessica Jones",
+    "year": 2019,
+    "type": "series",
+    "season": 3,
+    "episodeCount": 13,
+    "duration": 648,
+    "phase": 0,
+    "saga": "Non specificata ufficialmente",
+    "poster": "assets/poster/56_jessica_jones_s3.jpg",
+    "content_id": "series-jessica-jones-2019-s3",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "AKA The Perfect Burger",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "AKA You're Welcome",
+        "duration": 54
+      },
+      {
+        "number": 3,
+        "title": "AKA I Have No Spleen",
+        "duration": 55
+      },
+      {
+        "number": 4,
+        "title": "AKA Customer Service is Standing By",
+        "duration": 45
+      },
+      {
+        "number": 5,
+        "title": "AKA I Wish",
+        "duration": 52
+      },
+      {
+        "number": 6,
+        "title": "AKA Sorry Face",
+        "duration": 53
+      },
+      {
+        "number": 7,
+        "title": "AKA The Double Half-Wappinger",
+        "duration": 50
+      },
+      {
+        "number": 8,
+        "title": "AKA Camera Friendly",
+        "duration": 43
+      },
+      {
+        "number": 9,
+        "title": "AKA I Did Something Today",
+        "duration": 51
+      },
+      {
+        "number": 10,
+        "title": "AKA Hero Pants",
+        "duration": 49
+      },
+      {
+        "number": 11,
+        "title": "AKA Hellcat",
+        "duration": 47
+      },
+      {
+        "number": 12,
+        "title": "AKA A Lotta Worms",
+        "duration": 48
+      },
+      {
+        "number": 13,
+        "title": "AKA Everything",
+        "duration": 50
+      }
+    ],
+    "trama": "Jessica Jones continua a lavorare come investigatrice privata a New York, cercando di affrontare le conseguenze delle esperienze vissute e di dare un nuovo equilibrio alla propria vita. Quando un caso la mette sulle tracce di un individuo tanto pericoloso quanto difficile da fermare, Jessica si ritrova coinvolta in un'indagine che mette alla prova le sue capacità e il suo senso della giustizia. Intanto, il rapporto con Trish Walker attraversa nuove tensioni, alimentate da idee diverse su cosa significhi aiutare gli altri. Tra misteri, scelte morali e legami sempre più fragili, Jessica dovrà decidere quale tipo di eroina desidera essere."
   },
   {
     "id": 20,
@@ -873,6 +1653,48 @@
     "content_id": "movie-black-panther-wakanda-forever-2022"
   },
   {
+    "id": 59,
+    "title": "Echo",
+    "originalTitle": "Echo",
+    "year": 2024,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 5,
+    "duration": 203,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/57_echo_s1.jpg",
+    "content_id": "series-echo-2024-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Chafa",
+        "duration": 49
+      },
+      {
+        "number": 2,
+        "title": "Lowak",
+        "duration": 39
+      },
+      {
+        "number": 3,
+        "title": "Tuklo",
+        "duration": 42
+      },
+      {
+        "number": 4,
+        "title": "Taloa",
+        "duration": 38
+      },
+      {
+        "number": 5,
+        "title": "Maya",
+        "duration": 35
+      }
+    ],
+    "trama": "Dopo le vicende che l'hanno coinvolta a New York, Maya Lopez torna nella propria città natale, cercando di sfuggire all'influenza dell'organizzazione criminale di Wilson Fisk. Il ritorno a casa la costringe però a confrontarsi con rapporti familiari difficili, ricordi irrisolti e un'eredità culturale da cui si è allontanata. Mentre le conseguenze del suo passato continuano a inseguirla, Maya deve trovare un modo per proteggere le persone che le stanno accanto e capire quale direzione dare alla propria vita. Tra tensioni criminali, identità e legami con la comunità, il suo percorso diventa una ricerca delle proprie radici e di un possibile nuovo inizio."
+  },
+  {
     "id": 43,
     "title": "She-Hulk: Attorney at Law",
     "originalTitle": "She-Hulk: Attorney at Law",
@@ -993,6 +1815,53 @@
     "trama": "Dopo aver attraversato battaglie che hanno cambiato il destino dell'universo, Thor cerca di ritrovare un equilibrio nella propria vita e di comprendere quale direzione seguire. Il suo percorso viene però interrotto dall'emergere di una nuova e temibile minaccia che prende di mira gli dèi di diversi mondi. Quando il pericolo si avvicina sempre di più, Thor è costretto a tornare in azione e a intraprendere un viaggio che lo porterà ad affrontare sfide inaspettate insieme a vecchi e nuovi alleati. Tra responsabilità, emozioni e pericoli sempre più grandi, il Dio del Tuono dovrà prepararsi a una prova che metterà in discussione molte delle sue certezze.",
     "poster": "assets/poster/029_thor_love_and_thunder.jpg",
     "content_id": "movie-thor-love-and-thunder-2022"
+  },
+  {
+    "id": 60,
+    "title": "Ironheart",
+    "originalTitle": "Ironheart",
+    "year": 2025,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 6,
+    "duration": 289,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/58_ironheart_s1.jpg",
+    "content_id": "series-ironheart-2025-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Take Me Home",
+        "duration": 41
+      },
+      {
+        "number": 2,
+        "title": "Will the Real Natalie Please Stand Up?",
+        "duration": 48
+      },
+      {
+        "number": 3,
+        "title": "We in Danger, Girl",
+        "duration": 53
+      },
+      {
+        "number": 4,
+        "title": "Bad Magic",
+        "duration": 50
+      },
+      {
+        "number": 5,
+        "title": "Karma's a Glitch",
+        "duration": 57
+      },
+      {
+        "number": 6,
+        "title": "The Past Is the Past",
+        "duration": 40
+      }
+    ],
+    "trama": "Dopo le esperienze vissute in Wakanda, Riri Williams torna nella sua città natale, Chicago, determinata a perfezionare le armature tecnologiche che progetta grazie al suo straordinario talento. Il desiderio di affermarsi come inventrice la conduce però sulla strada di Parker Robbins, una figura enigmatica legata a un mondo molto diverso da quello della scienza. Coinvolta in situazioni sempre più rischiose, Riri deve confrontarsi con scelte difficili e con forze che sembrano sfidare ogni spiegazione razionale. Tra ambizione, responsabilità e mistero, il suo percorso mette a confronto il potere della tecnologia con quello della magia."
   },
   {
     "id": 31,
@@ -1141,6 +2010,130 @@
     "content_id": "movie-deadpool-wolverine-2024"
   },
   {
+    "id": 61,
+    "title": "Agatha All Along",
+    "originalTitle": "Agatha All Along",
+    "year": 2024,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 9,
+    "duration": 357,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/59_agatha_all_along_s1.jpg",
+    "content_id": "series-agatha-all-along-2024-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Seekest Thou The Road",
+        "duration": 40
+      },
+      {
+        "number": 2,
+        "title": "Circle Sewn with Fate Unlock Thy Hidden Gate",
+        "duration": 41
+      },
+      {
+        "number": 3,
+        "title": "Through Many Miles of Tricks and Trials",
+        "duration": 37
+      },
+      {
+        "number": 4,
+        "title": "If I Can't Reach You Let My Song Teach You",
+        "duration": 41
+      },
+      {
+        "number": 5,
+        "title": "Darkest Hour, Wake Thy Power",
+        "duration": 30
+      },
+      {
+        "number": 6,
+        "title": "Familiar By Thy Side",
+        "duration": 47
+      },
+      {
+        "number": 7,
+        "title": "Death's Hand In Mine",
+        "duration": 35
+      },
+      {
+        "number": 8,
+        "title": "Follow Me My Friend To Glory at the End",
+        "duration": 47
+      },
+      {
+        "number": 9,
+        "title": "Maiden Mother Crone",
+        "duration": 39
+      }
+    ],
+    "trama": "Dopo essere rimasta intrappolata in un misterioso incantesimo, Agatha Harkness riesce a liberarsi grazie all'intervento di un enigmatico ragazzo, ma scopre di aver perso i propri poteri. Determinata a recuperarli, accetta di intraprendere la leggendaria Strada delle Streghe, un percorso magico che promette di esaudire i desideri di chi supera le sue prove. Per affrontare il viaggio, Agatha riunisce una congrega di streghe molto diverse tra loro, ciascuna con motivazioni e segreti personali. Tra incantesimi, rivalità e pericoli sconosciuti, il gruppo dovrà imparare a collaborare mentre Agatha cerca di riconquistare ciò che ha perduto."
+  },
+  {
+    "id": 62,
+    "title": "Daredevil: Rinascita",
+    "originalTitle": "Daredevil: Born Again",
+    "year": 2025,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 9,
+    "duration": 430,
+    "phase": 5,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/60_daredevil_born_again_s1.jpg",
+    "content_id": "series-daredevil-born-again-2025-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Heaven's Half Hour",
+        "duration": 59
+      },
+      {
+        "number": 2,
+        "title": "Optics",
+        "duration": 47
+      },
+      {
+        "number": 3,
+        "title": "The Hollow of His Hand",
+        "duration": 44
+      },
+      {
+        "number": 4,
+        "title": "Sic Semper Systema",
+        "duration": 52
+      },
+      {
+        "number": 5,
+        "title": "With Interest",
+        "duration": 40
+      },
+      {
+        "number": 6,
+        "title": "Excessive Force",
+        "duration": 42
+      },
+      {
+        "number": 7,
+        "title": "Art for Art's Sake",
+        "duration": 40
+      },
+      {
+        "number": 8,
+        "title": "Isle of Joy",
+        "duration": 49
+      },
+      {
+        "number": 9,
+        "title": "Straight to Hell",
+        "duration": 57
+      }
+    ],
+    "trama": "Matt Murdock continua a difendere i cittadini di New York attraverso la sua attività di avvocato, cercando di costruire un futuro lontano dai conflitti che hanno segnato il suo passato. Nel frattempo, Wilson Fisk intraprende un percorso politico che potrebbe garantirgli una nuova influenza sulla città. Quando le loro strade tornano a incrociarsi, vecchie rivalità e tensioni irrisolte minacciano di riemergere, mettendo alla prova le convinzioni di entrambi. Tra intrighi politici, criminalità e difficili scelte morali, Matt dovrà confrontarsi con il proprio senso della giustizia e decidere fino a che punto sia disposto a spingersi per proteggere ciò in cui crede."
+  },
+  {
     "id": 35,
     "titolo": "Captain America: Brave New World",
     "titolo_originale": "Captain America: Brave New World",
@@ -1165,5 +2158,189 @@
     "trama": "Quando una serie di circostanze li porta a trovarsi coinvolti nella stessa pericolosa missione, un gruppo di individui provenienti da percorsi molto diversi è costretto a collaborare nonostante diffidenze, rivalità e motivazioni contrastanti. Lontani dall'immagine tradizionale degli eroi, questi operativi devono affrontare una situazione che li pone davanti a minacce imprevedibili e decisioni difficili. Mentre il passato di ciascuno torna a influenzare il presente e gli equilibri del gruppo vengono continuamente messi alla prova, la squadra dovrà trovare un modo per lavorare insieme. Ciò che li attende potrebbe cambiare il loro destino e quello di molte altre persone.",
     "poster": "assets/poster/036_thunderbolts.jpg",
     "content_id": "movie-thunderbolts-2025"
+  },
+  {
+    "id": 66,
+    "titolo": "I Fantastici Quattro: Gli inizi",
+    "titolo_originale": "The Fantastic Four: First Steps",
+    "anno": 2025,
+    "fase": 6,
+    "saga": "Saga del Multiverso",
+    "tipo": "Film",
+    "durata": 116,
+    "trama": "In un mondo retrofuturistico ispirato agli anni Sessanta, Reed Richards, Sue Storm, Johnny Storm e Ben Grimm formano una famiglia di eroi conosciuta come i Fantastici Quattro. Tra scoperte scientifiche, responsabilità pubbliche e legami personali, i quattro cercano di proteggere un pianeta che ripone in loro grandi speranze. Quando la Terra viene minacciata da Galactus, una potente entità cosmica annunciata dall'enigmatica Silver Surfer, devono affrontare una sfida senza precedenti. Mentre il pericolo si avvicina, la loro unione sarà messa alla prova e ogni scelta potrebbe cambiare il destino del mondo che hanno giurato di difendere.",
+    "poster": "assets/poster/61_the_fantastic_four_first_steps.jpg",
+    "content_id": "movie-the-fantastic-four-first-steps-2025"
+  },
+  {
+    "id": 63,
+    "title": "Wonder Man",
+    "originalTitle": "Wonder Man",
+    "year": 2026,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 8,
+    "duration": 250,
+    "phase": 6,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/62_wonder_man_s1.jpg",
+    "content_id": "series-wonder-man-2026-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "Matinee",
+        "duration": 33
+      },
+      {
+        "number": 2,
+        "title": "Self-Tape",
+        "duration": 32
+      },
+      {
+        "number": 3,
+        "title": "Pacoima",
+        "duration": 32
+      },
+      {
+        "number": 4,
+        "title": "Doorman",
+        "duration": 30
+      },
+      {
+        "number": 5,
+        "title": "Found Footage",
+        "duration": 24
+      },
+      {
+        "number": 6,
+        "title": "Callback",
+        "duration": 34
+      },
+      {
+        "number": 7,
+        "title": "Kathy Friedman",
+        "duration": 33
+      },
+      {
+        "number": 8,
+        "title": "Yucca Valley",
+        "duration": 32
+      }
+    ],
+    "trama": "Simon Williams è un aspirante attore di Hollywood che fatica a trovare l'occasione giusta per affermarsi nel mondo dello spettacolo. Un incontro inatteso con Trevor Slattery, interprete dal passato turbolento e dalla carriera ormai incerta, gli fa scoprire un'opportunità straordinaria: il celebre regista Von Kovak sta preparando un nuovo film dedicato al supereroe Wonder Man. Uniti dal desiderio di ottenere un ruolo importante, Simon e Trevor affrontano provini, aspettative e difficoltà di un ambiente competitivo. Tra ambizioni personali, incontri imprevedibili e retroscena del cinema, Simon dovrà capire quanto è disposto a sacrificare per realizzare il proprio sogno."
+  },
+  {
+    "id": 64,
+    "title": "Daredevil: Rinascita",
+    "originalTitle": "Daredevil: Born Again",
+    "year": 2026,
+    "type": "series",
+    "season": 2,
+    "episodeCount": 8,
+    "duration": 389,
+    "phase": 6,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/063_daredevil_born_again_s2.jpg",
+    "content_id": "series-daredevil-born-again-2026-s2",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "The Northern Star",
+        "duration": 51
+      },
+      {
+        "number": 2,
+        "title": "Shoot the Moon",
+        "duration": 46
+      },
+      {
+        "number": 3,
+        "title": "The Scales & The Sword",
+        "duration": 47
+      },
+      {
+        "number": 4,
+        "title": "Gloves Off",
+        "duration": 51
+      },
+      {
+        "number": 5,
+        "title": "The Grand Design",
+        "duration": 50
+      },
+      {
+        "number": 6,
+        "title": "Requiem",
+        "duration": 49
+      },
+      {
+        "number": 7,
+        "title": "The Hateful Darkness",
+        "duration": 44
+      },
+      {
+        "number": 8,
+        "title": "The Southern Cross",
+        "duration": 51
+      }
+    ],
+    "trama": "New York è sempre più stretta nella morsa del sindaco Wilson Fisk, deciso a consolidare il proprio potere e a dare la caccia a Daredevil. Costretto ad agire nell'ombra, Matt Murdock cerca un modo per contrastare l'influenza di Kingpin e difendere una città in cui la giustizia sembra perdere terreno. Mentre la pressione sui vigilanti cresce e le possibilità di opporsi al sistema si riducono, Matt deve affrontare nuovi rischi e scegliere di chi fidarsi. Tra intrighi politici, corruzione e resistenza, la sua battaglia diventa una sfida per il futuro di New York e per i principi che ha sempre cercato di proteggere."
+  },
+  {
+    "id": 65,
+    "title": "VisionQuest",
+    "originalTitle": "VisionQuest",
+    "year": 2026,
+    "type": "series",
+    "season": 1,
+    "episodeCount": 8,
+    "duration": 429,
+    "phase": 6,
+    "saga": "Saga del Multiverso",
+    "poster": "assets/poster/064_visionquest_s1.jpg",
+    "content_id": "series-visionquest-2026-s1",
+    "episodes": [
+      {
+        "number": 1,
+        "title": "No Strings",
+        "duration": 53
+      },
+      {
+        "number": 2,
+        "title": "Theseus",
+        "duration": 45
+      },
+      {
+        "number": 3,
+        "title": "Reboot",
+        "duration": 52
+      },
+      {
+        "number": 4,
+        "title": "Malware",
+        "duration": 48
+      },
+      {
+        "number": 5,
+        "title": "Firewall",
+        "duration": 46
+      },
+      {
+        "number": 6,
+        "title": "Deadlock",
+        "duration": 54
+      },
+      {
+        "number": 7,
+        "title": "Immolation",
+        "duration": 62
+      },
+      {
+        "number": 8,
+        "title": "Forever",
+        "duration": 69
+      }
+    ],
+    "trama": "Dopo essere stato ricostruito e aver riconquistato la propria autonomia, Visione conduce un'esistenza nascosta, cercando di comprendere la propria identità e trovare un nuovo scopo. Nel suo percorso si confronta con le intelligenze artificiali presenti nella sua programmazione, tra cui Ultron, legato alle sue origini. Quando una misteriosa taglia viene posta sulla sua testa, è costretto a fuggire insieme a Thomas Shepherd, un giovane enigmatico che potrebbe avere un legame con il suo passato. Tra minacce, ricordi e interrogativi sulla propria natura, Visione dovrà affrontare un viaggio che metterà alla prova la sua indipendenza e il significato stesso della sua esistenza."
   }
 ]
