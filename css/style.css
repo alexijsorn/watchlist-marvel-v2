@@ -2436,21 +2436,38 @@ box-shadow:
     outline-offset: 3px;
 }
 
+/* Titolo intestazione "Come è ordinata questa Watchlist?"
+   Dimensione fluida con clamp per adattarsi a tutte le larghezze dello schermo */
+#watchlist-info-dialog-title {
+
+    font-size: clamp(0.75rem, 3vw, 1rem);
+
+    font-weight: 750;
+
+    margin-bottom: 25px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
 .watchlist-info-text {
 
     min-height: 0;
 
     overflow-y: auto;
 
-    padding-right: 4px;
+    padding-right: 5px;
 
     color: rgba(255,255,255,0.78);
 
-    font-size: 0.98rem;
+    font-size: 0.95rem;
 
-    font-weight: 300;
+    font-weight: 250;
 
-    line-height: 1.55;
+    line-height: 1.25;
+
+    margin-bottom: 20px;
 }
 
 .watchlist-info-text p + p {

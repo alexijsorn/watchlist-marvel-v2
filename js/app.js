@@ -749,9 +749,10 @@ async function caricaCatalogo() {
             }
 
             const sagaEtichetta =
-                film.saga === "Non specificata ufficialmente"
+                film.saga &&
+                (film.saga.includes("Non specificata") || film.saga === "Non specificata ufficialmente")
                     ? "Non specificata"
-                    : film.saga;
+                    : film.saga || "Non specificata";
 
             if (
                 sagaSelezionata !==
@@ -764,7 +765,7 @@ async function caricaCatalogo() {
 
             const faseEtichetta =
                 leggiFase(film) === 0 ||
-                film.saga === "Non specificata ufficialmente"
+                (film.saga && film.saga.includes("Non specificata"))
                     ? "Non specificata"
                     : `Fase ${leggiFase(film)}`;
 
@@ -2186,14 +2187,29 @@ accountMenuTrigger.addEventListener(
 );
 
 accountMenu.addEventListener(
-    "click",
+    "pointerup",
     evento => {
-        if (
-            evento.target.closest(
-                "[role='menuitem']"
-            )
-        ) {
+        const targetItem = evento.target.closest(
+            "[role='menuitem']"
+        );
+
+        if (targetItem) {
+            /* Clic su un menuitem: esegui l'azione specifica
+               prima di chiudere il menu */
+            switch (targetItem.id) {
+                case "logout-btn":
+                    document.getElementById("logout-btn").click();
+                    break;
+                case "change-display-name-btn":
+                    document.getElementById("change-display-name-btn").click();
+                    break;
+                case "change-password-btn":
+                    document.getElementById("change-password-btn").click();
+                    break;
+            }
+            /* Chiudi il menu dopo l'azione */
             chiudiMenuAccount();
+            return;
         }
     }
 );
