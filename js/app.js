@@ -1789,6 +1789,32 @@ document
 filmModal.addEventListener(
     "click",
     evento => {
+        if (filmModal.classList.contains("ipad-landscape")) {
+            if (evento.target.closest("#chiudi-modal")) {
+                return;
+            }
+
+            const contenuto = filmModal.querySelector(
+                "#film-modal-contenuto"
+            );
+
+            if (!contenuto) return;
+
+            const rect = contenuto.getBoundingClientRect();
+
+            const fuori =
+                evento.clientX < rect.left ||
+                evento.clientX > rect.right ||
+                evento.clientY < rect.top ||
+                evento.clientY > rect.bottom;
+
+            if (fuori) {
+                chiudiDettaglioFilm();
+            }
+
+            return;
+        }
+
         if (evento.target === filmModal) {
             chiudiDettaglioFilm();
         }
