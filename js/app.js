@@ -1216,6 +1216,12 @@ async function caricaCatalogo() {
                         titoloDettaglio.id
                     );
                     filmModal.classList.add("aperto");
+                    aggiornaModalIPadLandscape();
+
+                    requestAnimationFrame(() => {
+                        ridimensionaSchedaIPad();
+                    });
+
                     impostaSfondoModaleInerte(true);
                     adattaTitoloDettaglio(
                         titoloDettaglio
@@ -1653,6 +1659,108 @@ function impostaSfondoModaleInerte(inerte) {
         .forEach(elemento => {
             elemento.inert = inerte;
         });
+}
+
+function aggiornaModalIPadLandscape() {
+    const ua = navigator.userAgent || "";
+
+    const isIPad =
+        /iPad/i.test(ua) ||
+        (
+            navigator.platform === "MacIntel" &&
+            navigator.maxTouchPoints > 1
+        );
+
+    const isLandscape =
+        window.matchMedia("(orientation: landscape)").matches;
+
+    const isDesktopLayout =
+        window.matchMedia("(min-width: 901px)").matches;
+
+    filmModal.classList.toggle(
+        "ipad-landscape",
+        isIPad && isLandscape && isDesktopLayout
+    );
+}
+
+function ridimensionaSchedaIPad() {
+    const wrapper = filmModal.querySelector(
+        ".film-modal-wrapper"
+    );
+
+    if (!wrapper) return;
+
+    wrapper.style.scale = "";
+
+    if (!filmModal.classList.contains("ipad-landscape")) {
+        return;
+    }
+
+    const contenuto = filmModal.querySelector(
+        "#film-modal-contenuto"
+    );
+
+    const dettagli = filmModal.querySelector(
+        ".contenuto-dettaglio"
+    );
+
+    if (!contenuto || !dettagli) return;
+
+    const viewport = window.visualViewport;
+
+    const larghezzaViewport = viewport
+        ? viewport.width
+        : window.innerWidth;
+
+    const altezzaViewport = viewport
+        ? viewport.height
+        : window.innerHeight;
+
+    const stileModale = getComputedStyle(filmModal);
+
+    const spazioOrizzontale =
+        parseFloat(stileModale.paddingLeft) +
+        parseFloat(stileModale.paddingRight);
+
+    const spazioVerticale =
+        parseFloat(stileModale.paddingTop) +
+        parseFloat(stileModale.paddingBottom);
+
+    const larghezzaDisponibile = Math.max(
+        1,
+        larghezzaViewport - spazioOrizzontale
+    );
+
+    const altezzaDisponibile = Math.max(
+        1,
+        altezzaViewport - spazioVerticale
+    );
+
+    const larghezzaReale = Math.max(
+        wrapper.scrollWidth,
+        wrapper.offsetWidth,
+        contenuto.scrollWidth
+    );
+
+    const altezzaReale = Math.max(
+        wrapper.scrollHeight,
+        wrapper.offsetHeight,
+        contenuto.scrollHeight,
+        dettagli.scrollHeight
+    );
+
+    if (larghezzaReale <= 0 || altezzaReale <= 0) {
+        return;
+    }
+
+    const fattoreScala = Math.min(
+        1,
+        larghezzaDisponibile / larghezzaReale,
+        altezzaDisponibile / altezzaReale
+    );
+
+    wrapper.style.transformOrigin = "center center";
+    wrapper.style.scale = String(fattoreScala);
 }
 
 function chiudiDettaglioFilm() {

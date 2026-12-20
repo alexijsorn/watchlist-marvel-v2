@@ -2444,7 +2444,7 @@ box-shadow:
 
     font-weight: 750;
 
-    margin-bottom: 25px;
+    margin-bottom: 15px;
 
     text-transform: uppercase;
 
@@ -2467,7 +2467,7 @@ box-shadow:
 
     line-height: 1.25;
 
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .watchlist-info-text p + p {
@@ -3311,4 +3311,50 @@ box-shadow:
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
     }
+}
+
+@media (min-width: 901px) and (orientation: landscape) {
+
+    #film-modal.ipad-landscape #film-modal-contenuto {
+        overflow: visible;
+    }
+
+    #film-modal.ipad-landscape .contenuto-dettaglio {
+        overflow-y: visible;
+        max-height: none;
+    }
+
+    #film-modal.ipad-landscape .lista-episodi {
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    #film-modal.ipad-landscape .film-modal-wrapper {
+        width: 1200px;
+        min-width: 1200px;
+        max-width: none;
+        height: auto;
+        max-height: none;
+    }
+
+    #film-modal.ipad-landscape #film-modal-contenuto {
+        height: auto;
+    }
+
+    #film-modal.ipad-landscape #dettaglio-film {
+        height: auto;
+    }
+
+    #film-modal.ipad-landscape .film-layout {
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        flex: 0 0 auto;
+    }
+
+    #film-modal.ipad-landscape .contenuto-dettaglio {
+        align-self: auto;
+    }
+
 }
