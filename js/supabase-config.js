@@ -5,7 +5,8 @@
 const isLocalDevelopment =
     window.location.hostname === "localhost" ||
     window.location.hostname === "127.0.0.1" ||
-    window.location.hostname === "::1";
+    window.location.hostname === "::1" ||
+    window.location.hostname === "192.168.1.34";
 
 /* ==================================================================
    2. CONFIGURAZIONE SUPABASE

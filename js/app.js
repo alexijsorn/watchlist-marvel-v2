@@ -8,7 +8,160 @@ let catalogoCache = null;
 let progressCacheUserId = null;
 let progressCacheFetchedAt = 0;
 let completatiCache = [];
-let elementoDaRiprendereFocus = null;
+let favoritesCache = [];
+let favoritesCacheUserId = null;
+let favoritesCacheFetchedAt = 0;
+let favoritesSessionId = 0;
+const favoritesOperationsInCorso = new Set();
+
+// Funzione per caricare i preferiti da Supabase
+async function caricaFavorites() {
+    // Protezione: se non c'è utente corrente, nulla fare
+    if (!utenteCorrente) return { error: true };
+
+    // Salva l'ID utente e il contatore sessione prima della richiesta async
+    const currentUserId = utenteCorrente.id;
+    const sessionIdBefore = favoritesSessionId;
+
+    const { data: favoritesData, error } = await supabaseClient
+        .from("user_favorites")
+        .select("content_id")
+        .eq("user_id", currentUserId);
+
+    // Protezione post-risposta: se il contatore sessione è cambiato, ignora risposta
+    if (favoritesSessionId !== sessionIdBefore) {
+        // Sessione cambiata durante la richiesta: ignora risposta senza sovrascrivere cache
+        return { error: true, sessionChanged: true };
+    }
+
+    // Verifica utente post-risposta
+    if (!utenteCorrente || utenteCorrente.id !== currentUserId) {
+        return { error: true, sessionChanged: true };
+    }
+
+    // Gestione errori: restituisci l'oggetto errore originale, non array vuoto
+    if (error) {
+        return { error: error };
+    }
+
+    // Aggiorna cache locale solo in caso di successo
+    favoritesCache = favoritesData.map(record => record.content_id);
+    favoritesCacheUserId = currentUserId;
+    // Non aggiornare favoritesSessionId qui - viene incrementato solo in resettaInterfacciaSenzaSessione()
+
+    return { data: favoritesCache, error: false };
+}
+
+
+/* Gestione aggiunta e rimozione dei Preferiti */
+async function impostaPreferito(contentId, statoDesiderato) {
+    if (
+        !utenteCorrente ||
+        typeof contentId !== "string" ||
+        !contentId.trim() ||
+        typeof statoDesiderato !== "boolean"
+    ) {
+        return { success: false, error: "Dati non validi o sessione assente." };
+    }
+
+    const currentUserId = utenteCorrente.id;
+    const sessionIdBefore = favoritesSessionId;
+    const operationKey = `${currentUserId}:${sessionIdBefore}:${contentId}`;
+
+    // Evita operazioni simultanee sullo stesso contenuto e utente.
+    if (favoritesOperationsInCorso.has(operationKey)) {
+        return { success: false, duplicate: true };
+    }
+
+    favoritesOperationsInCorso.add(operationKey);
+
+    try {
+        // La cache deve appartenere all'utente corrente.
+        if (favoritesCacheUserId !== currentUserId) {
+            const risultatoCaricamento = await caricaFavorites();
+
+            if (
+                !risultatoCaricamento ||
+                risultatoCaricamento.error
+            ) {
+                return {
+                    success: false,
+                    error: risultatoCaricamento?.error || "Impossibile caricare i Preferiti."
+                };
+            }
+        }
+
+        // Verifica che la sessione non sia cambiata durante il caricamento.
+        if (
+            favoritesSessionId !== sessionIdBefore ||
+            !utenteCorrente ||
+            utenteCorrente.id !== currentUserId
+        ) {
+            return { success: false, sessionChanged: true };
+        }
+
+        const giaPresente = favoritesCache.includes(contentId);
+
+        // Se lo stato richiesto è già presente, l'operazione è riuscita.
+        if (giaPresente === statoDesiderato) {
+            return { success: true, unchanged: true };
+        }
+
+        if (statoDesiderato) {
+            const { error } = await supabaseClient
+                .from("user_favorites")
+                .insert({
+                    user_id: currentUserId,
+                    content_id: contentId
+                });
+
+            // Una duplicazione già presente nel database è considerata successo.
+            if (error && error.code !== "23505") {
+                throw error;
+            }
+        } else {
+            const { error } = await supabaseClient
+                .from("user_favorites")
+                .delete()
+                .eq("user_id", currentUserId)
+                .eq("content_id", contentId);
+
+            if (error) {
+                throw error;
+            }
+        }
+
+        // Non aggiornare la cache se nel frattempo è cambiata la sessione.
+        if (
+            favoritesSessionId !== sessionIdBefore ||
+            !utenteCorrente ||
+            utenteCorrente.id !== currentUserId
+        ) {
+            return { success: false, sessionChanged: true };
+        }
+
+        // Aggiornamento locale solo dopo il successo su Supabase.
+        if (statoDesiderato) {
+            if (!favoritesCache.includes(contentId)) {
+                favoritesCache.push(contentId);
+            }
+        } else {
+            favoritesCache = favoritesCache.filter(
+                id => id !== contentId
+            );
+        }
+
+        return { success: true, unchanged: false };
+
+    } catch (errore) {
+        console.error("Errore gestione Preferiti:", errore);
+        return { success: false, error: errore };
+
+    } finally {
+        favoritesOperationsInCorso.delete(operationKey);
+    }
+}
+
 let frameAdattamentoTitolo = null;
 
 let utenteCorrente = null;
@@ -725,12 +878,46 @@ async function caricaCatalogo() {
                 .length || 1
         );
 
-        catalogo.forEach(film => {
+        // Caricamento preferiti (una tantum all'inizializzazione, aggiornato da add/remove)
+            let favorites = [];
+
+            if (utenteCorrente) {
+                // Verifica che la cache sia riferita all'utente corrente
+                if (favoritesCacheUserId !== utenteCorrente.id) {
+                    // Carica preferiti se l'utente è cambiato o è la prima volta
+                    const result = await caricaFavorites();
+                    if (result && result.error) {
+                        console.error("Errore caricamento preferiti:", result.error);
+                        favorites = []; // errore consapevole, catalogo comunque funzionante
+                    } else if (result && result.data) {
+                        favorites = result.data;
+                    }
+                    // Se result è null (sessione cambiata), lascio favorites = [] iniziale
+                } else {
+                    // Cache già caricata per questo utente: usa favoritesCache esistente
+                    favorites = favoritesCache;
+                }
+            }
+        
+        // Interrompe il rendering se nel frattempo è iniziato un nuovo caricamento.
+        if (sequenza !== sequenzaCaricamentoCatalogo) {
+            return;
+        }
+        
+            catalogo.forEach(film => {
 
             const filmCompletato =
                 completati.includes(
                     film.content_id
                 );
+
+        // Se il filtro Preferiti è attivo, mostra solo i titoli salvati.
+        if (
+            filtroPreferiti.getAttribute("aria-pressed") === "true" &&
+            !favorites.includes(film.content_id)
+        ) {
+            return;
+        }
 
             if (
                 statoSelezionato ===
@@ -841,6 +1028,87 @@ async function caricaCatalogo() {
                 `Locandina di ${leggiTitolo(film)}`;
             poster.width = 150;
 
+            const bottonePreferito =
+                document.createElement("button");
+
+            bottonePreferito.type = "button";
+            bottonePreferito.classList.add("bottone-preferito");
+            bottonePreferito.hidden = false;
+
+            const preferitoAttivo =
+                favorites.includes(film.content_id);
+
+            function aggiornaBottonePreferito(attivo) {
+                bottonePreferito.textContent =
+                    attivo ? "♥" : "♡";
+
+                bottonePreferito.setAttribute(
+                    "aria-pressed",
+                    String(attivo)
+                );
+
+                bottonePreferito.setAttribute(
+                    "aria-label",
+                    attivo
+                        ? `Rimuovi ${leggiTitoloVisualizzato(film)} dai Preferiti`
+                        : `Aggiungi ${leggiTitoloVisualizzato(film)} ai Preferiti`
+                );
+            }
+
+            aggiornaBottonePreferito(preferitoAttivo);
+
+            bottonePreferito.addEventListener(
+                "click",
+                async evento => {
+                    evento.preventDefault();
+                    evento.stopPropagation();
+
+                    if (!utenteCorrente || bottonePreferito.disabled) {
+                        return;
+                    }
+
+                    const nuovoStato =
+                        bottonePreferito.getAttribute("aria-pressed") !== "true";
+
+                    bottonePreferito.disabled = true;
+
+                    try {
+                        const risultato = await impostaPreferito(
+                            film.content_id,
+                            nuovoStato
+                        );
+
+                        if (!risultato.success) {
+                            console.error(
+                                "Impossibile aggiornare il Preferito:",
+                                risultato.error
+                            );
+                            return;
+                        }
+
+                        aggiornaBottonePreferito(nuovoStato);
+
+                        // Se il filtro Preferiti è attivo e il titolo viene rimosso,
+                        // aggiorna subito la griglia.
+                        if (
+                            filtroPreferiti.getAttribute("aria-pressed") === "true" &&
+                            !nuovoStato
+                        ) {
+                            caricaCatalogo();
+                        }
+
+                    } catch (errore) {
+                        console.error(
+                            "Errore durante l'aggiornamento del Preferito:",
+                            errore
+                        );
+
+                    } finally {
+                        bottonePreferito.disabled = false;
+                    }
+                }
+            );
+
             const titoloCard =
                 creaElementoTestuale(
                     "h3",
@@ -867,6 +1135,7 @@ async function caricaCatalogo() {
             bottone.textContent = "DA VEDERE";
 
             card.appendChild(poster);
+            card.appendChild(bottonePreferito);
             card.appendChild(titoloCard);
             card.appendChild(annoDurataCard);
             card.appendChild(bottone);
@@ -1512,9 +1781,8 @@ configuraMenuFiltro(
     filtroTipo
 );
 
-/* Toggle della pillola Preferiti: attiva/disattiva solo lo stato
-   visivo (aria-pressed). Nessun filtraggio per ora: quando i
-   preferiti esisteranno, qui si chiamerà caricaCatalogo(). */
+/* Toggle della pillola Preferiti: attiva/disattiva il filtro
+   e aggiorna la griglia. */
 filtroPreferiti.addEventListener(
     "click",
     () => {
@@ -1526,6 +1794,8 @@ filtroPreferiti.addEventListener(
                 ) !== "true"
             )
         );
+
+        caricaCatalogo();
     }
 );
 
@@ -2056,6 +2326,10 @@ function resettaInterfacciaSenzaSessione() {
     progressCacheUserId = null;
     progressCacheFetchedAt = 0;
     completatiCache = [];
+    favoritesCache = [];
+    favoritesCacheUserId = null;
+    favoritesCacheFetchedAt = 0;
+    favoritesSessionId++;
     nomeVisualizzatoCorrente = "";
 
     /* Il token invalida eventuali caricamenti del catalogo
