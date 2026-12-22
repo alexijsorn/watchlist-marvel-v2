@@ -27,7 +27,9 @@
 - Le trame devono rispettare i criteri editoriali registrati in `ROADMAP.md`.
 
 ## 4. Ambienti e database
-- Il codice seleziona DEV su localhost e PROD su qualsiasi altro hostname.
+- Ambienti DEV: `localhost`, `127.0.0.1`, `::1`, `192.168.1.34`.
+- Ambiente PROD: ambiente pubblicato e tutti gli altri hostname non presenti nell'elenco DEV.
+- Il codice seleziona DEV esclusivamente sugli hostname e indirizzi IP elencati per DEV; seleziona PROD su tutti gli altri hostname.
 - Non eseguire operazioni su PROD, migrazioni o modifiche irreversibili senza autorizzazione esplicita.
 - Prima di modificare schema o policy Supabase, verificare lo stato reale del progetto remoto e le migrazioni già applicate.
 - Non inserire chiavi `service_role` o segreti nel frontend.

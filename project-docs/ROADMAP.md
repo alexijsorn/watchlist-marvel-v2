@@ -3,7 +3,7 @@
 
 > La roadmap non autorizza da sola lo sviluppo. Le voci devono essere approvate e avviate dall'utente.
 
-**Ultimo aggiornamento:** 2026-12-17
+**Ultimo aggiornamento:** 2026-12-22
 
 ## 1. Stati
 - **PROPOSTO:** idea da valutare.
@@ -16,8 +16,10 @@
 
 | ID | Attività / risultato | Stato | Note |
 |---|---|---|---|
-| WM-001 | Collegare il filtro Preferiti al filtraggio effettivo della griglia | PROPOSTO | Nel codice è esplicitamente predisposto ma non collegato. Avvio da autorizzare. |
 | WM-002 | Verificare e correggere le sequenze di codifica anomale nelle trame del catalogo | PROPOSTO | Problema visibile nel JSON; prima verificare origine, impatto e metodo di correzione. |
+| WM-005 | Refresh automatico dei Preferiti al ritorno in primo piano | PROPOSTO | Priorità ALTA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
+| WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
+| WM-007 | Messaggi per gli stati senza risultati | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
 | WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. |
 | WM-004 | Verificare audit tecnico dopo modifiche significative | PROPOSTO | Audit completo solo su richiesta o quando concordato. |
 

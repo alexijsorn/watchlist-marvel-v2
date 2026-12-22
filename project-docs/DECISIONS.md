@@ -29,6 +29,11 @@
 - **Decisione tecnica da preservare:** i progressi cloud sono collegati a `content_id`; gli identificativi devono essere stabili e univoci.
 - **Evidenza:** vincolo presente nello schema `user_progress` e negli script del catalogo.
 
+## D-006 — Preferiti utente
+- **Stato:** APPROVATA
+- **Decisione:** i preferiti sono personali per ciascun utente e sincronizzati tramite Supabase nella tabella `user_favorites`. L'aggiunta e la rimozione dai preferiti avvengono dalla griglia; il filtro preferiti mostra esclusivamente i titoli contrassegnati.
+- **Vincolo:** isolamento dei dati tramite `user_id` e RLS (row level security).
+
 ## Regola di manutenzione
 - Se una decisione viene modificata, registrare la nuova scelta e aggiornare questa voce.
 - Conservare una decisione superata solo se serve a spiegare un vincolo o una conseguenza ancora attiva.

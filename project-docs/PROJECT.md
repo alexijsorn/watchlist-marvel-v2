@@ -3,7 +3,7 @@
 
 > Descrive lo stato implementato verificabile del progetto. Le funzionalità future appartengono a `ROADMAP.md`.
 
-**Ultimo aggiornamento:** 2026-12-17  
+**Ultimo aggiornamento:** 2026-12-22  
 **Base esaminata:** archivio `watchlist-marvel-v2.zip` ricevuto il 17/12/2026.
 
 ## 1. Identità
@@ -32,9 +32,13 @@
 | Hosting | GitHub Pages, secondo decisione già concordata | workflow/configurazione di deploy non presenti nello ZIP |
 
 ### Ambienti Supabase
+
 `js/supabase-config.js` seleziona due progetti Supabase in base all'hostname:
-- `localhost`, `127.0.0.1` o `::1` → ambiente di sviluppo.
-- ogni altro hostname → ambiente di produzione.
+
+- **DEV:** `localhost`, `127.0.0.1`, `::1`, `192.168.1.34`.
+- **PROD:** ambiente pubblicato e tutti gli altri hostname non presenti nell'elenco DEV.
+
+La selezione dell'ambiente avviene automaticamente in base all'hostname.
 
 Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserire mai chiavi `service_role`, password o segreti nel frontend.
 
@@ -52,7 +56,7 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 | Catalogo | Ricerca e filtri per stato, saga, fase e tipo | Elementi e logica presenti |
 | Progressi | Salvataggio/lettura progressi utente tramite `user_progress` | Implementazione presente |
 | Statistiche | Conteggio completati / da vedere e percentuale | Funzione `aggiornaStatistiche()` presente |
-| Preferiti | Controllo grafico predisposto | Non collegato al filtraggio: commento esplicito in `js/app.js` |
+| Preferiti | Gestione preferiti personali | Collegato al filtraggio della griglia tramite tabella `user_favorites` in Supabase; persistenza verificata tra desktop e dispositivi mobili |
 
 > La presenza del codice non equivale a un test end-to-end superato. Nessuna prova runtime, test automatizzato o verifica del deploy è stata eseguita durante la sola ispezione dello ZIP.
 
@@ -60,9 +64,9 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 
 | Dato | Riscontro |
 |---|---:|
-| Record totali | 48 |
-| Film | 36 |
-| Stagioni di serie TV | 12 |
+| Record totali | 66 |
+| Film | 37 |
+| Stagioni di serie TV | 29 |
 | ID numerici duplicati | Nessuno rilevato |
 | `content_id` duplicati | Nessuno rilevato |
 | Percorsi poster mancanti | Nessuno rilevato per i record del catalogo |
@@ -73,7 +77,9 @@ Il catalogo usa uno schema unificato per tutti i record: il campo descrittivo è
 
 `js/app.js` usa leggiTrama(record) che legge il campo unificato trama per entrambi i tipi.
 
-Nello ZIP sono presenti 66 file poster, ma il catalogo attuale contiene 48 record: i poster non referenziati non dimostrano da soli che i relativi contenuti siano già inseriti o approvati.
+Il conteggio riportato deriva dall'ultimo audit disponibile e rappresenta il dato documentale di riferimento. Non costituisce una nuova verifica del catalogo JSON corrente.
+
+Nel precedente ZIP esaminato erano presenti 66 file poster. Questo dato descrive esclusivamente il contenuto dello ZIP e non consente di dedurre quanti contenuti fossero registrati nel catalogo né il loro stato di inserimento o approvazione.
 
 ## 5. Struttura essenziale
 
@@ -87,6 +93,7 @@ Nello ZIP sono presenti 66 file poster, ma il catalogo attuale contiene 48 recor
 | `tools/aggiorna_catalogo.py` | Dati master e aggiornamento del catalogo |
 | `tools/aggiungi_content_id.py` | Generazione/controllo degli identificativi persistenti |
 | `supabase/migrations/20261210140000_create_profiles_and_user_progress.sql` | Tabelle, RLS, policy e trigger profilo |
+| `supabase/migrations/20261221140000_create_user_favorites.sql` | Creazione tabella `user_favorites`, privilegi e policy RLS per i Preferiti personali |
 | `assets/poster/` | Poster dei contenuti |
 | `assets/backgrounds/` | Immagini di sfondo |
 
@@ -98,6 +105,15 @@ La migrazione presente crea:
 - RLS abilitata su entrambe le tabelle.
 - Policy che limitano lettura/modifica ai dati dell'utente autenticato.
 - Trigger `handle_new_user()` per creare il profilo alla registrazione.
+
+La migrazione `20261221140000_create_user_favorites.sql` crea:
+
+- `user_favorites`: associa ogni utente autenticato ai propri contenuti preferiti tramite `user_id` e `content_id`.
+- `created_at`: data di creazione automatica del record (`now()`).
+- Chiave primaria composta da `user_id` e `content_id`, per impedire duplicati dello stesso preferito per utente.
+- Vincolo su `user_id` verso `auth.users(id)` con `ON DELETE CASCADE`.
+- Privilegi per `authenticated`: `SELECT`, `INSERT` e `DELETE`.
+- RLS abilitata con tre policy: SELECT, INSERT e DELETE, ciascuna limitata ai record dell'utente autenticato tramite `auth.uid() = user_id`.
 
 **Da verificare prima di modifiche DB:** schema effettivamente applicato su DEV e PROD, eventuali migrazioni successive non incluse nello ZIP e configurazione delle policy nei progetti Supabase.
 
