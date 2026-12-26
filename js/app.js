@@ -13,6 +13,57 @@ let favoritesCacheUserId = null;
 let favoritesCacheFetchedAt = 0;
 let favoritesSessionId = 0;
 const favoritesOperationsInCorso = new Set();
+let favoritesNotificationsQueue = [];
+let favoritesWorkerInCorso = false;
+let favoritesWorkerRunId = 0;
+let favoritesWorkerWakeRequested = false;
+
+// Canale condiviso per la sincronizzazione dei preferiti tra schede
+let favoritesChannel = null;
+
+if (typeof BroadcastChannel !== "undefined") {
+    try {
+        favoritesChannel = new BroadcastChannel("watchlist-favorites-updates");
+
+        favoritesChannel.addEventListener("message", (event) => {
+            const messaggio = event.data;
+
+            if (
+                !messaggio ||
+                messaggio.type !== "favorites-updated" ||
+                typeof messaggio.userId !== "string" ||
+                !messaggio.userId.trim() ||
+                typeof messaggio.notificationId !== "string" ||
+                !messaggio.notificationId.trim()
+            ) {
+                return;
+            }
+
+            if (
+                !utenteCorrente ||
+                utenteCorrente.id !== messaggio.userId
+            ) {
+                return;
+            }
+
+            window.dispatchEvent(
+                new CustomEvent("watchlist:favorites-updated", {
+                    detail: {
+                        userId: messaggio.userId,
+                        notificationId: messaggio.notificationId
+                    }
+                })
+            );
+        });
+    } catch (errore) {
+        console.error(
+            "BroadcastChannel non disponibile: sincronizzazione tra schede disattivata.",
+            errore
+        );
+
+        favoritesChannel = null;
+    }
+}
 
 // Funzione per caricare i preferiti da Supabase
 async function caricaFavorites() {
@@ -52,6 +103,163 @@ async function caricaFavorites() {
     return { data: favoritesCache, error: false };
 }
 
+// Avvia un solo worker per volta.
+function avviaWorkerPreferiti() {
+    if (!utenteCorrente) {
+        return;
+    }
+
+    if (favoritesWorkerInCorso) {
+        // Una nuova notifica arrivata durante il lavoro
+        // richiede un nuovo passaggio della coda.
+        favoritesWorkerWakeRequested = true;
+        return;
+    }
+
+    favoritesWorkerInCorso = true;
+    favoritesWorkerWakeRequested = false;
+
+    const runId = ++favoritesWorkerRunId;
+
+    void processaCodaPreferiti(runId);
+}
+
+
+// Elabora in sequenza le notifiche, accorpando quelle già in coda per lo stesso utente.
+async function processaCodaPreferiti(runId) {
+    try {
+        while (favoritesWorkerRunId === runId) {
+            if (!utenteCorrente) {
+                break;
+            }
+
+            const userIdSalvato = utenteCorrente.id;
+            const sessionIdSalvato = favoritesSessionId;
+
+            const notificheUtente = favoritesNotificationsQueue.filter(
+                notifica => notifica.userId === userIdSalvato
+            );
+
+            if (notificheUtente.length === 0) {
+                break;
+            }
+
+            // Un unico caricamento da Supabase copre tutte le notifiche
+            // già presenti per lo stesso utente all'inizio della richiesta.
+
+            const notificationIdsCoperti = new Set(
+                notificheUtente.map(
+                    notifica => notifica.notificationId
+                )
+            );
+
+            favoritesWorkerWakeRequested = false;
+
+            const risultato = await caricaFavorites();
+
+            // Il worker potrebbe essere stato invalidato dal logout.
+            if (favoritesWorkerRunId !== runId) {
+                return;
+            }
+
+            // Non proseguire se è cambiato utente o sessione.
+            if (
+                !utenteCorrente ||
+                utenteCorrente.id !== userIdSalvato ||
+                favoritesSessionId !== sessionIdSalvato
+            ) {
+                break;
+            }
+
+            // In caso di errore conserva la coda.
+            // Si riprova solo se nel frattempo è arrivata
+            // una nuova notifica.
+            if (!risultato || risultato.error) {
+                if (favoritesWorkerWakeRequested) {
+                    continue;
+                }
+
+                break;
+            }
+
+            // Rimuove esclusivamente le notifiche già presenti
+            // all'inizio del caricamento riuscito.
+            // Quelle arrivate durante l'attesa restano in coda.
+            favoritesNotificationsQueue =
+                favoritesNotificationsQueue.filter(
+                    notifica =>
+                        notifica.userId !== userIdSalvato ||
+                        !notificationIdsCoperti.has(
+                            notifica.notificationId
+                        )
+                );
+
+            // Aggiorna la griglia usando la cache appena ricaricata.
+            await caricaCatalogo();
+        }
+    } catch (errore) {
+        console.error(
+            "Errore durante la sincronizzazione dei Preferiti:",
+            errore
+        );
+    } finally {
+        // Un vecchio worker non deve modificare lo stato
+        // di un worker successivo o di una nuova sessione.
+        if (favoritesWorkerRunId === runId) {
+            favoritesWorkerInCorso = false;
+
+            const deveRipartire =
+                favoritesWorkerWakeRequested &&
+                utenteCorrente &&
+                favoritesNotificationsQueue.some(
+                    notifica =>
+                        notifica.userId === utenteCorrente.id
+                );
+
+            favoritesWorkerWakeRequested = false;
+
+            if (deveRipartire) {
+                avviaWorkerPreferiti();
+            }
+        }
+    }
+}
+
+// Riceve le notifiche interne e le inserisce nella coda.
+window.addEventListener(
+    "watchlist:favorites-updated",
+    evento => {
+        const dettaglio = evento.detail;
+
+        if (
+            !dettaglio ||
+            typeof dettaglio.userId !== "string" ||
+            typeof dettaglio.notificationId !== "string" ||
+            !utenteCorrente ||
+            utenteCorrente.id !== dettaglio.userId
+        ) {
+            return;
+        }
+
+        // Evita di accodare due volte la stessa notifica.
+        if (
+            favoritesNotificationsQueue.some(
+                notifica =>
+                    notifica.notificationId ===
+                    dettaglio.notificationId
+            )
+        ) {
+            return;
+        }
+
+        favoritesNotificationsQueue.push({
+            userId: dettaglio.userId,
+            notificationId: dettaglio.notificationId
+        });
+
+        avviaWorkerPreferiti();
+    }
+);
 
 /* Gestione aggiunta e rimozione dei Preferiti */
 async function impostaPreferito(contentId, statoDesiderato) {
@@ -149,6 +357,28 @@ async function impostaPreferito(contentId, statoDesiderato) {
             favoritesCache = favoritesCache.filter(
                 id => id !== contentId
             );
+        }
+
+        // Notifica le altre schede solo dopo una modifica riuscita.
+        if (favoritesChannel) {
+            try {
+                const notificationId =
+                    typeof crypto !== "undefined" &&
+                    typeof crypto.randomUUID === "function"
+                        ? crypto.randomUUID()
+                        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+                favoritesChannel.postMessage({
+                    type: "favorites-updated",
+                    userId: currentUserId,
+                    notificationId
+                });
+            } catch (errore) {
+                console.error(
+                    "Impossibile inviare la notifica dei Preferiti alle altre schede:",
+                    errore
+                );
+            }
         }
 
         return { success: true, unchanged: false };
@@ -793,6 +1023,12 @@ async function caricaCatalogo() {
 
         if (utenteCorrente) {
 
+            // Cattura l'ID utente all'inizio dell'operazione asincrona.
+            // Serve a verificare l'identità al ritorno della promise,
+            // prevenendo contaminazione cross-utente se la sessione cambia
+            // mentre la richiesta viaggia in rete.
+            const richiedeUserId = utenteCorrente.id;
+
             if (
                 progressCacheUserId !==
                     utenteCorrente.id ||
@@ -805,7 +1041,7 @@ async function caricaCatalogo() {
                         .select("content_id")
                         .eq(
                             "user_id",
-                            utenteCorrente.id
+                            richiedeUserId
                         );
 
                 if (error) {
@@ -816,6 +1052,18 @@ async function caricaCatalogo() {
                     throw new TypeError(
                         "La risposta dei progressi non è valida."
                     );
+                }
+
+                // Protezione: verifica identità utente prima di scrivere la cache.
+                // Se l'utente corrente è cambiato rispetto a chi ha avviato la richiesta,
+                // scartiamo la risposta per evitare contaminazione cross-utente.
+                // Se utenteCorrente è null (es. logout in corso), scartiamo la risposta
+                // per evitare errori di proprietà di null.
+                if (
+                    utenteCorrente == null ||
+                    utenteCorrente.id !== richiedeUserId
+                ) {
+                    return;
                 }
 
                 completatiCache =
@@ -2330,6 +2578,13 @@ function resettaInterfacciaSenzaSessione() {
     favoritesCacheUserId = null;
     favoritesCacheFetchedAt = 0;
     favoritesSessionId++;
+
+    // Svuota la coda e invalida qualsiasi worker precedente.
+    favoritesNotificationsQueue = [];
+    favoritesWorkerRunId++;
+    favoritesWorkerInCorso = false;
+    favoritesWorkerWakeRequested = false;
+
     nomeVisualizzatoCorrente = "";
 
     /* Il token invalida eventuali caricamenti del catalogo
@@ -2386,6 +2641,13 @@ async function attivaSessione(user) {
             throw error;
         }
 
+        // CORREZIONE PUNTO 2a: controllo identità con return immediato.
+        // Se l'utente corrente è cambiato rispetto a chi sta tentando il login,
+        // interrompiamo l'esecuzione e non aggiorniamo l'interfaccia.
+        if (!utenteCorrente || utenteCorrente.id !== user.id) {
+            return;
+        }
+
         if (profileData && profileData.display_name) {
             nomeVisualizzatoCorrente =
                 profileData.display_name;
@@ -2393,10 +2655,17 @@ async function attivaSessione(user) {
                 profileData.display_name;
         }
     } catch (errore) {
+        // CORREZIONE PUNTO 2b: allineamento descrizione-al-codice.
+        // console.error è registrato sempre, indipendentemente dallo stato della sessione.
+        // L'alert è mostrato solo se l'identità utente coincide ancora.
         console.error(errore);
-        alert(
-            "Accesso riuscito, ma non è stato possibile caricare il profilo."
-        );
+        if (utenteCorrente && utenteCorrente.id === user.id) {
+            alert(
+                "Accesso riuscito, ma non è stato possibile caricare il profilo."
+            );
+        }
+        // Se la sessione è cambiata, l'errore è registrato su console
+        // ma non viene mostrato all'utente della nuova sessione.
     }
 
     /* Logout (o nuovo login) mentre il profilo era in
@@ -3039,32 +3308,32 @@ document
                 return;
             }
 
+            // CORREZIONE PUNTO 1: cattura l'ID utente che invia il form.
+            // Viene effettuato dopo il check null per garantire che utenteCorrente esista.
+            const utenteFormId = utenteCorrente.id;
+
             messaggio.textContent = "";
             pulsanteSalva.disabled = true;
 
             try {
-                const { data, error } =
-                    await supabaseClient
-                        .from("profiles")
-                        .update({
-                            display_name:
-                                nomeNormalizzato
-                        })
-                        .eq(
-                            "user_id",
-                            utenteCorrente.id
-                        )
-                        .select("user_id")
-                        .single();
+                const { error } = await supabaseClient.rpc(
+                    "update_my_display_name",
+                    {
+                        p_display_name: nomeNormalizzato
+                    }
+                );
 
                 if (error) {
                     throw error;
                 }
 
-                if (!data) {
-                    throw new Error(
-                        "Il profilo non è stato trovato."
-                    );
+                // CORREZIONE PUNTO 1b: verifica identità utente prima di scrivere l'interfaccia.
+                // Se l'utente corrente è cambiato rispetto a chi ha inviato il form,
+                // scartiamo l'aggiornamento per evitare contaminazione nome visualizzato.
+                if (!utenteCorrente || utenteCorrente.id !== utenteFormId) {
+                    // Non procedere con gli aggiornamenti seguenti;
+                    // fare return dall'handler evento (il finally reabiliterà il pulsante).
+                    return;
                 }
 
                 document
@@ -3079,10 +3348,18 @@ document
                     .getElementById("display-name-dialog")
                     .close();
             } catch (errore) {
-                console.error(errore);
-                messaggio.textContent =
-                    errore.message ||
-                    "Errore durante l'aggiornamento del nome.";
+                // CORREZIONE PUNTO 1c: mostra l'errore solo se l'identità coincide ancora.
+                // Se la sessione è cambiata, l'errore appartiene alla vecchia sessione
+                // e non deve disturbare l'utente della nuova sessione.
+                if (utenteCorrente && utenteCorrente.id === utenteFormId) {
+                    console.error(errore);
+                    messaggio.textContent =
+                        errore.message ||
+                        "Errore durante l'aggiornamento del nome.";
+                }
+                // Se utenteCorrente è null o diversamente identificato,
+                // non mostrare messaggio: la nuova sessione gestirà il suo stato.
+                // Il finally riabiliterà il pulsante.
             } finally {
                 pulsanteSalva.disabled = false;
             }
