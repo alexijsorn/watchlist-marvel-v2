@@ -5,7 +5,9 @@
 from pathlib import Path
 import json
 import os
+import re
 import tempfile
+from collections import Counter
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -27,7 +29,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Captain America: The First Avenger",
         "anno": 2011,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-captain-america-the-first-avenger-2011",
     },
 
     2: {
@@ -35,7 +38,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Captain Marvel",
         "anno": 2019,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-captain-marvel-2019",
     },
 
     3: {
@@ -43,7 +47,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Iron Man",
         "anno": 2008,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-iron-man-2008",
     },
 
     4: {
@@ -51,7 +56,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Iron Man 2",
         "anno": 2010,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-iron-man-2-2010",
     },
 
     5: {
@@ -59,7 +65,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "The Incredible Hulk",
         "anno": 2008,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-the-incredible-hulk-2008",
     },
 
     6: {
@@ -67,7 +74,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Thor",
         "anno": 2011,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-thor-2011",
     },
 
     7: {
@@ -75,7 +83,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "The Avengers",
         "anno": 2012,
         "fase": 1,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-the-avengers-2012",
     },
 
     8: {
@@ -83,7 +92,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Thor: The Dark World",
         "anno": 2013,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-thor-the-dark-world-2013",
     },
 
     9: {
@@ -91,7 +101,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Iron Man 3",
         "anno": 2013,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-iron-man-3-2013",
     },
 
     10: {
@@ -99,7 +110,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Captain America: The Winter Soldier",
         "anno": 2014,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-captain-america-the-winter-soldier-2014",
     },
 
     11: {
@@ -107,7 +119,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Guardians of the Galaxy",
         "anno": 2014,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-guardians-of-the-galaxy-2014",
     },
 
     12: {
@@ -115,7 +128,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Guardians of the Galaxy Vol. 2",
         "anno": 2017,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-guardians-of-the-galaxy-vol-2-2017",
     },
 
     13: {
@@ -123,7 +137,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Avengers: Age of Ultron",
         "anno": 2015,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-avengers-age-of-ultron-2015",
     },
 
     14: {
@@ -131,7 +146,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Ant-Man",
         "anno": 2015,
         "fase": 2,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-ant-man-2015",
     },
 
     15: {
@@ -139,7 +155,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Captain America: Civil War",
         "anno": 2016,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-captain-america-civil-war-2016",
     },
 
     16: {
@@ -147,7 +164,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Black Widow",
         "anno": 2021,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-black-widow-2021",
     },
 
     17: {
@@ -155,7 +173,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Black Panther",
         "anno": 2018,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-black-panther-2018",
     },
 
     18: {
@@ -163,7 +182,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Spider-Man: Homecoming",
         "anno": 2017,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-spider-man-homecoming-2017",
     },
 
     19: {
@@ -171,7 +191,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Doctor Strange",
         "anno": 2016,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-doctor-strange-2016",
     },
 
     20: {
@@ -179,7 +200,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Thor: Ragnarok",
         "anno": 2017,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-thor-ragnarok-2017",
     },
 
     21: {
@@ -187,7 +209,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Ant-Man and the Wasp",
         "anno": 2018,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-ant-man-and-the-wasp-2018",
     },
 
     22: {
@@ -195,7 +218,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Avengers: Infinity War",
         "anno": 2018,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-avengers-infinity-war-2018",
     },
 
     23: {
@@ -203,7 +227,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Avengers: Endgame",
         "anno": 2019,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-avengers-endgame-2019",
     },
 
     24: {
@@ -211,7 +236,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Shang-Chi and the Legend of the Ten Rings",
         "anno": 2021,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-shang-chi-and-the-legend-of-the-ten-rings-2021",
     },
 
     25: {
@@ -219,7 +245,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Spider-Man: Far From Home",
         "anno": 2019,
         "fase": 3,
-        "saga": "Saga dell'Infinito"
+        "saga": "Saga dell'Infinito",
+        "content_id": "movie-spider-man-far-from-home-2019",
     },
 
     26: {
@@ -227,7 +254,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Eternals",
         "anno": 2021,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-eternals-2021",
     },
 
     27: {
@@ -235,7 +263,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Spider-Man: No Way Home",
         "anno": 2021,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-spider-man-no-way-home-2021",
     },
 
     28: {
@@ -243,7 +272,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Doctor Strange in the Multiverse of Madness",
         "anno": 2022,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-doctor-strange-in-the-multiverse-of-madness-2022",
     },
 
     29: {
@@ -251,7 +281,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Black Panther: Wakanda Forever",
         "anno": 2022,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-black-panther-wakanda-forever-2022",
     },
 
     30: {
@@ -259,7 +290,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Thor: Love and Thunder",
         "anno": 2022,
         "fase": 4,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-thor-love-and-thunder-2022",
     },
 
     31: {
@@ -267,7 +299,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Ant-Man and the Wasp: Quantumania",
         "anno": 2023,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-ant-man-and-the-wasp-quantumania-2023",
     },
 
     32: {
@@ -275,7 +308,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Guardians of the Galaxy Vol. 3",
         "anno": 2023,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-guardians-of-the-galaxy-vol-3-2023",
     },
 
     33: {
@@ -283,7 +317,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "The Marvels",
         "anno": 2023,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-the-marvels-2023",
     },
 
     34: {
@@ -291,7 +326,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Deadpool & Wolverine",
         "anno": 2024,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-deadpool-wolverine-2024",
     },
 
     35: {
@@ -299,7 +335,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Captain America: Brave New World",
         "anno": 2025,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-captain-america-brave-new-world-2025",
     },
 
     36: {
@@ -307,7 +344,8 @@ MASTER_DATA_FILM = {
         "titolo_originale": "Thunderbolts*",
         "anno": 2025,
         "fase": 5,
-        "saga": "Saga del Multiverso"
+        "saga": "Saga del Multiverso",
+        "content_id": "movie-thunderbolts-2025",
     }
 }
 
@@ -398,7 +436,8 @@ MASTER_DATA_SERIE = {
                 "title": "For All Time. Always.",
                 "duration": 66
             }
-        ]
+        ],
+        "content_id": "series-loki-2021-s1",
     },
 
     38: {
@@ -456,7 +495,8 @@ MASTER_DATA_SERIE = {
                 "title": "The Series Finale",
                 "duration": 50
             }
-        ]
+        ],
+        "content_id": "series-wandavision-2021-s1",
     },
 
     39: {
@@ -499,7 +539,8 @@ MASTER_DATA_SERIE = {
                 "title": "One World, One People",
                 "duration": 53
             }
-        ]
+        ],
+        "content_id": "series-the-falcon-and-the-winter-soldier-2021-s1",
     },
 
     40: {
@@ -542,7 +583,8 @@ MASTER_DATA_SERIE = {
                 "title": "So This Is Christmas?",
                 "duration": 62
             }
-        ]
+        ],
+        "content_id": "series-hawkeye-2021-s1",
     },
 
     41: {
@@ -585,7 +627,8 @@ MASTER_DATA_SERIE = {
                 "title": "Gods and Monsters",
                 "duration": 37
             }
-        ]
+        ],
+        "content_id": "series-moon-knight-2022-s1",
     },
 
     42: {
@@ -628,7 +671,8 @@ MASTER_DATA_SERIE = {
                 "title": "No Normal",
                 "duration": 39
             }
-        ]
+        ],
+        "content_id": "series-ms-marvel-2022-s1",
     },
 
     43: {
@@ -686,7 +730,8 @@ MASTER_DATA_SERIE = {
                 "title": "Whose Show Is This?",
                 "duration": 34
             }
-        ]
+        ],
+        "content_id": "series-she-hulk-attorney-at-law-2022-s1",
     },
 
     44: {
@@ -729,7 +774,8 @@ MASTER_DATA_SERIE = {
                 "title": "Home",
                 "duration": 38
             }
-        ]
+        ],
+        "content_id": "series-secret-invasion-2023-s1",
     },
 
     45: {
@@ -772,7 +818,8 @@ MASTER_DATA_SERIE = {
                 "title": "Glorious Purpose",
                 "duration": 58
             }
-        ]
+        ],
+        "content_id": "series-loki-2023-s2",
     },
 
     46: {
@@ -850,7 +897,8 @@ MASTER_DATA_SERIE = {
                 "title": "Daredevil",
                 "duration": 42
             }
-        ]
+        ],
+        "content_id": "series-daredevil-2015-s1",
     },
 
     47: {
@@ -928,7 +976,8 @@ MASTER_DATA_SERIE = {
                 "title": "AKA Smile",
                 "duration": 63
             }
-        ]
+        ],
+        "content_id": "series-jessica-jones-2015-s1",
     },
 
     48: {
@@ -1006,7 +1055,8 @@ MASTER_DATA_SERIE = {
                 "title": "A Cold Day in Hell's Kitchen",
                 "duration": 45
             }
-        ]
+        ],
+        "content_id": "series-daredevil-2016-s2",
     }
 }
 
@@ -1084,6 +1134,7 @@ def salva_catalogo(catalogo):
 
 def valida_master_serie():
     campi_obbligatori = (
+        "content_id",
         "title",
         "originalTitle",
         "year",
@@ -1097,53 +1148,98 @@ def valida_master_serie():
 
     for id_serie, master in MASTER_DATA_SERIE.items():
         if any(campo not in master for campo in campi_obbligatori):
-            raise ValueError(
-                f"Master serie {id_serie} incompleto."
-            )
+            raise ValueError(f"Master serie {id_serie} incompleto.")
+
+        if (
+            not isinstance(master["content_id"], str)
+            or not re.fullmatch(r"series-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-s[1-9]\d*", master["content_id"])
+        ):
+            raise ValueError(f"Master serie {id_serie}: content_id non valido.")
 
         episodi = master["episodes"]
         if not isinstance(episodi, list) or not episodi:
             raise ValueError(
-                f"Master serie {id_serie}: episodes deve essere "
-                "una lista non vuota."
+                f"Master serie {id_serie}: episodes deve essere una lista non vuota."
             )
 
         if master["episodeCount"] != len(episodi):
             raise ValueError(
-                f"Master serie {id_serie}: episodeCount diverso "
-                "dal numero di episodi."
+                f"Master serie {id_serie}: episodeCount diverso dal numero di episodi."
+            )
+
+        numeri_episodi = [episodio.get("number") for episodio in episodi if isinstance(episodio, dict)]
+        if (
+            len(numeri_episodi) != len(episodi)
+            or any(isinstance(numero, bool) or not isinstance(numero, int) for numero in numeri_episodi)
+            or len(numeri_episodi) != len(set(numeri_episodi))
+        ):
+            raise ValueError(
+                f"Master serie {id_serie}: numerazione episodi non valida o duplicata."
             )
 
         if any(
-            not isinstance(episodio, dict)
-            or not isinstance(episodio.get("number"), int)
-            or isinstance(episodio.get("number"), bool)
-            or not isinstance(episodio.get("title"), str)
-            or not episodio.get("title", "").strip()
-            or not isinstance(episodio.get("duration"), (int, float))
+            not isinstance(episodio.get("title"), str)
+            or not episodio["title"].strip()
             or isinstance(episodio.get("duration"), bool)
+            or not isinstance(episodio.get("duration"), (int, float))
+            or episodio["duration"] <= 0
             for episodio in episodi
         ):
             raise ValueError(
-                f"Master serie {id_serie}: ogni episodio deve avere "
-                "number intero, title e duration numerica."
+                f"Master serie {id_serie}: ogni episodio deve avere title e duration validi."
             )
 
-        totale_episodi = sum(
-            episodio["duration"] for episodio in episodi
-        )
-        if master["duration"] != totale_episodi:
+        if (
+            isinstance(master["duration"], bool)
+            or not isinstance(master["duration"], (int, float))
+            or master["duration"] != sum(episodio["duration"] for episodio in episodi)
+        ):
             raise ValueError(
-                f"Master serie {id_serie}: duration diversa dalla "
-                "somma delle durate degli episodi."
+                f"Master serie {id_serie}: duration diversa dalla somma delle durate degli episodi."
             )
 
 
-def sincronizza_master_data(catalogo):
+def _valida_content_id_catalogo(catalogo):
+    content_ids = []
+    for elemento in catalogo:
+        content_id = elemento.get("content_id")
+        if not isinstance(content_id, str) or not content_id.strip():
+            raise ValueError(
+                f"Record ID {elemento.get('id')}: content_id mancante o non valido."
+            )
+        if content_id != content_id.strip():
+            raise ValueError(
+                f"Record ID {elemento.get('id')}: content_id contiene spazi esterni."
+            )
+        content_ids.append(content_id)
 
-    aggiornati = 0
-    id_senza_master = []
+        if elemento.get("type") == "series":
+            if not re.fullmatch(r"series-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}-s[1-9]\d*", content_id):
+                raise ValueError(
+                    f"Record ID {elemento.get('id')}: formato content_id serie non valido."
+                )
+        elif elemento.get("tipo") == "Film":
+            if not re.fullmatch(r"movie-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}", content_id):
+                raise ValueError(
+                    f"Record ID {elemento.get('id')}: formato content_id film non valido."
+                )
+        else:
+            raise ValueError(
+                f"Record ID {elemento.get('id')}: tipo di contenuto non riconosciuto."
+            )
 
+    if len(content_ids) != len(set(content_ids)):
+        duplicati = sorted(
+            content_id
+            for content_id, conteggio in Counter(content_ids).items()
+            if conteggio > 1
+        )
+        raise ValueError(
+            "Il catalogo contiene content_id duplicati: " + ", ".join(duplicati)
+        )
+
+
+def _costruisci_indice_master():
     if set(MASTER_DATA_FILM) != set(DURATE_MASTER):
         raise ValueError(
             "MASTER_DATA_FILM e DURATE_MASTER devono avere gli stessi ID."
@@ -1151,55 +1247,96 @@ def sincronizza_master_data(catalogo):
 
     if set(MASTER_DATA_FILM) & set(MASTER_DATA_SERIE):
         raise ValueError(
-            "Un ID non può esistere sia nei master film sia in quelli serie."
+            "Un ID numerico master non può essere condiviso tra film e serie."
         )
+
+    master_per_content_id = {}
+
+    for id_master, master in MASTER_DATA_FILM.items():
+        content_id = master.get("content_id")
+        if (
+            not isinstance(content_id, str)
+            or not re.fullmatch(r"movie-[a-z0-9]+(?:-[a-z0-9]+)*-\d{4}", content_id)
+            or not isinstance(master.get("titolo_originale"), str)
+            or not master["titolo_originale"].strip()
+            or isinstance(master.get("anno"), bool)
+            or not isinstance(master.get("anno"), int)
+            or isinstance(DURATE_MASTER[id_master], bool)
+            or not isinstance(DURATE_MASTER[id_master], int)
+            or DURATE_MASTER[id_master] <= 0
+        ):
+            raise ValueError(f"Master film {id_master} incompleto o non valido.")
+
+        dati = dict(master)
+        dati["durata"] = DURATE_MASTER[id_master]
+        if content_id in master_per_content_id:
+            raise ValueError(f"content_id master duplicato: {content_id}")
+        master_per_content_id[content_id] = ("film", dati)
 
     valida_master_serie()
 
-    for elemento in catalogo:
+    for id_master, master in MASTER_DATA_SERIE.items():
+        content_id = master["content_id"]
+        if content_id in master_per_content_id:
+            raise ValueError(f"content_id master duplicato: {content_id}")
+        master_per_content_id[content_id] = ("series", master)
 
-        id_record = elemento.get("id")
-        e_serie = elemento.get("type") == "series"
+    return master_per_content_id
 
-        if e_serie and id_record in MASTER_DATA_SERIE:
-            master = MASTER_DATA_SERIE[id_record]
 
-            elemento["title"] = master["title"]
-            elemento["originalTitle"] = master["originalTitle"]
-            elemento["year"] = master["year"]
-            elemento["season"] = master["season"]
-            elemento["episodeCount"] = master["episodeCount"]
-            elemento["duration"] = master["duration"]
-            elemento["phase"] = master["phase"]
-            elemento["saga"] = master["saga"]
-            elemento["episodes"] = [
-                dict(episodio) for episodio in master["episodes"]
-            ]
-            elemento["type"] = "series"
+def sincronizza_master_data(catalogo):
+    # Tutte le verifiche avvengono prima di modificare il primo record.
+    _valida_content_id_catalogo(catalogo)
+    master_per_content_id = _costruisci_indice_master()
 
-            aggiornati += 1
-        elif not e_serie and id_record in MASTER_DATA_FILM:
-            master = MASTER_DATA_FILM[id_record]
+    record_per_content_id = {elemento["content_id"]: elemento for elemento in catalogo}
+    aggiornamenti = []
 
-            elemento["titolo"] = master["titolo"]
-            elemento["titolo_originale"] = master["titolo_originale"]
-            elemento["anno"] = master["anno"]
-            elemento["fase"] = master["fase"]
-            elemento["saga"] = master["saga"]
-            elemento["tipo"] = "Film"
-            elemento["durata"] = DURATE_MASTER[id_record]
+    for content_id, (tipo_master, master) in master_per_content_id.items():
+        elemento = record_per_content_id.get(content_id)
+        if elemento is None:
+            # I master possono contenere dati non ancora presenti nel catalogo.
+            continue
 
-            aggiornati += 1
+        tipo_catalogo = "series" if elemento.get("type") == "series" else "film"
+        if tipo_catalogo != tipo_master:
+            raise ValueError(
+                f"Tipo non coerente per {content_id}: master={tipo_master}, "
+                f"catalogo={tipo_catalogo}."
+            )
+
+        if tipo_master == "film":
+            campi = {
+                "titolo": master["titolo"],
+                "titolo_originale": master["titolo_originale"],
+                "anno": master["anno"],
+                "fase": master["fase"],
+                "saga": master["saga"],
+                "tipo": "Film",
+                "durata": master["durata"],
+            }
         else:
-            id_senza_master.append(id_record)
+            campi = {
+                "title": master["title"],
+                "originalTitle": master["originalTitle"],
+                "year": master["year"],
+                "season": master["season"],
+                "episodeCount": master["episodeCount"],
+                "duration": master["duration"],
+                "phase": master["phase"],
+                "saga": master["saga"],
+                "episodes": [dict(episodio) for episodio in master["episodes"]],
+                "type": "series",
+            }
 
-    if id_senza_master:
-        print(
-            "Avviso: record senza dati master: "
-            + ", ".join(map(str, id_senza_master))
-        )
+        if any(elemento.get(campo) != valore for campo, valore in campi.items()):
+            aggiornamenti.append((elemento, campi))
 
-    return aggiornati
+    # Applica gli aggiornamenti soltanto dopo aver completato tutte le verifiche.
+    for elemento, campi in aggiornamenti:
+        elemento.update(campi)
+
+    return len(aggiornamenti)
 
 
 # ==================================================================
@@ -1210,10 +1347,14 @@ def sincronizza_master_data(catalogo):
 def main():
     catalogo = carica_catalogo()
     aggiornati = sincronizza_master_data(catalogo)
-    salva_catalogo(catalogo)
+
+    if aggiornati:
+        salva_catalogo(catalogo)
 
     print("Master Data sincronizzata")
     print(f"Record aggiornati: {aggiornati}")
+    if not aggiornati:
+        print("Catalogo già allineato: nessuna scrittura eseguita.")
 
 
 if __name__ == "__main__":
