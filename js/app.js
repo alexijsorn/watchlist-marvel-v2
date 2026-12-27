@@ -17,6 +17,7 @@ let favoritesNotificationsQueue = [];
 let favoritesWorkerInCorso = false;
 let favoritesWorkerRunId = 0;
 let favoritesWorkerWakeRequested = false;
+let isRecoveryMode = false; // Flag per flusso recupero password
 
 // Canale condiviso per la sincronizzazione dei preferiti tra schede
 let favoritesChannel = null;
@@ -740,13 +741,82 @@ function abilitaChiusuraConEscape(dialogo) {
                     );
 
                 if (!salvataggioInCorso && dialogo.open) {
-                    dialogo.close();
+                    if (
+                        dialogo.id === "change-password-dialog" &&
+                        isRecoveryMode
+                    ) {
+                        void annullaRecuperoPassword(dialogo);
+                    } else {
+                        dialogo.close();
+                    }
                 }
             }
         }
     );
 }
 
+async function annullaRecuperoPassword(dialogo) {
+    if (!isRecoveryMode) {
+        dialogo.close();
+        return;
+    }
+
+    const pulsanteSalva = document.getElementById(
+        "save-change-password-btn"
+    );
+
+    const pulsanteAnnulla = document.getElementById(
+        "cancel-change-password-btn"
+    );
+
+    pulsanteSalva.disabled = true;
+    pulsanteAnnulla.disabled = true;
+
+    try {
+        const { error } = await supabaseClient.auth.signOut({
+        scope: "local"
+    });
+
+        if (error) {
+            throw error;
+        }
+
+        isRecoveryMode = false;
+
+        const oldPwdInput = document.getElementById(
+            "current-password-input"
+        );
+
+        oldPwdInput.disabled = false;
+        oldPwdInput.required = true;
+        oldPwdInput.style.display = "";
+
+        document.getElementById(
+            "change-password-form"
+        ).reset();
+
+        document.getElementById(
+            "change-password-message"
+        ).textContent = "";
+
+        dialogo.close();
+
+        resettaInterfacciaSenzaSessione();
+
+    } catch (errore) {
+        console.error(errore);
+
+        document.getElementById(
+            "change-password-message"
+        ).textContent =
+            errore.message ||
+            "Errore durante l'annullamento del recupero password.";
+
+    } finally {
+        pulsanteSalva.disabled = false;
+        pulsanteAnnulla.disabled = false;
+    }
+}
 
 /* ==================================================================
    3bis. LETTURA CAMPI FILM / SERIE TV
@@ -2798,7 +2868,8 @@ document
                     await supabaseClient
                         .auth
                         .resetPasswordForEmail(
-                            email
+                            email,
+                            { redirectTo: window.location.origin + window.location.pathname }
                         );
 
                 if (error) {
@@ -2980,27 +3051,47 @@ accountMenu.addEventListener(
 );
 
 document
-    .getElementById(
-        "change-password-btn"
-    )
+    .getElementById("change-password-btn")
     .addEventListener(
         "click",
         () => {
-            const form =
-                document.getElementById(
-                    "change-password-form"
-                );
+            const form = document.getElementById(
+                "change-password-form"
+            );
+
+            const oldPwdInput = document.getElementById(
+                "current-password-input"
+            );
+
+            const newPwdInput = document.getElementById(
+                "new-password-input"
+            );
 
             form.reset();
+
             document.getElementById(
                 "change-password-message"
             ).textContent = "";
+
+            if (isRecoveryMode) {
+                oldPwdInput.disabled = true;
+                oldPwdInput.required = false;
+                oldPwdInput.style.display = "none";
+            } else {
+                oldPwdInput.disabled = false;
+                oldPwdInput.required = true;
+                oldPwdInput.style.display = "";
+            }
+
             document
                 .getElementById("change-password-dialog")
                 .showModal();
-            document
-                .getElementById("current-password-input")
-                .focus();
+
+            if (isRecoveryMode) {
+                newPwdInput.focus();
+            } else {
+                oldPwdInput.focus();
+            }
         }
     );
 
@@ -3009,9 +3100,9 @@ document
     .addEventListener(
         "click",
         () => {
-            document
-                .getElementById("change-password-dialog")
-                .close();
+            void annullaRecuperoPassword(
+                document.getElementById("change-password-dialog")
+            );
         }
     );
 
@@ -3068,6 +3159,63 @@ document
                     "Le nuove password non coincidono."
                 );
                 confermaPassword.reportValidity();
+                return;
+            }
+
+            // Micro-step 3: Gestione modalità recovery password
+            if (isRecoveryMode) {
+                pulsanteSalva.disabled = true;
+                pulsanteAnnulla.disabled = true;
+
+                try {
+                    const { error } =
+                        await supabaseClient
+                            .auth
+                            .updateUser({
+                                password: nuovaPassword
+                            });
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    isRecoveryMode = false;
+
+                    const oldPwdInput =
+                        document.getElementById(
+                            "current-password-input"
+                        );
+
+                    if (oldPwdInput) {
+                        oldPwdInput.disabled = false;
+                        oldPwdInput.required = true;
+                        oldPwdInput.style.display = "";
+                    }
+
+                    document
+                        .getElementById("change-password-form")
+                        .reset();
+
+                    document
+                        .getElementById("change-password-dialog")
+                        .close();
+
+                    alert(
+                        "Password aggiornata correttamente."
+                    );
+
+                } catch (errore) {
+                    console.error(errore);
+
+                    messaggio.textContent =
+                        errore.message ||
+                        "Errore durante l'aggiornamento della password.";
+
+                } finally {
+                    pulsanteSalva.disabled = false;
+                    pulsanteAnnulla.disabled = false;
+                }
+
                 return;
             }
 
@@ -3406,6 +3554,20 @@ supabaseClient.auth.onAuthStateChange(
                 utenteCorrente
             ) {
                 resettaInterfacciaSenzaSessione();
+            } else if (evento === "PASSWORD_RECOVERY") {
+                isRecoveryMode = true;
+                const pwdDialog = document.getElementById("change-password-dialog");
+                if (pwdDialog && !pwdDialog.open) {
+                    pwdDialog.showModal();
+                }
+                // Nascondi campo vecchia password e rimuovi attributo required
+                // prima che l'utente possa inviare il modulo
+                const oldPwdInput = document.getElementById("current-password-input");
+                if (oldPwdInput) {
+                    oldPwdInput.disabled = true;
+                    oldPwdInput.removeAttribute("required");
+                    oldPwdInput.style.display = "none";
+                }
             }
         }, 0);
     }
