@@ -140,14 +140,41 @@ Queste verifiche non autorizzano modifiche al database e non sostituiscono un nu
 
 Nello ZIP non sono presenti `package.json`, suite di test o workflow GitHub Actions. Il flusso ufficiale del catalogo usa `data/master.json` come unica fonte autorevole e `tools/genera_catalogo.py` per validare e generare `data/catalogo.json`.
 
-Dalla root del progetto, con Python installato:
+Dalla root del progetto, con Python installato. Se nessun flag viene passato, il programma usa automaticamente `--check`:
 
 ```bash
 python tools/genera_catalogo.py --check
 python tools/genera_catalogo.py --write
+python tools/genera_catalogo.py --preview-content-ids
+python tools/genera_catalogo.py --write-master-content-ids
 ```
 
-`--check` valida il MASTER e genera il catalogo in memoria senza modificare file. `--write` genera il catalogo, crea prima un backup datato del catalogo esistente e sostituisce il file in modo atomico. I due script legacy `aggiorna_catalogo.py` e `aggiungi_content_id.py` restano presenti per consultazione/recupero, ma non devono essere eseguiti nel normale aggiornamento del catalogo: non sono fonti autorevoli e non sostituiscono il generatore.
+Le quattro modalità (gruppo mutualizzato: una sola alla volta):
+
+- `--check` (default senza flag): valida il MASTER e genera il catalogo in memoria senza modificare file; fallisce se il MASTER ha `content_id` mancanti.
+- `--write`: genera il catalogo dal MASTER completo, crea prima un backup datato del catalogo esistente e sostituisce il file in modo atomico; modifica il catalogo, non il MASTER.
+- `--preview-content-ids`: mostra in anteprima i `content_id` da generare per i record con `content_id` mancanti; non scrive alcun file.
+- `--write-master-content-ids`: recupera i `content_id` mancanti e salva il MASTER tramite backup datato e sostituzione atomica, soltanto se sono presenti ID da recuperare; non scrive il catalogo.
+
+Ordine di recupero dei `content_id` mancanti: prima `--preview-content-ids`, poi `--write-master-content-ids` (solo con autorizzazione esplicita), poi `--write`.
+
+I due script legacy `aggiorna_catalogo.py` e `aggiungi_content_id.py` restano presenti per consultazione/recupero, ma non devono essere eseguiti nel flusso operativo: non sono fonti autorevoli e non sostituiscono il generatore.
+
+### Convenzione e gestione dei content_id
+
+I `content_id` seguono la convenzione:
+
+- Film: `movie-{slug}-{anno}`.
+- Serie: `series-{slug}-{anno}-s{stagione}`.
+
+Dove `slug` deriva da `original_title` (slug ASCII lowercase, separatori non alfanumerici normalizzati a `-`), `anno` è un intero compreso tra 1000 e 9999 e, per le serie, `stagione` è un intero maggiore o uguale a 1. Ogni valore generato è verificato contro le regex `REGEX_FILM` e `REGEX_SERIE`.
+
+Gestione dei `content_id` mancanti:
+
+- Gli ID esistenti non vengono modificati.
+- La generazione dei `content_id` mancanti blocca le collisioni/duplicati (`content_id duplicato o collisione`).
+- Il MASTER viene validato prima del suo salvataggio; il catalogo generato viene validato prima della sua scrittura.
+- Le scritture (MASTER con `--write-master-content-ids`, catalogo con `--write`) avvengono tramite backup datato e sostituzione atomica (`salva_atomico`).
 
 ## 8. Vincoli da preservare
 

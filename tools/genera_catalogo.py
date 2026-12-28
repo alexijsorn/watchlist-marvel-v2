@@ -17,6 +17,7 @@ import os
 import re
 import shutil
 import tempfile
+import unicodedata
 from pathlib import Path
 
 MASTER_DEFAULT = Path("data/master.json")
@@ -120,6 +121,93 @@ def valida_master(master, root: Path, verifica_poster=True):
         raise ValueError("catalog_id deve coprire senza lacune l'intervallo 1..N.")
     if catalog_orders != expected:
         raise ValueError("catalog_order deve coprire senza lacune l'intervallo 1..N.")
+
+
+def controlla_struttura_master(master):
+    if not isinstance(master, list) or not master:
+        raise ValueError("Il MASTER deve essere una lista non vuota.")
+    for pos, r in enumerate(master, 1):
+        if not isinstance(r, dict):
+            raise ValueError(f"Record MASTER #{pos}: atteso un oggetto.")
+
+
+def slugify(testo):
+    testo = unicodedata.normalize("NFKD", testo)
+    testo = testo.encode("ascii", "ignore").decode("ascii")
+    testo = testo.lower()
+    testo = re.sub(r"[^a-z0-9]+", "-", testo)
+    return testo.strip("-")
+
+
+def genera_content_id(r, pos):
+    tipo = r.get("type")
+    if tipo not in ("movie", "series"):
+        raise ValueError(f"Record MASTER #{pos}: type deve essere movie o series per generare content_id.")
+    titolo = r.get("original_title")
+    if not isinstance(titolo, str) or not titolo.strip():
+        raise ValueError(f"Record MASTER #{pos}: original_title mancante o non valido per generare content_id.")
+    anno = r.get("year")
+    if isinstance(anno, bool) or not isinstance(anno, int) or not 1000 <= anno <= 9999:
+        raise ValueError(f"Record MASTER #{pos}: year non valido per generare content_id (intero compreso tra 1000 e 9999).")
+    slug = slugify(titolo)
+    if not slug:
+        raise ValueError(f"Record MASTER #{pos}: titolo senza slug identificabile.")
+    if tipo == "movie":
+        content_id = f"movie-{slug}-{anno}"
+    else:
+        stagione = r.get("season")
+        if isinstance(stagione, bool) or not isinstance(stagione, int) or stagione < 1:
+            raise ValueError(f"Record MASTER #{pos}: season mancante o non valido per generare content_id.")
+        content_id = f"series-{slug}-{anno}-s{stagione}"
+    regex = REGEX_FILM if tipo == "movie" else REGEX_SERIE
+    if not regex.fullmatch(content_id):
+        raise ValueError(f"Record MASTER #{pos}: content_id generato non valido: {content_id}")
+    return content_id
+
+
+def master_content_id_mancanti(master):
+    mancanti = []
+    for pos, r in enumerate(master, 1):
+        cid = r.get("content_id")
+        if cid is None or (isinstance(cid, str) and not cid.strip()):
+            mancanti.append(pos)
+    return mancanti
+
+
+def completa_content_id(master):
+    if not isinstance(master, list) or not master:
+        raise ValueError("Il MASTER deve essere una lista non vuota.")
+    esistenti = set()
+    mancanti = []
+    for pos, r in enumerate(master, 1):
+        if not isinstance(r, dict):
+            raise ValueError(f"Record MASTER #{pos}: atteso un oggetto.")
+        cid = r.get("content_id")
+        if cid is None or (isinstance(cid, str) and not cid.strip()):
+            mancanti.append((pos, r))
+        elif not isinstance(cid, str):
+            raise ValueError(f"Record MASTER #{pos}: content_id non stringa.")
+        else:
+            esistenti.add(cid)
+    nuovi = {}
+    visti = set()
+    for pos, r in mancanti:
+        cid = genera_content_id(r, pos)
+        if cid in esistenti or cid in visti:
+            raise ValueError(f"content_id duplicato o collisione: {cid} (record #{pos}).")
+        visti.add(cid)
+        nuovi[pos] = cid
+    if not nuovi:
+        return master, []
+    completato = []
+    for pos, r in enumerate(master, 1):
+        if pos in nuovi:
+            copia = dict(r)
+            copia["content_id"] = nuovi[pos]
+            completato.append(copia)
+        else:
+            completato.append(r)
+    return completato, [(pos, nuovi[pos]) for pos in sorted(nuovi)]
 
 
 def genera_catalogo(master):
@@ -263,13 +351,22 @@ def salva_atomico(destinazione: Path, contenuto: bytes):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--check", action="store_true", help="valida e genera in memoria; non scrive")
-    mode.add_argument("--write", action="store_true", help="scrive il catalogo dopo tutte le validazioni")
+    mode.add_argument("--check", action="store_true",
+                      help="valida il MASTER senza completare gli ID; non scrive")
+    mode.add_argument("--write", action="store_true",
+                      help="scrive il catalogo dopo tutte le validazioni")
+    mode.add_argument("--preview-content-ids", action="store_true",
+                      help="anteprima dei content_id da generare; non scrive")
+    mode.add_argument("--write-master-content-ids", action="store_true",
+                      help="scrive nel MASTER i content_id recuperati (con backup datato)")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="radice del progetto")
     parser.add_argument("--master", type=Path, default=MASTER_DEFAULT)
     parser.add_argument("--catalogo", type=Path, default=CATALOGO_DEFAULT)
     args = parser.parse_args()
+
+    if not (args.check or args.write or args.preview_content_ids or args.write_master_content_ids):
+        args.check = True
 
     root = args.root.resolve()
     master_path = args.master if args.master.is_absolute() else root / args.master
@@ -280,6 +377,40 @@ def main():
         raise ValueError("MASTER e catalogo di destinazione non possono coincidere.")
 
     master = leggi_json(master_path)
+    controlla_struttura_master(master)
+
+    if args.check:
+        mancanti = master_content_id_mancanti(master)
+        if mancanti:
+            raise ValueError(
+                f"--check: MASTER incompleto, content_id mancanti nei record: {mancanti}."
+            )
+    elif args.preview_content_ids:
+        master, da_completare = completa_content_id(master)
+        print(f"content_id mancanti: {len(da_completare)}")
+        for pos, cid in da_completare:
+            print(f"  record MASTER #{pos}: {cid}")
+    elif args.write_master_content_ids:
+        master, da_completare = completa_content_id(master)
+        valida_master(master, root, verifica_poster=True)
+        if da_completare:
+            salva_atomico(master_path, serializza(master))
+            print(f"OK: MASTER aggiornato con {len(da_completare)} content_id.")
+            backup_files = sorted(master_path.parent.glob(master_path.name + ".*.bak"))
+            if backup_files:
+                print(f"Backup: {backup_files[-1]}")
+        else:
+            print("OK: nessun content_id mancante; MASTER non modificato.")
+        print("Modalità --write-master-content-ids: il catalogo non è stato scritto.")
+        return
+    else:  # --write
+        mancanti = master_content_id_mancanti(master)
+        if mancanti:
+            raise ValueError(
+                f"--write: MASTER incompleto, content_id mancanti nei record: {mancanti}; "
+                "eseguire prima --write-master-content-ids."
+            )
+
     valida_master(master, root, verifica_poster=True)
     catalogo = genera_catalogo(master)
     valida_catalogo_generato(catalogo)
@@ -291,6 +422,9 @@ def main():
         backup_files = sorted(catalogo_path.parent.glob(catalogo_path.name + ".*.bak"))
         if backup_files:
             print(f"Backup: {backup_files[-1]}")
+    elif args.preview_content_ids:
+        print(f"OK: MASTER (completato in memoria) valido; generazione del catalogo in memoria completata ({len(catalogo)} record).")
+        print("Modalità anteprima: nessun file modificato.")
     else:
         print(f"OK: MASTER valido; generazione in memoria completata ({len(catalogo)} record).")
         print("Modalità controllo: nessun file modificato.")
