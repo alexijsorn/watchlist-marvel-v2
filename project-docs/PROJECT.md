@@ -3,7 +3,8 @@
 
 > Descrive lo stato implementato verificabile del progetto. Le funzionalità future appartengono a `ROADMAP.md`.
 
-**Ultimo aggiornamento:** 2026-12-22  
+**Ultimo aggiornamento:** 2026-12-28
+
 **Base esaminata:** archivio `watchlist-marvel-v2.zip` ricevuto il 17/12/2026.
 
 ## 1. Identità
@@ -14,8 +15,8 @@
 | Scopo | Web app personale per consultare il catalogo MCU e registrare i progressi di visione |
 | Lingua interfaccia | Italiano (`index.html`, `lang="it"`) |
 | Repository | Git presente nell'archivio; remote `origin` configurato su GitHub |
-| Pubblicazione | GitHub Pages indicato come architettura di progetto già concordata; configurazione di deploy non inclusa nell'archivio ricevuto |
-| Fase | Progetto esistente in evoluzione; stato di produzione da verificare separatamente |
+| Pubblicazione | GitHub Pages; repository e distribuzione erano già configurati nella baseline e sono stati verificati durante l'audit |
+| Fase | Migrazione a MASTER uniforme integrata e collaudata su copia isolata; consolidamento e rilascio del commit ancora da completare |
 
 ## 2. Stack e architettura verificati
 
@@ -26,9 +27,10 @@
 | Logica client | JavaScript vanilla | `js/app.js` |
 | Backend gestito | Supabase | `js/supabase-config.js`, chiamate in `js/app.js` |
 | SDK | Supabase JS UMD 2.120.0 da jsDelivr | script in `index.html` |
-| Catalogo | JSON statico | `data/catalogo.json` |
+| Catalogo pubblicato all'app | JSON statico generato | `data/catalogo.json` |
+| Fonte autorevole del catalogo | MASTER JSON uniforme | `data/master.json` |
 | Dati cloud | PostgreSQL tramite Supabase | migrazione SQL presente |
-| Automazione catalogo | Python | `tools/aggiorna_catalogo.py`, `tools/aggiungi_content_id.py` |
+| Generazione catalogo | Python | `tools/genera_catalogo.py` (flusso ufficiale) |
 | Hosting | GitHub Pages, secondo decisione già concordata | workflow/configurazione di deploy non presenti nello ZIP |
 
 ### Ambienti Supabase
@@ -38,11 +40,11 @@
 - **DEV:** `localhost`, `127.0.0.1`, `::1`, `192.168.1.34`.
 - **PROD:** ambiente pubblicato e tutti gli altri hostname non presenti nell'elenco DEV.
 
-La selezione dell'ambiente avviene automaticamente in base all'hostname.
+La selezione dell'ambiente avviene automaticamente in base all'hostname. Nel collaudo locale su `http://localhost:8000` è stato verificato l'uso del progetto DEV (`drfagauayebdvyuxymmn`); il dominio pubblicato seleziona il progetto PROD (`zxgqmoccrxytihgwykoi`).
+
+Il collaudo manuale descritto in questo documento è stato eseguito sulla copia integrata in locale e sull'ambiente DEV, non costituisce un nuovo test end-to-end di produzione.
 
 Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserire mai chiavi `service_role`, password o segreti nel frontend.
-
-**Da verificare:** corrispondenza effettiva dei due progetti con gli ambienti DEV/PROD concordati e configurazione dei domini autorizzati in Supabase.
 
 ## 3. Funzionalità riscontrate nel codice
 
@@ -56,11 +58,19 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 | Catalogo | Ricerca e filtri per stato, saga, fase e tipo | Elementi e logica presenti |
 | Progressi | Salvataggio/lettura progressi utente tramite `user_progress` | Implementazione presente |
 | Statistiche | Conteggio completati / da vedere e percentuale | Funzione `aggiornaStatistiche()` presente |
-| Preferiti | Gestione preferiti personali | Collegato al filtraggio della griglia tramite tabella `user_favorites` in Supabase; persistenza verificata tra desktop e dispositivi mobili |
+| Preferiti | Gestione preferiti personali | Collegato al filtraggio della griglia tramite tabella `user_favorites` in Supabase; aggiunta, rimozione, persistenza dopo refresh e sincronizzazione tra schede verificate manualmente in DEV |
 
-> La presenza del codice non equivale a un test end-to-end superato. Nessuna prova runtime, test automatizzato o verifica del deploy è stata eseguita durante la sola ispezione dello ZIP.
+### Esito del collaudo runtime sulla copia integrata
 
-## 4. Catalogo: fotografia del file ricevuto
+Il collaudo manuale in browser è stato eseguito dall'utente sulla copia integrata in locale, autenticata al progetto DEV. Sono stati riportati come funzionanti: caricamento del catalogo, ricerca, filtri, schede film/serie, preferiti, completamenti di film ed episodi, persistenza dopo refresh, sincronizzazione tra schede, mantenimento sessione, logout/login, recupero e cambio password, registrazione di un secondo account e creazione automatica del relativo profilo.
+
+Sono stati inoltre verificati in DEV, con query esclusivamente `SELECT`, il profilo `TEST 1`, i record di `user_progress` e la presenza dei profili associati agli account di prova. Il conteggio osservato per `TEST 1` era di zero preferiti e tre record in `user_progress`; i tre `content_id` letti erano `movie-iron-man-2008`, `movie-the-incredible-hulk-2008` e `movie-captain-america-the-first-avenger-2011`.
+
+Per la rete, il browser è stato provato in modalità offline sia durante un reload (errore di connessione atteso verso il server locale) sia con la pagina già caricata; dopo il ripristino la pagina è tornata disponibile. Non è stato eseguito un tentativo di salvataggio mentre offline: il comportamento di scrittura in assenza rete non va quindi considerato verificato da questa prova.
+
+Il test browser automatizzato con Playwright non è stato eseguito perché Chromium non era installato nell'ambiente di lavoro. Il collaudo manuale dell'utente non sostituisce test automatizzati né un nuovo collaudo end-to-end su PROD.
+
+## 4. Catalogo: struttura e stato della migrazione
 
 | Dato | Riscontro |
 |---|---:|
@@ -69,17 +79,22 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 | Stagioni di serie TV | 29 |
 | ID numerici duplicati | Nessuno rilevato |
 | `content_id` duplicati | Nessuno rilevato |
-| Percorsi poster mancanti | Nessuno rilevato per i record del catalogo |
+| Percorsi poster mancanti | Nessuno rilevato |
+| Poster verificati | 66/66 presenti e validi |
 
-Il catalogo usa uno schema unificato per tutti i record: il campo descrittivo è `trama` sia per i film che per le serie TV.
-- Film (campi italiani): `titolo`, `titolo_originale`, `anno`, `fase`, `tipo`, `durata`, `trama`.
-- Serie TV (campi inglesi): `title`, `originalTitle`, `year`, `phase`, `type`, `season`, `episodeCount`, `episodes`, `trama`.
+Il catalogo generato mantiene lo schema misto già utilizzato dall'applicazione, per non richiedere modifiche a `js/app.js`.
+- Film: `titolo`, `titolo_originale`, `anno`, `fase`, `durata`, `trama`, `tipo`, `poster`, `content_id`, `id`, `saga`.
+- Serie TV: `title`, `originalTitle`, `year`, `phase`, `duration`, `trama`, `type`, `season`, `episodeCount`, `episodes`, `poster`, `content_id`, `id`, `saga`.
 
-`js/app.js` usa leggiTrama(record) che legge il campo unificato trama per entrambi i tipi.
+Il MASTER (`data/master.json`) usa invece uno schema uniforme interno; il generatore converte i record nel formato misto compatibile con l'app. `content_id` e gli ID numerici devono restare stabili.
 
-Il conteggio riportato deriva dall'ultimo audit disponibile e rappresenta il dato documentale di riferimento. Non costituisce una nuova verifica del catalogo JSON corrente.
+### Esito della migrazione e validazione
 
-Nel precedente ZIP esaminato erano presenti 66 file poster. Questo dato descrive esclusivamente il contenuto dello ZIP e non consente di dedurre quanti contenuti fossero registrati nel catalogo né il loro stato di inserimento o approvazione.
+Il MASTER uniforme contiene 66 record (37 film e 29 stagioni di serie TV). `catalog_id` e `catalog_order` sono univoci e coprono l'intervallo 1–66; i `content_id` sono univoci e sono stati conservati. La generazione dal MASTER è stata confrontata con il catalogo della baseline: 66 record su 66 risultano semanticamente identici, senza differenze nei dati.
+
+I 66 poster referenziati sono stati verificati come presenti e validi; non sono stati rilevati file vuoti, percorsi non sicuri o immagini duplicate. Il generatore è stato collaudato con casi positivi e negativi e con test di sicurezza della scrittura atomica su copie temporanee.
+
+Questi risultati si riferiscono alla baseline e alla copia integrata sottoposte a verifica; dopo il consolidamento occorre ripetere `python tools/genera_catalogo.py --check` prima di ogni aggiornamento del catalogo.
 
 ## 5. Struttura essenziale
 
@@ -89,9 +104,11 @@ Nel precedente ZIP esaminato erano presenti 66 file poster. Questo dato descrive
 | `css/style.css` | Stili e layout |
 | `js/app.js` | Stato client, catalogo, filtri, statistiche, account e progressi |
 | `js/supabase-config.js` | Selezione ambiente e inizializzazione client Supabase |
-| `data/catalogo.json` | Dati dei film e delle stagioni |
-| `tools/aggiorna_catalogo.py` | Dati master e aggiornamento del catalogo |
-| `tools/aggiungi_content_id.py` | Generazione/controllo degli identificativi persistenti |
+| `data/master.json` | Fonte autorevole uniforme dei dati dei film e delle stagioni |
+| `data/catalogo.json` | Catalogo generato dal MASTER, mantenuto nello schema atteso da `js/app.js` |
+| `tools/genera_catalogo.py` | Validazione del MASTER e generazione completa del catalogo |
+| `tools/aggiorna_catalogo.py` | Script legacy: conservato, non utilizzare nel flusso ordinario |
+| `tools/aggiungi_content_id.py` | Script legacy di recupero: conservato, non utilizzare nel flusso ordinario |
 | `supabase/migrations/20261210140000_create_profiles_and_user_progress.sql` | Tabelle, RLS, policy e trigger profilo |
 | `supabase/migrations/20261221140000_create_user_favorites.sql` | Creazione tabella `user_favorites`, privilegi e policy RLS per i Preferiti personali |
 | `assets/poster/` | Poster dei contenuti |
@@ -115,11 +132,22 @@ La migrazione `20261221140000_create_user_favorites.sql` crea:
 - Privilegi per `authenticated`: `SELECT`, `INSERT` e `DELETE`.
 - RLS abilitata con tre policy: SELECT, INSERT e DELETE, ciascuna limitata ai record dell'utente autenticato tramite `auth.uid() = user_id`.
 
-**Da verificare prima di modifiche DB:** schema effettivamente applicato su DEV e PROD, eventuali migrazioni successive non incluse nello ZIP e configurazione delle policy nei progetti Supabase.
+Durante il collaudo della copia integrata è stata verificata in sola lettura la struttura effettiva di `user_progress` (colonne `id`, `user_id`, `content_id`, `created_at`) e sono stati controllati i profili dei due account di prova DEV. Il nuovo account ha ricevuto un profilo associato; il flusso di registrazione e il trigger `handle_new_user()` hanno quindi superato il test manuale/DB in DEV.
+
+Queste verifiche non autorizzano modifiche al database e non sostituiscono un nuovo audit completo di schema, policy e migrazioni su PROD. Prima di qualsiasi modifica DB, verificare sempre lo schema effettivamente applicato in ciascun ambiente.
 
 ## 7. Comandi e test
 
-Nello ZIP non sono presenti `package.json`, suite di test o workflow GitHub Actions. Gli script Python esistono, ma i comandi operativi e le versioni Python supportate devono essere verificati prima di documentarli come procedura ufficiale.
+Nello ZIP non sono presenti `package.json`, suite di test o workflow GitHub Actions. Il flusso ufficiale del catalogo usa `data/master.json` come unica fonte autorevole e `tools/genera_catalogo.py` per validare e generare `data/catalogo.json`.
+
+Dalla root del progetto, con Python installato:
+
+```bash
+python tools/genera_catalogo.py --check
+python tools/genera_catalogo.py --write
+```
+
+`--check` valida il MASTER e genera il catalogo in memoria senza modificare file. `--write` genera il catalogo, crea prima un backup datato del catalogo esistente e sostituisce il file in modo atomico. I due script legacy `aggiorna_catalogo.py` e `aggiungi_content_id.py` restano presenti per consultazione/recupero, ma non devono essere eseguiti nel normale aggiornamento del catalogo: non sono fonti autorevoli e non sostituiscono il generatore.
 
 ## 8. Vincoli da preservare
 
@@ -130,8 +158,21 @@ Nello ZIP non sono presenti `package.json`, suite di test o workflow GitHub Acti
 - Ogni stagione è un record autonomo del catalogo; gli episodi sono contenuti nella scheda della stagione.
 - Non modificare film o record esistenti per introdurre una serie senza richiesta specifica.
 
-## 9. Questioni aperte di documentazione
-- Verificare deploy GitHub Pages e domini reali DEV/PROD.
-- Verificare lo stato effettivo delle funzionalità in ambiente runtime.
-- Verificare e pianificare la correzione della codifica delle trame.
-- Chiarire quali poster aggiuntivi corrispondano a contenuti approvati e da inserire.
+## 9. Stato delle verifiche e questioni aperte
+
+### Verifiche completate
+- Repository `main`, commit locale e `origin/main` risultavano allineati prima dell'integrazione; nessun commit o push della migrazione è stato eseguito.
+- La copia integrata è stata creata dalla baseline ZIP e contiene le quattro modifiche previste: nuovo `data/master.json`, nuovo `tools/genera_catalogo.py`, aggiornato `data/catalogo.json` e aggiornata questa documentazione.
+- `js/app.js` e `index.html` sono rimasti identici alla baseline ZIP.
+- Il generatore `--check`, la validazione JSON, i controlli statici JavaScript, l'equivalenza MASTER/catalogo, la verifica poster e i test negativi/sicurezza hanno avuto esito positivo.
+- Il collaudo manuale browser e i controlli in sola lettura su Supabase DEV sono descritti nelle sezioni 3 e 6.
+
+### Questioni ancora aperte
+- Eseguire la revisione finale dei file modificati e non tracciati prima del commit; escludere configurazioni locali, backup e artefatti temporanei.
+- Valutare separatamente l'eventuale test controllato di un'operazione di salvataggio durante l'assenza di rete; non è stato eseguito nel collaudo descritto.
+- Verificare e pianificare la correzione dell'eventuale problema di codifica delle trame, senza modificare i dati finché non è confermato.
+- Chiarire quali poster aggiuntivi, se presenti, corrispondano a contenuti approvati e da inserire.
+- Completare il consolidamento, ottenere autorizzazione esplicita al commit e, in un passaggio separato, autorizzazione al push.
+- Eseguire la pulizia finale dei file temporanei e valutare la cartella `watchlist-test` / `test_v2` prima di eliminarla.
+
+La documentazione distingue i controlli tecnici eseguiti direttamente dai riscontri del collaudo manuale comunicati dall'utente. Il completamento del collaudo non equivale a una certificazione assoluta di sicurezza o assenza di difetti.
