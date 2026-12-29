@@ -1,5 +1,8 @@
 /* Watchlist Marvel - app.js riordinato per macro-aree (logica invariata). */
 
+import { creaElementoTestuale } from "./utils.js";
+import { supabaseClient } from "./supabase-config.js";
+
 /* ==================================================================
    1. VARIABILI DI STATO
    ================================================================== */
@@ -18,6 +21,7 @@ let favoritesWorkerInCorso = false;
 let favoritesWorkerRunId = 0;
 let favoritesWorkerWakeRequested = false;
 let isRecoveryMode = false; // Flag per flusso recupero password
+let elementoDaRiprendereFocus = null;
 
 // Canale condiviso per la sincronizzazione dei preferiti tra schede
 let favoritesChannel = null;
@@ -468,23 +472,6 @@ const userActions =
 /* ==================================================================
    3. FUNZIONI DI UTILITA'
    ================================================================== */
-
-function creaElementoTestuale(
-    tag,
-    className,
-    testo
-) {
-    const elemento =
-        document.createElement(tag);
-
-    if (className) {
-        elemento.className = className;
-    }
-
-    elemento.textContent = testo;
-
-    return elemento;
-}
 
 /* Titolo card: al massimo 2 righe, con spazio sempre
    riservato per 2 righe nel box (#griglia-film h3).

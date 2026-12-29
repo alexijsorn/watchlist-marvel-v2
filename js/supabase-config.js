@@ -32,7 +32,7 @@ if (!window.supabase || typeof window.supabase.createClient !== "function") {
     );
 }
 
-const supabaseClient =
+export const supabaseClient =
     window.supabase.createClient(
         SUPABASE_URL,
         SUPABASE_PUBLISHABLE_KEY
