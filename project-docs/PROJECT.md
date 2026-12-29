@@ -3,9 +3,9 @@
 
 > Descrive lo stato implementato verificabile del progetto. Le funzionalità future appartengono a `ROADMAP.md`.
 
-**Ultimo aggiornamento:** 2026-12-28
+**Ultimo aggiornamento:** 2026-12-29
 
-**Base esaminata:** archivio `watchlist-marvel-v2.zip` ricevuto il 17/12/2026.
+**Base esaminata:** repository GitHub `watchlist-marvel-v2` (branch `main`), con la baseline ZIP ricevuta il 17/12/2026 disponibile per il confronto.
 
 ## 1. Identità
 
@@ -16,7 +16,7 @@
 | Lingua interfaccia | Italiano (`index.html`, `lang="it"`) |
 | Repository | Git presente nell'archivio; remote `origin` configurato su GitHub |
 | Pubblicazione | GitHub Pages; repository e distribuzione erano già configurati nella baseline e sono stati verificati durante l'audit |
-| Fase | Migrazione a MASTER uniforme integrata e collaudata su copia isolata; consolidamento e rilascio del commit ancora da completare |
+| Fase | Migrazione a MASTER uniforme integrata e collaudata su copia isolata; migrazione ES Modules e estrazione delle funzioni di dominio integrate, committate e pubblicate. Restano da completare le attività aperte della sezione 9. |
 
 ## 2. Stack e architettura verificati
 
@@ -24,7 +24,7 @@
 |---|---|---|
 | Interfaccia | HTML5 | `index.html` |
 | Stili | CSS | `css/style.css` |
-| Logica client | JavaScript vanilla | `js/app.js` |
+| Logica client | JavaScript vanilla (ES Modules) | `js/app.js`, `js/catalog.js`, `js/utils.js`, `js/supabase-config.js` |
 | Backend gestito | Supabase | `js/supabase-config.js`, chiamate in `js/app.js` |
 | SDK | Supabase JS UMD 2.120.0 da jsDelivr | script in `index.html` |
 | Catalogo pubblicato all'app | JSON statico generato | `data/catalogo.json` |
@@ -32,6 +32,8 @@
 | Dati cloud | PostgreSQL tramite Supabase | migrazione SQL presente |
 | Generazione catalogo | Python | `tools/genera_catalogo.py` (flusso ufficiale) |
 | Hosting | GitHub Pages, secondo decisione già concordata | workflow/configurazione di deploy non presenti nello ZIP |
+
+JavaScript vanilla basato su ES Modules: `js/app.js` importa `creaElementoTestuale` da `./utils.js`, il client Supabase da `./supabase-config.js` e le funzioni di dominio da `./catalog.js`. Le 10 funzioni di dominio estratte in `js/catalog.js` (commit `e943c23`) sono: `eSerieTV`, `leggiTitoloVisualizzato`, `leggiTitolo`, `leggiTitoloOriginale`, `leggiAnno`, `leggiFase`, `leggiDurataMinuti`, `leggiTrama`, `leggiTipo`, `validaPosterCatalogo`. La migrazione iniziale a ES Modules è stata registrata con il commit `5e5feac`.
 
 ### Ambienti Supabase
 
@@ -50,9 +52,10 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 
 | Area | Funzionalità | Stato dell'evidenza |
 |---|---|---|
-| Account | Registrazione, login e logout | Implementazione presente in `index.html` e `js/app.js` |
-| Account | Recupero password e cambio password | Chiamate Supabase presenti in `js/app.js` |
-| Profilo | Lettura del nome visualizzato da `profiles` | Implementazione presente |
+| Account | Registrazione, login, logout e cambio utente | Implementazione presente in `index.html` e `js/app.js` |
+| Account | Recupero password e cambio password | Chiamate Supabase presenti in `js/app.js` (evento `PASSWORD_RECOVERY`, dialog di recupero) |
+| Profilo | Lettura del nome visualizzato da `profiles` e modifica via RPC `update_my_display_name` | Implementazione presente in `js/app.js` |
+| UI | Adattamento dei titoli, gestione focus, modali, menu a tendina per filtri e menu account | Funzioni presenti in `js/app.js` |
 | Catalogo | Caricamento e validazione del JSON | Implementazione presente |
 | Catalogo | Schede di dettaglio e poster | Struttura HTML, CSS e JS presente |
 | Catalogo | Ricerca e filtri per stato, saga, fase e tipo | Elementi e logica presenti |
@@ -63,6 +66,8 @@ Le chiavi presenti nel file sono dichiarate publishable/client-side. Non inserir
 ### Esito del collaudo runtime sulla copia integrata
 
 Il collaudo manuale in browser è stato eseguito dall'utente sulla copia integrata in locale, autenticata al progetto DEV. Sono stati riportati come funzionanti: caricamento del catalogo, ricerca, filtri, schede film/serie, preferiti, completamenti di film ed episodi, persistenza dopo refresh, sincronizzazione tra schede, mantenimento sessione, logout/login, recupero e cambio password, registrazione di un secondo account e creazione automatica del relativo profilo.
+
+I test manuali STEP 3A3 superati (riportati dall'utente) riguardano: catalogo, ricerca e filtri, statistiche e schede di dettaglio.
 
 Sono stati inoltre verificati in DEV, con query esclusivamente `SELECT`, il profilo `TEST 1`, i record di `user_progress` e la presenza dei profili associati agli account di prova. Il conteggio osservato per `TEST 1` era di zero preferiti e tre record in `user_progress`; i tre `content_id` letti erano `movie-iron-man-2008`, `movie-the-incredible-hulk-2008` e `movie-captain-america-the-first-avenger-2011`.
 
@@ -102,7 +107,9 @@ Questi risultati si riferiscono alla baseline e alla copia integrata sottoposte 
 |---|---|
 | `index.html` | Struttura dell'interfaccia, form account, filtri, modali e contenitori |
 | `css/style.css` | Stili e layout |
-| `js/app.js` | Stato client, catalogo, filtri, statistiche, account e progressi |
+| `js/app.js` | Coordinamento dell'applicazione e della UI; stato client, catalogo, filtri, statistiche, account e progressi; resta il caricamento catalogo (`caricaCatalogo()`), la logica di autenticazione/sessione e la UI |
+| `js/catalog.js` | Funzioni di dominio estratte: lettura e normalizzazione dei record film/serie TV, gestione `episodes`, validazione poster (`content_id` invariati) |
+| `js/utils.js` | Funzioni condivise tra moduli (`creaElementoTestuale`) |
 | `js/supabase-config.js` | Selezione ambiente e inizializzazione client Supabase |
 | `data/master.json` | Fonte autorevole uniforme dei dati dei film e delle stagioni |
 | `data/catalogo.json` | Catalogo generato dal MASTER, mantenuto nello schema atteso da `js/app.js` |
@@ -188,18 +195,17 @@ Gestione dei `content_id` mancanti:
 ## 9. Stato delle verifiche e questioni aperte
 
 ### Verifiche completate
-- Repository `main`, commit locale e `origin/main` risultavano allineati prima dell'integrazione; nessun commit o push della migrazione è stato eseguito.
+- Repository `main`, commit locale e `origin/main` risultavano allineati prima dell'integrazione; la migrazione ES Modules (commit `5e5feac`) e l'estrazione delle 10 funzioni di dominio in `js/catalog.js` (commit `e943c23`) sono state eseguite e pubblicate.
 - La copia integrata è stata creata dalla baseline ZIP e contiene le quattro modifiche previste: nuovo `data/master.json`, nuovo `tools/genera_catalogo.py`, aggiornato `data/catalogo.json` e aggiornata questa documentazione.
-- `js/app.js` e `index.html` sono rimasti identici alla baseline ZIP.
+- La migrazione a ES Modules (commit `5e5feac`) ha modificato `index.html`, `js/app.js` e `js/supabase-config.js` e ha introdotto `js/utils.js`; l'estrazione delle 10 funzioni di dominio in `js/catalog.js` (commit `e943c23`) ha ridotto `js/app.js`. I file non sono più identici alla baseline ZIP.
 - Il generatore `--check`, la validazione JSON, i controlli statici JavaScript, l'equivalenza MASTER/catalogo, la verifica poster e i test negativi/sicurezza hanno avuto esito positivo.
 - Il collaudo manuale browser e i controlli in sola lettura su Supabase DEV sono descritti nelle sezioni 3 e 6.
 
 ### Questioni ancora aperte
-- Eseguire la revisione finale dei file modificati e non tracciati prima del commit; escludere configurazioni locali, backup e artefatti temporanei.
+- La revisione documentale di `PROJECT.md` e `STATE.md` è stata completata, inclusa la correzione DOC4; escludere configurazioni locali, backup e artefatti temporanei. Prima di qualsiasi commit è necessaria un'autorizzazione esplicita.
 - Valutare separatamente l'eventuale test controllato di un'operazione di salvataggio durante l'assenza di rete; non è stato eseguito nel collaudo descritto.
 - Verificare e pianificare la correzione dell'eventuale problema di codifica delle trame, senza modificare i dati finché non è confermato.
 - Chiarire quali poster aggiuntivi, se presenti, corrispondano a contenuti approvati e da inserire.
-- Completare il consolidamento, ottenere autorizzazione esplicita al commit e, in un passaggio separato, autorizzazione al push.
 - Eseguire la pulizia finale dei file temporanei e valutare la cartella `watchlist-test` / `test_v2` prima di eliminarla.
 
 La documentazione distingue i controlli tecnici eseguiti direttamente dai riscontri del collaudo manuale comunicati dall'utente. Il completamento del collaudo non equivale a una certificazione assoluta di sicurezza o assenza di difetti.
