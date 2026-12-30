@@ -520,7 +520,7 @@
         "duration": 712,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/50_iron_fist_s1.jpg",
+        "poster": "assets/poster/050_iron_fist_s1.jpg",
         "content_id": "series-iron-fist-2017-s1",
         "episodes": [
             {
@@ -711,7 +711,7 @@
         "duration": 676,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/51_the_punisher_s1.jpg",
+        "poster": "assets/poster/051_the_punisher_s1.jpg",
         "content_id": "series-the-punisher-2017-s1",
         "episodes": [
             {
@@ -806,7 +806,7 @@
         "duration": 662,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/52_jessica_jones_s2.jpg",
+        "poster": "assets/poster/052_jessica_jones_s2.jpg",
         "content_id": "series-jessica-jones-2018-s2",
         "episodes": [
             {
@@ -970,7 +970,7 @@
         "duration": 516,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/54_iron_fist_s2.jpg",
+        "poster": "assets/poster/054_iron_fist_s2.jpg",
         "content_id": "series-iron-fist-2018-s2",
         "episodes": [
             {
@@ -1132,7 +1132,7 @@
         "duration": 681,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/55_the_punisher_s2.jpg",
+        "poster": "assets/poster/055_the_punisher_s2.jpg",
         "content_id": "series-the-punisher-2019-s2",
         "episodes": [
             {
@@ -1214,7 +1214,7 @@
         "duration": 648,
         "phase": 0,
         "saga": "Non specificata ufficialmente",
-        "poster": "assets/poster/56_jessica_jones_s3.jpg",
+        "poster": "assets/poster/056_jessica_jones_s3.jpg",
         "content_id": "series-jessica-jones-2019-s3",
         "episodes": [
             {
@@ -1663,7 +1663,7 @@
         "duration": 203,
         "phase": 5,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/57_echo_s1.jpg",
+        "poster": "assets/poster/057_echo_s1.jpg",
         "content_id": "series-echo-2024-s1",
         "episodes": [
             {
@@ -1767,7 +1767,7 @@
         "duration": 282,
         "phase": 4,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/042_ms._marvel_s1.jpg",
+        "poster": "assets/poster/042_ms_marvel_s1.jpg",
         "content_id": "series-ms-marvel-2022-s1",
         "episodes": [
             {
@@ -1827,7 +1827,7 @@
         "duration": 289,
         "phase": 5,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/58_ironheart_s1.jpg",
+        "poster": "assets/poster/058_ironheart_s1.jpg",
         "content_id": "series-ironheart-2025-s1",
         "episodes": [
             {
@@ -2020,7 +2020,7 @@
         "duration": 357,
         "phase": 5,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/59_agatha_all_along_s1.jpg",
+        "poster": "assets/poster/059_agatha_all_along_s1.jpg",
         "content_id": "series-agatha-all-along-2024-s1",
         "episodes": [
             {
@@ -2082,7 +2082,7 @@
         "duration": 430,
         "phase": 5,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/60_daredevil_born_again_s1.jpg",
+        "poster": "assets/poster/060_daredevil_born_again_s1.jpg",
         "content_id": "series-daredevil-born-again-2025-s1",
         "episodes": [
             {
@@ -2169,7 +2169,7 @@
         "tipo": "Film",
         "durata": 116,
         "trama": "In un mondo retrofuturistico ispirato agli anni Sessanta, Reed Richards, Sue Storm, Johnny Storm e Ben Grimm formano una famiglia di eroi conosciuta come i Fantastici Quattro. Tra scoperte scientifiche, responsabilità pubbliche e legami personali, i quattro cercano di proteggere un pianeta che ripone in loro grandi speranze. Quando la Terra viene minacciata da Galactus, una potente entità cosmica annunciata dall'enigmatica Silver Surfer, devono affrontare una sfida senza precedenti. Mentre il pericolo si avvicina, la loro unione sarà messa alla prova e ogni scelta potrebbe cambiare il destino del mondo che hanno giurato di difendere.",
-        "poster": "assets/poster/61_the_fantastic_four_first_steps.jpg",
+        "poster": "assets/poster/061_the_fantastic_four_first_steps.jpg",
         "content_id": "movie-the-fantastic-four-first-steps-2025"
     },
     {
@@ -2183,7 +2183,7 @@
         "duration": 250,
         "phase": 6,
         "saga": "Saga del Multiverso",
-        "poster": "assets/poster/62_wonder_man_s1.jpg",
+        "poster": "assets/poster/062_wonder_man_s1.jpg",
         "content_id": "series-wonder-man-2026-s1",
         "episodes": [
             {

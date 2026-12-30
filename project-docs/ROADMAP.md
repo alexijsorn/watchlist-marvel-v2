@@ -3,7 +3,7 @@
 
 > La roadmap non autorizza da sola lo sviluppo. Le voci devono essere approvate e avviate dall'utente.
 
-**Ultimo aggiornamento:** 2026-12-22
+**Ultimo aggiornamento:** 2026-12-29
 
 ## 1. Stati
 - **PROPOSTO:** idea da valutare.
@@ -16,9 +16,8 @@
 
 | ID | Attività / risultato | Stato | Note |
 |---|---|---|---|
-| WM-002 | Verificare e correggere le sequenze di codifica anomale nelle trame del catalogo | PROPOSTO | Problema visibile nel JSON; prima verificare origine, impatto e metodo di correzione. |
-| WM-005 | Refresh automatico dei Preferiti al ritorno in primo piano | PROPOSTO | Priorità ALTA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
-| WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
+| WM-005 | Refresh automatico dei Preferiti al ritorno in primo piano | PROPOSTO | Priorità ALTA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: NON IMPLEMENTATO rispetto al requisito specifico di aggiornamento automatico dei Preferiti al ritorno in primo piano; il listener attuale aggiorna progressi e statistiche, ma non invalida la cache dei Preferiti; qualsiasi implementazione ulteriore richiede una nuova autorizzazione dell'utente. |
+| WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: PARZIALMENTE IMPLEMENTATO; il messaggio visibile riguarda gli errori di caricamento del catalogo e dei progressi; gli errori di caricamento dei Preferiti vengono gestiti soltanto tramite console; il testo «Riprova» non attiva un vero tentativo automatico; il completamento richiede una nuova autorizzazione dell'utente. |
 | WM-007 | Messaggi per gli stati senza risultati | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
 | WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. |
 | WM-004 | Verificare audit tecnico dopo modifiche significative | PROPOSTO | Audit completo solo su richiesta o quando concordato. |
@@ -47,7 +46,7 @@ Non introdurre queste categorie nel catalogo principale senza una richiesta spec
 
 ## 5. Regole editoriali delle trame
 
-- Lunghezza: minimo 500 caratteri, ideale circa 600, massimo 700.
+- Lunghezza: minimo 500 caratteri, ideale circa 600, massimo 700 come limite indicativo; sono ammesse eccezioni motivate e approvate dall'utente.
 - Italiano chiaro e professionale; testo originale e informazioni verificate.
 - Nessuno spoiler, recensione o giudizio personale.
 - Struttura: contesto, evento scatenante, sfida e chiusura aperta.

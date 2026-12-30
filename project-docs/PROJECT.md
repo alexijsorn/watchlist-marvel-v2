@@ -3,7 +3,7 @@
 
 > Descrive lo stato implementato verificabile del progetto. Le funzionalità future appartengono a `ROADMAP.md`.
 
-**Ultimo aggiornamento:** 2026-12-29
+**Ultimo aggiornamento:** 2026-12-30
 
 **Base esaminata:** repository GitHub `watchlist-marvel-v2` (branch `main`), con la baseline ZIP ricevuta il 17/12/2026 disponibile per il confronto.
 
@@ -29,9 +29,9 @@
 | SDK | Supabase JS UMD 2.120.0 da jsDelivr | script in `index.html` |
 | Catalogo pubblicato all'app | JSON statico generato | `data/catalogo.json` |
 | Fonte autorevole del catalogo | MASTER JSON uniforme | `data/master.json` |
-| Dati cloud | PostgreSQL tramite Supabase | migrazione SQL presente |
+| Dati cloud | PostgreSQL tramite Supabase | 4 migrazioni SQL in supabase/migrations/ |
 | Generazione catalogo | Python | `tools/genera_catalogo.py` (flusso ufficiale) |
-| Hosting | GitHub Pages, secondo decisione già concordata | workflow/configurazione di deploy non presenti nello ZIP |
+| Hosting | GitHub Pages, secondo decisione già concordata | nessuna configurazione di workflow versionata nel repository (`.github` assente); il deploy GitHub Pages è già verificato tramite pubblicazione |
 
 JavaScript vanilla basato su ES Modules: `js/app.js` importa `creaElementoTestuale` da `./utils.js`, il client Supabase da `./supabase-config.js` e le funzioni di dominio da `./catalog.js`. Le 10 funzioni di dominio estratte in `js/catalog.js` (commit `e943c23`) sono: `eSerieTV`, `leggiTitoloVisualizzato`, `leggiTitolo`, `leggiTitoloOriginale`, `leggiAnno`, `leggiFase`, `leggiDurataMinuti`, `leggiTrama`, `leggiTipo`, `validaPosterCatalogo`. La migrazione iniziale a ES Modules è stata registrata con il commit `5e5feac`.
 
@@ -101,6 +101,10 @@ I 66 poster referenziati sono stati verificati come presenti e validi; non sono 
 
 Questi risultati si riferiscono alla baseline e alla copia integrata sottoposte a verifica; dopo il consolidamento occorre ripetere `python tools/genera_catalogo.py --check` prima di ogni aggiornamento del catalogo.
 
+### Convenzione dei poster
+
+I file di `assets/poster/` seguono la convenzione ufficiale `{numero_storico a 3 cifre}_{slug_ascii_minuscolo}[_sN].jpg`; la regola completa è definita in `DECISIONS.md` (D-007).
+
 ## 5. Struttura essenziale
 
 | Percorso | Responsabilità |
@@ -118,17 +122,23 @@ Questi risultati si riferiscono alla baseline e alla copia integrata sottoposte 
 | `tools/aggiungi_content_id.py` | Script legacy di recupero: conservato, non utilizzare nel flusso ordinario |
 | `supabase/migrations/20261210140000_create_profiles_and_user_progress.sql` | Tabelle, RLS, policy e trigger profilo |
 | `supabase/migrations/20261221140000_create_user_favorites.sql` | Creazione tabella `user_favorites`, privilegi e policy RLS per i Preferiti personali |
+| `supabase/migrations/20261226120000_sync_display_name_auth_profile.sql` | Funzione RPC `update_my_display_name` (security definer, aggiornamento di `profiles` e sincronizzazione di `auth.users.raw_user_meta_data`; revoca a `public`/`anon`, grant a `authenticated`) |
+| `supabase/migrations/20261226170000_align_handle_new_user.sql` | Ricalcolo di `handle_new_user()` per allineare la creazione del profilo alla registrazione al `display_name` presente in `auth.users.raw_user_meta_data` |
 | `assets/poster/` | Poster dei contenuti |
 | `assets/backgrounds/` | Immagini di sfondo |
 
 ## 6. Database e sicurezza
 
-La migrazione presente crea:
+Le quattro migrazioni presenti in `supabase/migrations/` creano:
 - `profiles`: associa `user_id` a `display_name`.
 - `user_progress`: associa un utente ai `content_id` completati.
 - RLS abilitata su entrambe le tabelle.
 - Policy che limitano lettura/modifica ai dati dell'utente autenticato.
 - Trigger `handle_new_user()` per creare il profilo alla registrazione.
+
+La migrazione `20261226120000_sync_display_name_auth_profile.sql` crea la funzione RPC `update_my_display_name(p_display_name text)` (security definer, verifica dell'utente autenticato, aggiornamento di `profiles.display_name` e sincronizzazione del valore in `auth.users.raw_user_meta_data`); l'esecuzione è revocata a `public` e `anon` e concessa solo a `authenticated`.
+
+La migrazione `20261226170000_align_handle_new_user.sql` ricalcola `handle_new_user()` in modo che il profilo venga creato dal `display_name` presente in `auth.users.raw_user_meta_data` (vuoto se assente).
 
 La migrazione `20261221140000_create_user_favorites.sql` crea:
 
@@ -202,10 +212,7 @@ Gestione dei `content_id` mancanti:
 - Il collaudo manuale browser e i controlli in sola lettura su Supabase DEV sono descritti nelle sezioni 3 e 6.
 
 ### Questioni ancora aperte
-- La revisione documentale di `PROJECT.md` e `STATE.md` è stata completata, inclusa la correzione DOC4; escludere configurazioni locali, backup e artefatti temporanei. Prima di qualsiasi commit è necessaria un'autorizzazione esplicita.
+- La revisione documentale di `PROJECT.md` e `STATE.md` è stata completata, inclusa la correzione DOC4, ed è stata committata con `8405350`; le modifiche successive al working tree (inclusa l'aggiornamento di `PROJECT.md`) non sono ancora committate; escludere configurazioni locali, backup e artefatti temporanei. Prima di qualsiasi commit è necessaria un'autorizzazione esplicita.
 - Valutare separatamente l'eventuale test controllato di un'operazione di salvataggio durante l'assenza di rete; non è stato eseguito nel collaudo descritto.
-- Verificare e pianificare la correzione dell'eventuale problema di codifica delle trame, senza modificare i dati finché non è confermato.
-- Chiarire quali poster aggiuntivi, se presenti, corrispondano a contenuti approvati e da inserire.
-- Eseguire la pulizia finale dei file temporanei e valutare la cartella `watchlist-test` / `test_v2` prima di eliminarla.
 
 La documentazione distingue i controlli tecnici eseguiti direttamente dai riscontri del collaudo manuale comunicati dall'utente. Il completamento del collaudo non equivale a una certificazione assoluta di sicurezza o assenza di difetti.
