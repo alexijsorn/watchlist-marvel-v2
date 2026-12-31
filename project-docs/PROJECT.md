@@ -16,7 +16,7 @@
 | Lingua interfaccia | Italiano (`index.html`, `lang="it"`) |
 | Repository | Git presente nell'archivio; remote `origin` configurato su GitHub |
 | Pubblicazione | GitHub Pages; repository e distribuzione erano già configurati nella baseline e sono stati verificati durante l'audit |
-| Fase | Migrazione a MASTER uniforme integrata e collaudata su copia isolata; migrazione ES Modules e estrazione delle funzioni di dominio integrate, committate e pubblicate. Restano da completare le attività aperte della sezione 9. |
+| Fase | Migrazione a MASTER uniforme integrata e collaudata su copia isolata; migrazione ES Modules e estrazione delle funzioni di dominio integrate, committate e pubblicate; standardizzazione dei nomi dei poster completata e committata (`196f643`). Restano aperte le questioni della sezione 9 non ancora eseguite o verificate (ad esempio il test controllato di salvataggio offline). |
 
 ## 2. Stack e architettura verificati
 
@@ -212,7 +212,7 @@ Gestione dei `content_id` mancanti:
 - Il collaudo manuale browser e i controlli in sola lettura su Supabase DEV sono descritti nelle sezioni 3 e 6.
 
 ### Questioni ancora aperte
-- La revisione documentale di `PROJECT.md` e `STATE.md` è stata completata, inclusa la correzione DOC4, ed è stata committata con `8405350`; le modifiche successive al working tree (inclusa l'aggiornamento di `PROJECT.md`) non sono ancora committate; escludere configurazioni locali, backup e artefatti temporanei. Prima di qualsiasi commit è necessaria un'autorizzazione esplicita.
+- La revisione documentale di `PROJECT.md` e `STATE.md` è stata completata, inclusa la correzione DOC4, ed è stata committata con `8405350`; le modifiche successive (standardizzazione dei nomi dei poster e aggiornamento della documentazione) sono state committate con `196f643`; escludere configurazioni locali, backup e artefatti temporanei. Prima di qualsiasi commit è necessaria un'autorizzazione esplicita.
 - Valutare separatamente l'eventuale test controllato di un'operazione di salvataggio durante l'assenza di rete; non è stato eseguito nel collaudo descritto.
 
 La documentazione distingue i controlli tecnici eseguiti direttamente dai riscontri del collaudo manuale comunicati dall'utente. Il completamento del collaudo non equivale a una certificazione assoluta di sicurezza o assenza di difetti.

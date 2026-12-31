@@ -3,7 +3,7 @@
 
 > Fotografia dello stato successivo alla baseline ZIP del 17/12/2026, incluse le successive modifiche integrate e pubblicate. Il collaudo manuale runtime è stato eseguito dall'utente; da questo agente non è stato eseguito alcun test runtime.
 
-**Ultimo aggiornamento:** 2026-12-30
+**Ultimo aggiornamento:** 2026-12-31
 
 ## 1. Quadro generale
 
@@ -50,6 +50,7 @@ Questa è una ricognizione statica; il collaudo manuale runtime è stato eseguit
 | `5e5feac` | Migrazione iniziale a ES Modules: `js/utils.js`, import in `index.html`, `js/app.js`, `js/supabase-config.js`. |
 | `e943c23` | Estrazione delle 10 funzioni di dominio in `js/catalog.js`. |
 | `8405350` | `docs: update project and state documentation`. |
+| `196f643` | `refactor: standardize poster filenames and update documentation` (13 rinomine poster, aggiornamento `data/master.json`, `data/catalogo.json`, `DECISIONS.md`, `ROADMAP.md`, `PROJECT.md`, `STATE.md`). |
 
 I test manuali STEP 3A3 superati (riportati dall'utente) riguardano: catalogo, ricerca e filtri, statistiche e schede di dettaglio.
 
@@ -61,11 +62,17 @@ Architettura attuale: moduli ES (`js/app.js`, `js/catalog.js`, `js/utils.js`, `j
 |---|---|---|
 | S-001 | Verificare deploy GitHub Pages e collegamento DEV/PROD | Deploy GitHub Pages verificato tramite pubblicazione e workflow riuscito; selezione DEV/PROD verificata a livello di configurazione e collaudo DEV; nuovo collaudo end-to-end su PROD non eseguito |
 | S-002 | Verificare la codifica anomala delle trame in `data/catalogo.json` | Verificato e chiuso: nessuna anomalia di codifica rilevata; `trama` e `overview` coincidenti su tutti i 66 record; WM-002 rimossa da `ROADMAP.md` |
-| S-003 | Confermare i prossimi contenuti da aggiungere al catalogo | In attesa dell'utente |
+| S-003 | Confermare i prossimi contenuti da aggiungere al catalogo | In attesa dell'utente; i contenuti confermati alimentano WM-003; criteri di completamento definiti nella sezione 7 di `ROADMAP.md` |
 | S-004 | Audit e rinomina poster | Completato: audit dei 66 poster; 13 rinomine secondo D-007 (rimozione del punto in `042_ms._marvel_s1.jpg` e zero-padding degli ID 50–62); aggiornamento dei riferimenti in `data/master.json`; rigenerazione del catalogo; verifica di corrispondenza 66/66; `genera_catalogo.py --check` superato; test manuali conclusi (riportati dall'utente) |
 
 ## 4. Prossimo passaggio concordato
-La revisione documentale del 29/12 è stata committata con `8405350`. Le modifiche successive sono ancora nel working tree e non sono state committate: 13 rinomine poster in staging (rimozione del punto in `042_ms._marvel_s1.jpg` e zero-padding degli ID 50–62), modifiche a `data/master.json`, `data/catalogo.json`, `DECISIONS.md` e `ROADMAP.md`, più la modifica di `PROJECT.md` e `STATE.md` (i due documenti oggetto di questo intervento). Commit e push richiedono un'autorizzazione esplicita. Non apportare modifiche al codice o al catalogo senza una specifica richiesta.
+La revisione documentale del 29/12 è stata committata con `8405350`. Le modifiche successive sono state completate e committate con `196f643` (`refactor: standardize poster filenames and update documentation`): 13 rinomine poster (rimozione del punto in `042_ms._marvel_s1.jpg` e zero-padding degli ID 50–62), modifiche a `data/master.json`, `data/catalogo.json`, `DECISIONS.md` e `ROADMAP.md`, più la modifica di `PROJECT.md` e `STATE.md`. Commit e push richiedono un'autorizzazione esplicita. Non apportare modifiche al codice o al catalogo senza una specifica richiesta.
+
+STEP 3B (30/12/2026): i criteri di completamento di WM-003 sono formalizzati nella sezione 7 di `ROADMAP.md`. La chiusura di WM-003 resta subordinata al rispetto dei criteri e all'approvazione dell'utente. La verifica periodica dei contenuti 2025–2026 è esclusa da WM-003 e potrà essere valutata separatamente in futuro. La numerazione storica dei poster non coincide necessariamente con `catalog_id`; i casi già verificati di differenza sono conformi a D-007 e non richiedono rinomine. Le modifiche STEP 3B (`ROADMAP.md`, `STATE.md`) sono nel working tree e non sono state committate.
+
+STEP 4C (31/12/2026): il protocollo di audit tecnico WM-004 è approvato dall'utente e formalizzato nella sezione 8 di `ROADMAP.md`, sulla base delle analisi READ ONLY degli STEP 4A e 4B. Sintesi del protocollo adottato: controlli generali obbligatori per ogni attività (stato Git iniziale e finale, verifica dei soli file autorizzati, `git diff --check` e `git diff --cached --check`, controllo della documentazione interessata); controlli condizionati dal tipo di modifica (controlli sintattici HTML/CSS/JavaScript, verifica di tutti i moduli JavaScript con Node.js e coerenza import/export quando interessati, `python tools/genera_catalogo.py --check` con confronto in sola lettura tra catalogo generato e `data/catalogo.json`, controlli poster con file mancanti, file orfani, riferimenti duplicati, nomenclatura D-007, estensioni e corrispondenza tra file e riferimenti, collaudo manuale delle aree applicative interessate e verifica delle regressioni, controlli Supabase su configurazione, ambiente, autenticazione, database e policy RLS, verifiche di compatibilità/deployment); audit completo soltanto su richiesta dell'utente o quando concordato, senza periodicità automatica approvata.
+
+Distinzione tra controlli automatici e manuali: sono automatici i controlli eseguibili tramite comando (stato Git, `git diff --check`, `node --check` sui moduli JavaScript, `python tools/genera_catalogo.py --check`, confronti degli elenchi dei poster tramite procedure o comandi ad hoc); restano manuali i controlli visivi dei poster, la coerenza import/export, il collaudo delle funzionalità nel browser, i controlli Supabase e le verifiche di compatibilità/deployment. Ogni risultato è distinto tra verificato, non verificato e non applicabile. Limiti ancora aperti: il controllo sintattico Node.js non equivale a un test runtime e non garantisce da solo la risoluzione degli import; i controlli visivi dei poster e il collaudo browser restano manuali; non esiste una suite di test automatica nel progetto; la modalità offline non è un requisito confermato e non introduce nuovi obblighi di implementazione. Stato delle modifiche documentali non committate: `PROJECT.md`, `ROADMAP.md` e `STATE.md` (inclusi gli aggiornamenti STEP 3B e STEP 4C) risultano modificati nel working tree e non sono stati committati; `tools/__pycache__/` è presente come cartella non tracciata e la sua gestione è demandata all'utente. La chiusura di WM-004 resta subordinata alla revisione indipendente di ChatGPT e alla verifica dell'utente.
 
 ## 5. Limiti dell'ispezione
 - Non è stato avviato il sito in browser da questo agente.

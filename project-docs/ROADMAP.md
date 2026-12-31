@@ -3,7 +3,7 @@
 
 > La roadmap non autorizza da sola lo sviluppo. Le voci devono essere approvate e avviate dall'utente.
 
-**Ultimo aggiornamento:** 2026-12-29
+**Ultimo aggiornamento:** 2026-12-31
 
 ## 1. Stati
 - **PROPOSTO:** idea da valutare.
@@ -19,8 +19,8 @@
 | WM-005 | Refresh automatico dei Preferiti al ritorno in primo piano | PROPOSTO | Priorità ALTA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: NON IMPLEMENTATO rispetto al requisito specifico di aggiornamento automatico dei Preferiti al ritorno in primo piano; il listener attuale aggiorna progressi e statistiche, ma non invalida la cache dei Preferiti; qualsiasi implementazione ulteriore richiede una nuova autorizzazione dell'utente. |
 | WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: PARZIALMENTE IMPLEMENTATO; il messaggio visibile riguarda gli errori di caricamento del catalogo e dei progressi; gli errori di caricamento dei Preferiti vengono gestiti soltanto tramite console; il testo «Riprova» non attiva un vero tentativo automatico; il completamento richiede una nuova autorizzazione dell'utente. |
 | WM-007 | Messaggi per gli stati senza risultati | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
-| WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. |
-| WM-004 | Verificare audit tecnico dopo modifiche significative | PROPOSTO | Audit completo solo su richiesta o quando concordato. |
+| WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. Criteri di completamento formalizzati nella sezione 7; la chiusura resta subordinata al rispetto dei criteri e all'approvazione dell'utente. |
+| WM-004 | Verificare audit tecnico dopo modifiche significative | APPROVATO | Protocollo di audit tecnico approvato dall'utente e formalizzato nella sezione 8 (STEP 4C, 31/12/2026). L'audit completo resta eseguito solo su richiesta dell'utente o quando concordato; la chiusura resta subordinata alla revisione indipendente di ChatGPT e alla verifica dell'utente. |
 
 ## 3. Vincoli già concordati per il catalogo
 
@@ -58,3 +58,105 @@ Non introdurre queste categorie nel catalogo principale senza una richiesta spec
 - Non aggiungere contenuti al catalogo senza indicazione dell'utente.
 - Rimuovere dalla roadmap le attività concluse dopo aver aggiornato lo stato effettivo.
 - Conservare soltanto attività future ancora pertinenti.
+
+## 7. Criteri di completamento di WM-003
+
+Criteri approvati dall'utente e formalizzati con STEP 3B (30/12/2026) sulla base dell'analisi READ ONLY; la formalizzazione non dichiara la chiusura di WM-003.
+
+### A. Completezza dei contenuti
+- Tutti i contenuti confermati dall'utente devono essere presenti nel MASTER.
+- Nessun titolo può essere aggiunto autonomamente.
+- Inserimento di un titolo alla volta.
+- Ogni stagione costituisce un record autonomo.
+- La selezione dei contenuti è collegata a S-003.
+
+### B. Correttezza tecnica
+- MASTER come fonte principale.
+- Catalogo generato esclusivamente tramite `tools/genera_catalogo.py`.
+- `python tools/genera_catalogo.py --check` superato.
+- `content_id` stabili, univoci e conformi a D-005.
+- `catalog_id` e `catalog_order` univoci e coerenti.
+- Campi obbligatori presenti.
+- Episodi e durate delle serie coerenti.
+- Riferimenti poster presenti, corretti e senza file orfani.
+- Nomenclatura conforme a D-007.
+- Coerenza MASTER/catalogo.
+
+### C. Qualità editoriale
+- Trame conformi a D-004.
+- Minimo 500 caratteri.
+- Circa 600 caratteri come lunghezza ideale.
+- Massimo 700 caratteri indicativo, salvo eccezioni motivate e approvate.
+- Le 8 eccezioni già approvate restano valide e non devono essere riaperte automaticamente.
+- Poster verificati tecnicamente e visivamente, per correttezza del soggetto e coerenza con il contenuto.
+
+### D. Procedura e chiusura
+- Inserimento esclusivamente su indicazione dell'utente.
+- Un titolo alla volta.
+- Verifiche tecniche ed editoriali dopo ogni inserimento.
+- Chiusura soltanto quando tutti i contenuti confermati sono presenti e verificati e l'utente ne approva la conclusione.
+
+### E. Esclusioni e precisazioni
+- La verifica periodica dei contenuti 2025–2026 è esclusa da WM-003.
+- Potrà essere valutata separatamente in futuro, senza creare ora nuove attività.
+- La numerazione storica dei poster non coincide necessariamente con `catalog_id`.
+- I casi già verificati in cui i numeri differiscono sono conformi a D-007 e non richiedono rinomine.
+
+## 8. Protocollo di audit tecnico (WM-004)
+
+Protocollo approvato dall'utente e formalizzato con STEP 4C (31/12/2026) sulla base delle analisi READ ONLY degli STEP 4A e STEP 4B; la formalizzazione non dichiara la chiusura di WM-004.
+
+Il protocollo distingue i controlli generali obbligatori (A), i controlli condizionati dal tipo di modifica (B) e i controlli periodici (C); le regole tecniche sono in D e la matrice di applicabilità è in E. La sezione non ripete regole già presenti in `DECISIONS.md` e in `WORKFLOW.md`; per i poster si applica la nomenclatura D-007, per il catalogo il generatore ufficiale.
+
+### A. Controlli generali obbligatori
+
+Da eseguire per ogni attività di modifica, qualunque sia il tipo di intervento.
+
+- Stato Git iniziale e finale: rilevare lo stato Git (ad esempio con `git status --porcelain`) all'inizio e alla fine dell'attività.
+- Verifica dei soli file autorizzati: confrontare i file effettivamente modificati con l'elenco dei file autorizzati per l'attività.
+- Controllo whitespace: eseguire `git diff --check` per le modifiche non staged e `git diff --cached --check` per quelle staged.
+- Controllo della documentazione interessata: rileggere integralmente le sezioni documentali coinvolte e verificare la coerenza tra `ROADMAP.md`, `STATE.md` e il resto della documentazione.
+
+### B. Controlli condizionati dal tipo di modifica
+
+Da eseguire soltanto quando l'attività tocca l'area corrispondente; se l'area non è interessata, il controllo è dichiarato non applicabile.
+
+1. **HTML/CSS/JavaScript:** controlli sintattici pertinenti sui file modificati.
+2. **JavaScript:** verifica di tutti i moduli con Node.js e, quando gli import/export sono interessati, verifica della loro coerenza.
+3. **MASTER/catalogo:** `python tools/genera_catalogo.py --check` e confronto in sola lettura tra il catalogo generato dal MASTER e `data/catalogo.json`.
+4. **Poster:** file mancanti, file orfani, riferimenti duplicati, nomenclatura conforme a D-007, estensioni e corrispondenza tra file e riferimenti.
+5. **Funzionalità:** collaudo manuale delle aree applicative interessate e verifica delle regressioni (vedere la sezione 5 di `WORKFLOW.md`).
+6. **Supabase:** controlli pertinenti a configurazione, ambiente, autenticazione, database e policy RLS.
+7. **Compatibilità/deployment:** verifiche pertinenti alle modifiche che incidono sulla pubblicazione o sullo schema.
+
+### C. Controlli periodici
+
+- L'audit completo è eseguito soltanto su richiesta dell'utente o quando esplicitamente concordato.
+- Non è approvata alcuna periodicità automatica: non introdurre cadenze automatiche non approvate.
+
+### D. Regole tecniche
+
+- Il generatore ufficiale del catalogo è `tools/genera_catalogo.py`; gli script legacy `tools/aggiorna_catalogo.py` e `tools/aggiungi_content_id.py` non devono essere utilizzati nel flusso ordinario.
+- Il confronto MASTER/catalogo è eseguito senza riscrivere il catalogo.
+- Il controllo sintattico con Node.js non equivale a un test runtime e non garantisce da solo la risoluzione degli import.
+- I controlli visivi dei poster e il collaudo nel browser restano manuali.
+- Non dichiarare superato un test non effettivamente eseguito.
+- Distinguere sempre i risultati tra verificato, non verificato e non applicabile.
+- Non introdurre nuove dipendenze o automazioni in questa fase.
+- La modalità offline non è attualmente un requisito confermato: non introdurre nuovi obblighi di implementazione offline.
+
+### E. Matrice di applicabilità
+
+| Controllo | Obbligatorio quando | Condizionato quando | Comando o procedura | Risultato atteso | Limiti della verifica | Natura |
+|---|---|---|---|---|---|---|
+| Stato Git iniziale e finale | Sempre, per ogni attività | — | `git status --porcelain` all'inizio e alla fine dell'attività | Elenco dei file modificati coerente con l'autorizzazione | Non valuta la correttezza dei contenuti | Automatico |
+| Verifica dei soli file autorizzati | Sempre, per ogni attività | — | Confronto tra i file modificati rilevati da Git e l'elenco dei file autorizzati | Nessun file modificato fuori autorizzazione | Comparazione effettuata manualmente | Manuale |
+| Controllo whitespace | Sempre, per ogni attività | — | `git diff --check` per modifiche non staged e `git diff --cached --check` per modifiche staged | Nessun errore di whitespace nelle differenze | Non sostituisce un controllo generale dei conflitti | Automatico |
+| Controllo della documentazione interessata | Sempre, quando l'attività tocca file documentali | — | Rilettura integrale delle sezioni interessate e verifica di coerenza tra `ROADMAP.md` e `STATE.md` | Sezioni documentali coerenti e aggiornate | Lettura manuale; non equivale a una revisione indipendente | Manuale |
+| Controlli sintattici HTML/CSS/JavaScript | — | Modifiche a HTML, CSS o JavaScript | Controlli sintattici pertinenti sui file modificati; per i file JavaScript, `node --check` | Sintassi valida dei file modificati | Non verifica il comportamento runtime né il rendering | Automatico per JavaScript (`node --check`); manuale per HTML/CSS |
+| Verifica dei moduli JavaScript e coerenza import/export | — | Modifiche a file JavaScript; la coerenza import/export riguarda i moduli interessati | `node --check` su tutti i moduli; esame della coerenza degli import/export | Nessun errore di sintassi; import/export coerenti tra i moduli interessati | Il controllo sintattico non è un test runtime e non garantisce da solo la risoluzione degli import | Automatico per la sintassi; manuale per la coerenza import/export |
+| MASTER/catalogo | — | Modifiche a `data/master.json`, a `data/catalogo.json` o al generatore | `python tools/genera_catalogo.py --check`; confronto in sola lettura tra catalogo generato e `data/catalogo.json` | Check superato; catalogo coerente con il MASTER | Il confronto è in sola lettura e non riscrive il catalogo | Automatico |
+| Poster | — | Modifiche ai file poster o ai loro riferimenti | Verifica di file mancanti, file orfani, riferimenti duplicati, nomenclatura D-007, estensioni e corrispondenza file/riferimenti | Nessun poster mancante, orfano o duplicato; nomenclatura ed estensioni conformi; corrispondenza file/riferimenti | I controlli visivi dei poster restano manuali | Automatico per elenchi e confronti; manuale per il visivo |
+| Funzionalità | — | Modifiche con effetto sul comportamento applicativo | Collaudo manuale delle aree applicative interessate e verifica delle regressioni (sezione 5 di `WORKFLOW.md`) | Comportamento atteso confermato; nessuna regressione | Il collaudo è manuale e richiede l'esecuzione nel browser | Manuale |
+| Supabase | — | Modifiche a configurazione, ambiente, autenticazione, database o policy RLS | Controlli pertinenti a configurazione, ambiente, autenticazione, database e policy RLS | Coerenza tra codice, migrazioni e impostazioni | Lo stato remoto non è verificato senza operazioni autorizzate su Supabase | Manuale |
+| Compatibilità/deployment | — | Modifiche che incidono sulla pubblicazione o sullo schema | Verifiche pertinenti alle modifiche che incidono sulla pubblicazione o sullo schema | Nessuna regressione della pubblicazione o dello schema | Non sostituisce un collaudo end-to-end su PROD | Manuale |
