@@ -683,7 +683,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 134,
-        "trama": "Dopo gli eventi che hanno cambiato il destino della sua famiglia, T'Challa torna in Wakanda per assumere un ruolo fondamentale all'interno della nazione più avanzata del pianeta. Mentre cerca di guidare il proprio popolo e di onorare l'eredità ricevuta, nuove minacce iniziano a emergere sia all'interno che all'esterno dei confini del regno. Quando vecchi segreti e interessi contrapposti mettono in discussione l'equilibrio del Wakanda, T'Challa si trova ad affrontare sfide che coinvolgono non solo il suo futuro, ma anche quello della sua nazione. Per proteggere ciò che ama, dovrà dimostrare di essere all'altezza delle proprie responsabilità.",
+        "trama": "Dopo la morte di suo padre T'Chaka, T'Challa torna in Wakanda per assumere il trono e guidare la nazione più avanzata del pianeta. Mentre cerca di guidare il proprio popolo e di onorare l'eredità ricevuta, nuove minacce iniziano a emergere sia all'interno che all'esterno dei confini del regno. Quando vecchi segreti e interessi contrapposti mettono in discussione l'equilibrio del Wakanda, T'Challa si trova ad affrontare sfide che coinvolgono non solo il suo futuro, ma anche quello della sua nazione. Per proteggere ciò che ama, dovrà dimostrare di essere all'altezza delle proprie responsabilità.",
         "poster": "assets/poster/018_black_panther.jpg",
         "content_id": "movie-black-panther-2018"
     },
@@ -696,7 +696,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 133,
-        "trama": "Dopo aver vissuto un'esperienza straordinaria al fianco degli Avengers, Peter Parker cerca di conciliare la vita quotidiana di uno studente con le responsabilità del suo alter ego mascherato. Desideroso di dimostrare il proprio valore come supereroe, continua a pattugliare le strade di New York in attesa dell'occasione giusta per fare la differenza. Quando una nuova minaccia inizia a emergere nel mondo criminale della città, Peter si ritrova coinvolto in una situazione più pericolosa di quanto avesse previsto. Tra scuola, amicizie e sfide sempre più grandi, dovrà capire cosa significhi davvero essere un eroe.",
+        "trama": "Dopo essere stato coinvolto da Tony Stark nelle vicende degli Avengers, Peter Parker cerca di conciliare la vita quotidiana di uno studente con le responsabilità del suo alter ego mascherato. Desideroso di dimostrare il proprio valore come supereroe, continua a pattugliare le strade di New York in attesa dell'occasione giusta per fare la differenza. Quando una nuova minaccia inizia a emergere nel mondo criminale della città, Peter si ritrova coinvolto in una situazione più pericolosa di quanto avesse previsto. Tra scuola, amicizie e sfide sempre più grandi, dovrà capire cosa significhi davvero essere un eroe.",
         "poster": "assets/poster/016_spider_man_homecoming.jpg",
         "content_id": "movie-spider-man-homecoming-2017"
     },
@@ -1106,7 +1106,7 @@
                 "duration": 53
             }
         ],
-        "trama": "Dopo un lungo periodo di assenza, Matt Murdock torna a Hell's Kitchen profondamente segnato dalle esperienze vissute e incerto sul proprio futuro. Mentre cerca di ritrovare un equilibrio tra la sua identità di avvocato e quella di Daredevil, il ritorno di Wilson Fisk sulla scena mette nuovamente in pericolo la città e le persone a cui tiene. Di fronte a una minaccia che sembra estendere la propria influenza ben oltre il mondo criminale, Matt dovrà confrontarsi con una crescente crisi personale e con i limiti del proprio senso di giustizia. Tra inganni, tensioni e difficili scelte morali, sarà costretto a decidere quale strada seguire per difendere ciò in cui crede senza perdere sé stesso."
+        "trama": "Dopo un lungo periodo di assenza, Matt Murdock torna a Hell's Kitchen profondamente segnato dalle esperienze vissute e incerto sul proprio futuro. Mentre cerca di ritrovare un equilibrio tra la sua identità di avvocato e quella di Daredevil, il ritorno di Wilson Fisk sulla scena mette nuovamente in pericolo la città e le persone a cui tiene. Il potere di Fisk si estende oltre il mondo criminale, mentre Matt deve affrontare una crescente crisi personale e i limiti del proprio senso di giustizia. Tra inganni, tensioni e difficili scelte morali, sarà costretto a decidere quale strada seguire per difendere ciò in cui crede senza perdere sé stesso."
     },
     {
         "id": 17,
@@ -1294,7 +1294,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 118,
-        "trama": "Mentre cerca di mantenere un equilibrio tra la vita privata e le conseguenze delle proprie scelte recenti, Scott Lang continua a fare i conti con le responsabilità legate al ruolo di Ant-Man. Quando Hope van Dyne e Hank Pym tornano a chiedere il suo aiuto per una missione di fondamentale importanza, Scott si ritrova coinvolto in una nuova avventura che esplora aspetti ancora sconosciuti della tecnologia delle particelle Pym. Tra alleanze, ostacoli inattesi e una minaccia che agisce nell'ombra, Ant-Man e Wasp dovranno collaborare per affrontare una sfida che potrebbe cambiare molte cose per il loro futuro.",
+        "trama": "Mentre cerca di mantenere un equilibrio tra la vita privata e le conseguenze delle proprie scelte recenti, Scott Lang continua a fare i conti con le responsabilità legate al ruolo di Ant-Man. Quando Hope van Dyne e Hank Pym tornano a chiedere il suo aiuto per raggiungere il Regno Quantico e tentare di recuperare Janet van Dyne, Scott si ritrova coinvolto in una nuova avventura che esplora aspetti ancora sconosciuti della tecnologia delle particelle Pym. Tra alleanze, ostacoli inattesi e una minaccia che agisce nell'ombra, Ant-Man e Wasp dovranno collaborare per affrontare una sfida che potrebbe cambiare molte cose per il loro futuro.",
         "poster": "assets/poster/020_ant_man_and_the_wasp.jpg",
         "content_id": "movie-ant-man-and-the-wasp-2018"
     },
@@ -1320,7 +1320,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 181,
-        "trama": "L'epica conclusione della Saga dell'Infinito, fenomeno acclamato dalla critica di tutto il mondo, in una drammatica resa dei conti che vede gli Avengers contro il cattivo più potente dell'universo, Thanos. Dopo che eventi devastanti hanno spazzato via metà della popolazione mondiale e hanno disperso i loro ranghi, gli eroi rimasti lottano per andare avanti, ma dovranno farlo insieme se vorranno ripristinare l'ordine e l'armonia nell'universo e salvare i propri cari. Una possibilità inaspettata riaccende la speranza di poter cambiare il corso degli eventi. Riuniti da un obiettivo comune, Avengers e alleati dovranno prepararsi ad affrontare una sfida che richiederà coraggio, determinazione e sacrificio. Con il futuro in bilico e il tempo che scorre inesorabile, il destino dell'universo potrebbe dipendere dalle scelte che stanno per compiere.",
+        "trama": "Dopo lo schiocco di Thanos, che ha cancellato metà della vita nell'universo e lasciato gli Avengers profondamente divisi, gli eroi sopravvissuti cercano di affrontare le conseguenze della sconfitta. Mentre il mondo fatica ad adattarsi alla nuova realtà, una circostanza inattesa riaccende la speranza e offre loro una possibilità di rimediare a quanto accaduto. Riuniti da un obiettivo comune, gli Avengers e i loro alleati si preparano ad affrontare una sfida decisiva, nella quale collaborazione, determinazione e sacrificio potrebbero cambiare il destino dell'intero universo.",
         "poster": "assets/poster/022_avengers_endgame.jpg",
         "content_id": "movie-avengers-endgame-2019"
     },
@@ -1502,7 +1502,7 @@
         "saga": "Saga dell'Infinito",
         "tipo": "Film",
         "durata": 129,
-        "trama": "Dopo gli eventi che hanno cambiato per sempre il mondo, Peter Parker cerca di lasciarsi alle spalle per qualche tempo le responsabilità da supereroe per dedicarsi a una vacanza scolastica in Europa insieme ai suoi amici. I suoi piani, però, vengono interrotti quando Nick Fury lo coinvolge in una nuova missione legata a misteriosi fenomeni che stanno minacciando diverse città. Con l'aiuto di un potente alleato proveniente da un'altra realtà, Peter si ritrova ad affrontare sfide sempre più complesse mentre cerca di capire quale sia il suo posto in un mondo profondamente cambiato. La sua estate sta per prendere una svolta inaspettata.",
+        "trama": "Dopo gli eventi che hanno cambiato per sempre il mondo, Peter Parker cerca di lasciarsi alle spalle per qualche tempo le responsabilità da supereroe per dedicarsi a una vacanza scolastica in Europa insieme ai suoi amici. I suoi piani, però, vengono interrotti quando Nick Fury lo coinvolge in una nuova missione legata a misteriosi fenomeni che stanno minacciando diverse città. Con l'aiuto di un alleato che sostiene di provenire da un'altra realtà, Peter si ritrova ad affrontare sfide sempre più complesse mentre cerca di capire quale sia il suo posto in un mondo profondamente cambiato. La sua estate sta per prendere una svolta inaspettata.",
         "poster": "assets/poster/023_spider_man_far_from_home.jpg",
         "content_id": "movie-spider-man-far-from-home-2019"
     },
