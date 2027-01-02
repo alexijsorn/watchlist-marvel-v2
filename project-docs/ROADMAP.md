@@ -19,7 +19,7 @@
 | WM-005 | Refresh automatico dei Preferiti al ritorno in primo piano | PROPOSTO | Priorità ALTA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: NON IMPLEMENTATO rispetto al requisito specifico di aggiornamento automatico dei Preferiti al ritorno in primo piano; il listener attuale aggiorna progressi e statistiche, ma non invalida la cache dei Preferiti; qualsiasi implementazione ulteriore richiede una nuova autorizzazione dell'utente. |
 | WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: PARZIALMENTE IMPLEMENTATO; il messaggio visibile riguarda gli errori di caricamento del catalogo e dei progressi; gli errori di caricamento dei Preferiti vengono gestiti soltanto tramite console; il testo «Riprova» non attiva un vero tentativo automatico; il completamento richiede una nuova autorizzazione dell'utente. |
 | WM-007 | Messaggi per gli stati senza risultati | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
-| WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | APPROVATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. Criteri di completamento formalizzati nella sezione 7; esito dell'audit cronologico MCU formalizzato nella sezione 7.F (STEP 1B, 31/12/2026); la chiusura resta subordinata al rispetto dei criteri e all'approvazione dell'utente. |
+| WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | COMPLETATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. Criteri della sezione 7 soddisfatti; audit cronologico, tecnico, strutturale, visivo ed editoriale conclusi secondo i rispettivi ambiti (esiti nelle sezioni 7.F, 7.G e 7.H); chiusura approvata dall'utente il 02/01/2027. Il catalogo resta fermo a 66 contenuti; eventuali nuovi inserimenti richiederanno una futura indicazione esplicita dell'utente. |
 | WM-004 | Verificare audit tecnico dopo modifiche significative | APPROVATO | Protocollo di audit tecnico approvato dall'utente e formalizzato nella sezione 8 (STEP 4C, 31/12/2026). L'audit completo resta eseguito solo su richiesta dell'utente o quando concordato; la chiusura resta subordinata alla revisione indipendente di ChatGPT e alla verifica dell'utente. |
 
 ## 3. Vincoli già concordati per il catalogo
@@ -61,7 +61,7 @@ Non introdurre queste categorie nel catalogo principale senza una richiesta spec
 
 ## 7. Criteri di completamento di WM-003
 
-Criteri approvati dall'utente e formalizzati con STEP 3B (30/12/2026) sulla base dell'analisi READ ONLY; la formalizzazione non dichiara la chiusura di WM-003.
+Criteri approvati dall'utente e formalizzati con STEP 3B (30/12/2026) sulla base dell'analisi READ ONLY; la formalizzazione con STEP 3B non dichiarava la chiusura di WM-003.
 
 ### A. Completezza dei contenuti
 - Tutti i contenuti confermati dall'utente devono essere presenti nel MASTER.
@@ -134,6 +134,22 @@ L'audit editoriale delle 66 trame presenti nel MASTER (STEP 5) è stato completa
 - Il confronto indipendente del diff ha confermato esattamente sei modifiche, tutte e sole relative ai campi `trama` dei record interessati; gli altri campi del catalogo non sono stati modificati.
 - Con la sostituzione della trama di Avengers: Endgame, la trama di quel record rientra nel limite indicativo di 700 caratteri.
 - Limiti dell'intervento: le modifiche riguardano esclusivamente i campi `overview` (MASTER) e `trama` (catalogo) dei sei record interessati; non sono stati eseguiti controlli sul comportamento runtime dell'applicazione né verifiche visive dei poster.
+
+### H. Esito e chiusura di WM-003
+
+Chiusura approvata dall'utente il 02/01/2027, dopo il rispetto dei criteri della sezione 7; sintesi dell'esito. I controlli tecnici e strutturali citati riguardano gli ambiti verificati per WM-003 e non rappresentano la chiusura dell'audit complessivo di WM-004.
+
+- Catalogo confermato a 66 record: 37 film e 29 stagioni.
+- Completezza dei contenuti confermati e corrispondenza MASTER/catalogo verificate.
+- Ordinamento cronologico MCU verificato e approvato (vedere sezione 7.F).
+- Identificativi, struttura dei record e riferimenti poster verificati.
+- I 66 poster sono stati esaminati visivamente; non sono state necessarie correzioni.
+- Le 66 trame sono state esaminate editorialmente e sei correzioni approvate e applicate (vedere sezione 7.G).
+- Il generatore ufficiale e il relativo `python tools/genera_catalogo.py --check` sono stati superati.
+- Le sette eccezioni di lunghezza delle trame restano mantenute come approvate.
+- Il catalogo resta fermo a 66 contenuti; eventuali nuovi inserimenti richiederanno una futura indicazione esplicita dell'utente.
+
+Limiti: l'audit editoriale non ha comportato una verifica sistematica di ogni singola affermazione tramite fonti primarie ufficiali.
 
 ## 8. Protocollo di audit tecnico (WM-004)
 
