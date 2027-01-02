@@ -3,7 +3,7 @@
 
 > La roadmap non autorizza da sola lo sviluppo. Le voci devono essere approvate e avviate dall'utente.
 
-**Ultimo aggiornamento:** 2027-01-01
+**Ultimo aggiornamento:** 2027-01-02
 
 ## 1. Stati
 - **PROPOSTO:** idea da valutare.
@@ -20,7 +20,7 @@
 | WM-006 | Gestione visibile degli errori di caricamento | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. Verifica: PARZIALMENTE IMPLEMENTATO; il messaggio visibile riguarda gli errori di caricamento del catalogo e dei progressi; gli errori di caricamento dei Preferiti vengono gestiti soltanto tramite console; il testo «Riprova» non attiva un vero tentativo automatico; il completamento richiede una nuova autorizzazione dell'utente. |
 | WM-007 | Messaggi per gli stati senza risultati | PROPOSTO | Priorità MEDIA approvata dall'utente. Attività ancora PROPOSTA; implementazione NON autorizzata. Richiede esplicita autorizzazione dell'utente prima dell'avvio. |
 | WM-003 | Completare/aggiornare il catalogo secondo le decisioni editoriali e di classificazione concordate | COMPLETATO | Inserimento contenuti uno alla volta su indicazione dell'utente; non avviare autonomamente. Criteri della sezione 7 soddisfatti; audit cronologico, tecnico, strutturale, visivo ed editoriale conclusi secondo i rispettivi ambiti (esiti nelle sezioni 7.F, 7.G e 7.H); chiusura approvata dall'utente il 02/01/2027. Il catalogo resta fermo a 66 contenuti; eventuali nuovi inserimenti richiederanno una futura indicazione esplicita dell'utente. |
-| WM-004 | Verificare audit tecnico dopo modifiche significative | APPROVATO | Protocollo di audit tecnico approvato dall'utente e formalizzato nella sezione 8 (STEP 4C, 31/12/2026). L'audit completo resta eseguito solo su richiesta dell'utente o quando concordato; la chiusura resta subordinata alla revisione indipendente di ChatGPT e alla verifica dell'utente. |
+| WM-004 | Verificare audit tecnico dopo modifiche significative | APPROVATO | Protocollo di audit tecnico approvato dall'utente e formalizzato nella sezione 8 (STEP 4C, 31/12/2026). L'audit completo resta eseguito solo su richiesta dell'utente o quando concordato; la chiusura resta subordinata alla revisione indipendente di ChatGPT e alla verifica dell'utente. L'intervento STEP 7B (allineamento PROD di `user_progress`, 02/01/2027) è documentato nella sezione 8.F. |
 
 ## 3. Vincoli già concordati per il catalogo
 
@@ -209,3 +209,16 @@ Da eseguire soltanto quando l'attività tocca l'area corrispondente; se l'area n
 | Funzionalità | — | Modifiche con effetto sul comportamento applicativo | Collaudo manuale delle aree applicative interessate e verifica delle regressioni (sezione 5 di `WORKFLOW.md`) | Comportamento atteso confermato; nessuna regressione | Il collaudo è manuale e richiede l'esecuzione nel browser | Manuale |
 | Supabase | — | Modifiche a configurazione, ambiente, autenticazione, database o policy RLS | Controlli pertinenti a configurazione, ambiente, autenticazione, database e policy RLS | Coerenza tra codice, migrazioni e impostazioni | Lo stato remoto non è verificato senza operazioni autorizzate su Supabase | Manuale |
 | Compatibilità/deployment | — | Modifiche che incidono sulla pubblicazione o sullo schema | Verifiche pertinenti alle modifiche che incidono sulla pubblicazione o sullo schema | Nessuna regressione della pubblicazione o dello schema | Non sostituisce un collaudo end-to-end su PROD | Manuale |
+
+### F. Esito dell'intervento STEP 7B (02/01/2027)
+
+Intervento eseguito sul progetto Supabase PROD (`watchlist-marvel-v2`), su esplicita autorizzazione dell'utente, per allineare la struttura della tabella `public.user_progress` alla struttura già presente nel progetto DEV (`watchlist-marvel-v2-sviluppo`), nel rispetto del protocollo WM-004 (controlli B.6 Supabase e B.5 funzionalità applicabili).
+
+- Intervento strutturale effettuato su PROD: eliminazione della colonna `completed_at`, che conteneva 3 date valorizzate; nessun backup, eliminazione consapevolmente autorizzata; vincolo UNIQUE rinominato da `user_progress_user_content_key` a `user_progress_user_id_content_id_key`.
+- Struttura PROD verificata: `id` (bigint, NOT NULL), `created_at` (timestamp with time zone, NOT NULL), `user_id` (uuid, NOT NULL), `content_id` (text, NOT NULL).
+- Vincoli verificati: PRIMARY KEY (`id`); FOREIGN KEY (`user_id`) REFERENCES `auth.users(id)` ON DELETE CASCADE; UNIQUE (`user_id`, `content_id`), denominato `user_progress_user_id_content_id_key`.
+- Dati verificati: 3 record presenti prima dell'intervento e 3 record presenti dopo.
+- Coerenza con la migrazione ufficiale `supabase/migrations/20261210140000_create_profiles_and_user_progress.sql` per colonne, tipologie, vincoli e relazioni; l'ordine fisico delle colonne è differente, senza rilevanza funzionale.
+- Collaudo manuale dell'applicazione: esito positivo riferito dall'utente; nessuna dichiarazione di copertura completa.
+- Nessun test automatico o verifica esaustiva eseguiti.
+- STEP 7B documentato; WM-004 non dichiarata conclusa.

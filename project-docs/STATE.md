@@ -3,7 +3,7 @@
 
 > Fotografia dello stato successivo alla baseline ZIP del 17/12/2026, incluse le successive modifiche integrate e pubblicate. Il collaudo manuale runtime è stato eseguito dall'utente; da questo agente non è stato eseguito alcun test runtime.
 
-**Ultimo aggiornamento:** 2027-01-01
+**Ultimo aggiornamento:** 2027-01-02
 
 ## 1. Quadro generale
 
@@ -91,6 +91,16 @@ Distinzione tra controlli automatici e manuali: sono automatici i controlli eseg
 ### STEP 6 — Chiusura WM-003 (02/01/2027)
 
 L'utente ha approvato la chiusura di WM-003: i criteri di completamento della sezione 7 di `ROADMAP.md` sono stati soddisfatti e gli audit cronologico, tecnico, strutturale, visivo ed editoriale sono conclusi secondo i rispettivi ambiti; in particolare, gli audit tecnico e strutturale citati sono quelli pertinenti ai criteri WM-003; l'esito complessivo è formalizzato nella sezione 7.H di `ROADMAP.md`. I 66 contenuti restano confermati (37 film e 29 stagioni), l'ordinamento cronologico MCU è verificato e approvato e il catalogo resta fermo a 66 contenuti; eventuali nuovi inserimenti richiederanno una futura indicazione esplicita dell'utente.
+
+### STEP 7B — Allineamento PROD di user_progress (02/01/2027)
+
+Intervento eseguito sul progetto Supabase PROD (`watchlist-marvel-v2`), su esplicita autorizzazione dell'utente, per allineare la struttura della tabella `public.user_progress` alla struttura già presente nel progetto DEV (`watchlist-marvel-v2-sviluppo`), nel rispetto del protocollo WM-004 (sezione 8 di `ROADMAP.md`).
+
+- Intervento strutturale effettuato su PROD: eliminazione della colonna `completed_at`, che conteneva 3 date valorizzate; nessun backup, eliminazione consapevolmente autorizzata; vincolo UNIQUE rinominato da `user_progress_user_content_key` a `user_progress_user_id_content_id_key`.
+- Verifiche SQL eseguite e risultati (sul progetto PROD): struttura confermata (`id` bigint NOT NULL, `created_at` timestamp with time zone NOT NULL, `user_id` uuid NOT NULL, `content_id` text NOT NULL); vincoli confermati (PRIMARY KEY (`id`); FOREIGN KEY (`user_id`) REFERENCES `auth.users(id)` ON DELETE CASCADE; UNIQUE (`user_id`, `content_id`) denominato `user_progress_user_id_content_id_key`); dati confermati (3 record presenti prima dell'intervento e 3 record presenti dopo).
+- Coerenza con la migrazione ufficiale `supabase/migrations/20261210140000_create_profiles_and_user_progress.sql` per colonne, tipologie, vincoli e relazioni; l'ordine fisico delle colonne è differente, senza rilevanza funzionale.
+- Collaudo manuale dell'applicazione: esito positivo riferito dall'utente; nessuna dichiarazione di copertura completa.
+- Verifiche non eseguite: nessun test automatico o verifica esaustiva; il completamento non dichiara la chiusura di WM-004.
 
 ## 5. Limiti dell'ispezione
 - Non è stato avviato il sito in browser da questo agente.
